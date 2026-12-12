@@ -1,52 +1,106 @@
 # Game concept — Taipei zombie FPS and tower defense
 
-*Early concept for a 3D Godot game. The gameplay loop is still taking shape. The main story and MVP scope are undecided.*
+*Early concept for a 3D Godot game. The main story, progression systems and MVP scope are still taking shape.*
 
-Play a Taiwanese man in his twenties exploring detailed, realistic streets in Taipei. Fight through infested blocks in first person, then organize a local resistance in each block you clear. Part of the fun is being able to step back and watch the defenses you planned handle incoming zombies on their own.
+Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Fight alongside a human companion, rescue survivors and clear infested streets to advance the story. After clearing a neighborhood, organize a local resistance and watch it defend the streets, or leave the area undefended and keep exploring.
 
-## Block progression
+## Taipei at street level
 
-Taipei's streets are divided into blocks. Every block starts infested. Clearing and defending blocks replaces the earlier idea of scheduled zombie waves.
+The player sees one continuous open world of streets, cars, scooters, shops, high-rises and roaming zombies. Blocks are a design tool. There are no visible dividing lines, and zombies can walk freely between blocks.
 
-### Clear a block
+- **Places.** The streets around Taipei 101, Ximending (西門町), Gongguan (公館), an MRT station, a night market and everyday Taipei neighborhoods are all under consideration.
+- **Street details.** Covered pedestrian arcades (騎樓), Taiwanese road signs and storefronts with Traditional Chinese signs help the player feel present in Taipei.
+- **Voices.** Distant emergency broadcasts play in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
+- **Tone.** The story is still open. Avoid a heavily serious or sad tone and avoid outright comedy.
 
-The player moves through the streets and fights the zombies occupying the block. A friendly human companion can help. Clearing the block unlocks its safehouse, where the player can save the game. It can also open access to a rooftop farm and locations tied to the story.
+### Buildings and exploration
 
-### Organize the local resistance
+Some ground-floor stores are open to explore. Their contents reflect the kind of shop. Other ground-floor spaces have locked doors that can be opened through the game's lock or door destruction mechanics. Zombies and loot await inside.
 
-Once the block is clear, the player can assign human NPCs to guard positions anywhere within its boundaries, place automated turrets, or use both. The player chooses the layout and can stay to watch it work.
+Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
 
-### Leave the block in capable hands
+## Clearing a block and holding it
 
-Zombies never respawn inside a cleared block. Zombies from other blocks can still enter, giving the local resistance something to defend against. Guards and turrets should handle most incursions without the player returning to intervene.
+Every block starts infested. The player explores and clears streets at their own pace. There are no scheduled waves.
 
-Clearing a block does not change the appearance of its streets. The difference comes from the defenders the player places, the activity they create and the spaces the player can now enter.
+**Clearing a block permanently unlocks its safehouse. Keeping the streets clear is optional.** Players who enjoy tower defense can watch their arrangements work. Players who prefer more zombie encounters can skip placing defenders and continue the story.
 
-**Design goal.** Cleared blocks should stay active, clearing them should feel worthwhile, and maintaining earlier blocks should rarely interrupt exploration.
+| Block condition | What happens on the streets | Safehouse |
+| --- | --- | --- |
+| Uncleared | The block starts full of zombies. The player can deploy a limited number of turrets. | Locked |
+| Cleared | Local zombie respawns stop. Zombies can still enter from elsewhere. The player can assign guards and place turrets throughout the block. | Unlocked for saving, fast travel and loadout management |
+| Overrun | Local zombie respawns resume. The player encounters more zombies here. | Stays unlocked with all its functions |
 
-## Reasons to explore and clear more blocks
+Clearing a block leaves the streets visually unchanged. The new activity comes from the resistance and the zombies it encounters. Clearing can also open access to interiors, rooftop farms and story locations.
 
-| Motivation | What the player gains |
+### Local resistance
+
+The player can assign rescued human NPCs to guard positions anywhere in a cleared block, place turrets, or combine the two. Zombies can arrive from uncleared blocks or predefined special spawn points. They can destroy turrets and kill guards.
+
+Defenders should normally cope without the player returning. An occasional overrun gives the player more zombies to fight. It should be uncommon in defended blocks, and the player should feel free to move on without constant upkeep.
+
+Guards chat during quiet periods, acknowledge the player, react when they notice approaching zombies and return to their assigned positions after an encounter.
+
+The exact trigger for an overrun, including what happens when a player deliberately leaves a block undefended, is still open. Turret repairs and healing guards are also undecided.
+
+## Defenses
+
+Building turrets, robot dogs and traps costs materials. Gathering them should fit naturally into exploration and avoid repetitive chores.
+
+| Defense | Behavior | Limits |
+| --- | --- | --- |
+| Turret | Automatically fires at the closest enemy. | Unlimited ammunition, limited HP. No placement cap in cleared blocks. In uncleared areas the intended cap ranges from one to five, depending on skill points. |
+| Robot dog | A four-legged mobile turret follows the player and shoots zombies. | One deployed at a time. Unlimited ammunition, limited HP. |
+| Traps | Reward creative placement and give the player more ways to engage zombies. | Specific types and effects are undecided. |
+
+The skill tree and how skill points affect the turret limit are still under consideration.
+
+## First-person action and loadouts
+
+Aim for satisfying gunplay and nimble movement. The player can jump, vault and climb over moderately sized obstacles. A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
+
+### What the player can carry
+
+The player can switch between one longarm, one sidearm, one special weapon and multiple throwables.
+
+- **Collection.** Finding a new gun adds it permanently to the player's collection. At any unlocked safehouse, the player can swap among owned guns when configuring a loadout.
+- **Variants.** Guns within a category have distinct appearances and a few simple game stats. Damage and handling are possibilities. The final stat list is open.
+- **Ammunition.** Variants in a category share an ammo type. For example, the AK-47 and M4A1 both draw from the same longarm ammo pool.
+- **Special weapons.** Examples include a flamethrower and an RPG.
+- **Attachments.** At a safehouse, the player can equip owned attachments on owned guns to improve their game stats. A silencer changes how zombies react to gunfire. An upgraded stock is under consideration.
+
+## Zombie behavior
+
+Zombies are slow. They navigate around obstacles, pursue the player, hurl nearby objects and attack defenses.
+
+### Sight, sound and pursuit
+
+| Cue | Zombie response |
 | --- | --- |
-| Advance the story | Continued exploration moves the main story forward. The plot is still open. |
-| Expand the loadout | Find ammunition, new guns and attachments. |
-| Build turrets | Collect construction resources. Gathering them should feel easy to fit into exploration and avoid repetitive chores. |
-| Rescue people | Rescue human NPCs who can help later, including by guarding cleared blocks. |
-| Recover health | Collect food and medkits. Both restore HP. |
-| Grow food | Find seeds to establish a renewable food supply. |
+| Sees the player, a turret or a robot dog | These three targets have equal priority. Pursue or attack whichever the zombie spots first. A visible target takes priority over sound. |
+| Hears the player's footsteps | If there is no visible target, pursue the player. Crouching eliminates footstep noise and reduces the chance of being spotted. |
+| Hears unsilenced gunfire | Nearby zombies without a higher-priority cue move toward the source of the sound. |
+| Hears an explosion | The sound attracts zombies. Sight still takes priority. |
+| A silenced gun fires | The shot itself never alerts zombies, even at close range. |
 
-## Farming
+A pursuing zombie eventually loses track of the player. The length of time is undecided.
 
-Some blocks have predefined planting sites, including rooftop farms. The player supplies seeds once, then can return periodically to collect more food from the same planting. The food supply is effectively unlimited over time.
+## Loot and reasons to explore
 
-Keep farming simple. Supplying seeds is the only input the plants need. What makes harvesting enjoyable is still open.
+Exploring new areas advances the story, gives the player opportunities to rescue people for the resistance and expands the player's collection of guns and attachments. Store type influences what the player finds.
 
-## First-person action
+| Loot | Purpose | Where to find it |
+| --- | --- | --- |
+| Food | Restores a little HP. Food takes the form of Taiwanese snacks, fruit and dishes. | Restaurants, cafés, supermarkets and farm harvests |
+| Medkits | Restore a large amount of HP. | Ambulances, pharmacies and occasional zombie drops |
+| Guns and attachments | Expand the choices available at safehouses. | Found while exploring |
+| Ammunition | Replenishes shared ammo pools. | Found while exploring. Law enforcement zombies sometimes drop ammo. |
+| Materials | Used to build turrets, robot dogs and traps. | Stores and occasional zombie drops |
+| Seeds | Establish a renewable food supply. | Seed shops (種子行), garden centers, gardening stalls at flower markets and supply shelves in rooftop gardens |
 
-- **Gunplay and movement.** Aim for satisfying gunplay and nimble movement. Switch between a longarm, a sidearm and throwables. Jump, vault and climb over moderately sized obstacles.
-- **Zombies.** Zombies move slowly and cannot climb. They use pathfinding to navigate toward the player. They attack the player, hurl nearby objects and try to tear down turrets.
-- **Turrets.** Player-placed turrets fire automatically at zombies.
-- **Companion.** A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
+### Farming
+
+Some blocks have predefined planting sites, including rooftop farms. Supply seeds once, then return periodically to harvest food from the same planting. The food supply is effectively unlimited over time. Keep planting simple. What makes the repeated harvests enjoyable is still open.
 
 ## Physics and destruction
 
@@ -56,12 +110,3 @@ Encourage players to experiment with objects and scenery.
 - Fire spreads, burns the player and zombies, and can trigger explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
 - Destroying certain objects can trigger a larger collapse that clears all zombies in the affected area. Some collapses also open a new route.
-
-## Taipei, language and story
-
-The goal is to make the player feel present on a real Taiwanese street. Everyday Taipei matters as much as its landmarks.
-
-- **Locations under consideration** include Taipei 101 and its surrounding streets, Ximending (西門町), Gongguan (公館), an MRT station, a night market and other everyday Taipei settings.
-- **Street details** include covered pedestrian arcades (騎樓), scooters, and road and shop signs in Traditional Chinese.
-- **Sound and dialogue** include distant emergency broadcasts in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
-- **Tone** is undecided. Avoid a heavily serious or sad tone and avoid outright comedy.
