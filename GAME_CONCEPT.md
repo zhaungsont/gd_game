@@ -1,54 +1,67 @@
-# Zombie FPS meets tower defense
+# Game concept — Taipei zombie FPS and tower defense
 
-**Stage** — Early brainstorming for a 3D Godot game. The title, setting, mechanics and MVP scope are still open.
+*Early concept for a 3D Godot game. The gameplay loop is still taking shape. The main story and MVP scope are undecided.*
 
-## The pitch
+Play a Taiwanese man in his twenties exploring detailed, realistic streets in Taipei. Fight through infested blocks in first person, then organize a local resistance in each block you clear. Part of the fun is being able to step back and watch the defenses you planned handle incoming zombies on their own.
 
-Fight through waves of zombies on foot in first person. Place turrets to cover parts of the street while you move and shoot. Zombies can come after you or tear down the turrets you rely on.
+## Block progression
 
-## What we want to keep
+Taipei's streets are divided into blocks. Every block starts infested. Clearing and defending blocks replaces the earlier idea of scheduled zombie waves.
 
-- **First-person action.** Shooting should feel satisfying, and the player should feel nimble enough to move through the fight.
-- **Player-built defenses.** The player chooses where to place turrets. Turrets automatically fire at zombies.
-- **Pressure from two directions.** Zombies threaten both the player and their defenses. Even when the player is safe, a useful turret might be in trouble.
-- **Waves.** The player faces successive groups of zombies.
-- **A grounded look.** Aim for realistic environments and a believable sense of scale while keeping movement quick and responsive.
+### Clear a block
 
-## A possible setting — Taipei
+The player moves through the streets and fights the zombies occupying the block. A friendly human companion can help. Clearing the block unlocks its safehouse, where the player can save the game. It can also open access to a rooftop farm and locations tied to the story.
 
-A Taiwanese city could give the game a distinctive visual identity. Taiwanese road signs and Traditional Chinese shop signs are part of the original idea. Two places worth imagining first are the streets around Taipei 101 and a night market.
+### Organize the local resistance
 
-| Location idea | What the fight could feel like |
+Once the block is clear, the player can assign human NPCs to guard positions anywhere within its boundaries, place automated turrets, or use both. The player chooses the layout and can stay to watch it work.
+
+### Leave the block in capable hands
+
+Zombies never respawn inside a cleared block. Zombies from other blocks can still enter, giving the local resistance something to defend against. Guards and turrets should handle most incursions without the player returning to intervene.
+
+Clearing a block does not change the appearance of its streets. The difference comes from the defenders the player places, the activity they create and the spaces the player can now enter.
+
+**Design goal.** Cleared blocks should stay active, clearing them should feel worthwhile, and maintaining earlier blocks should rarely interrupt exploration.
+
+## Reasons to explore and clear more blocks
+
+| Motivation | What the player gains |
 | --- | --- |
-| Streets near Taipei 101 | You can see a crowd coming from across a broad intersection. The tower helps you get your bearings when you turn around to check another street. |
-| A night market | You hear trouble before you see it. Stalls break up the view, and a familiar shop sign tells you where a side lane leads back to your turret. |
+| Advance the story | Continued exploration moves the main story forward. The plot is still open. |
+| Expand the loadout | Find ammunition, new guns and attachments. |
+| Build turrets | Collect construction resources. Gathering them should feel easy to fit into exploration and avoid repetitive chores. |
+| Rescue people | Rescue human NPCs who can help later, including by guarding cleared blocks. |
+| Recover health | Collect food and medkits. Both restore HP. |
+| Grow food | Find seeds to establish a renewable food supply. |
 
-These are alternative moods to explore. We haven't committed to building either location or recreating a real street exactly.
+## Farming
 
-## Ideas to try on
+Some blocks have predefined planting sites, including rooftop farms. The player supplies seeds once, then can return periodically to collect more food from the same planting. The food supply is effectively unlimited over time.
 
-The suggestions below are prompts for discussion. None are part of the agreed scope yet.
+Keep farming simple. Supplying seeds is the only input the plants need. What makes harvesting enjoyable is still open.
 
-### Make leaving a turret a meaningful choice
+## First-person action
 
-Imagine a turret covering a night market entrance. You slip down a side lane to escape a crowd. Halfway through, you hear the turret's steady rhythm break up. You know where it is, and you know the crowd is still behind you. Do you double back to save it, circle around to draw the zombies away, or let that entrance fall?
+- **Gunplay and movement.** Aim for satisfying gunplay and nimble movement. Switch between a longarm, a sidearm and throwables. Jump, vault and climb over moderately sized obstacles.
+- **Zombies.** Zombies move slowly and cannot climb. They use pathfinding to navigate toward the player. They attack the player, hurl nearby objects and try to tear down turrets.
+- **Turrets.** Player-placed turrets fire automatically at zombies.
+- **Companion.** A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
 
-The interesting moment is when a good escape route takes you away from something you care about.
+## Physics and destruction
 
-### Let the city help the player
+Encourage players to experiment with objects and scenery.
 
-Give each approach a landmark players can name from memory, like a bright pharmacy sign, a row of shuttered stalls or a scooter-lined corner. A player under pressure should be able to think “back through the pharmacy alley” without stopping to study a map.
+- The player can pick up and throw explosive props such as gas canisters, then shoot them to trigger an explosion.
+- Fire spreads, burns the player and zombies, and can trigger explosive props.
+- Cars can explode after enough damage or a hit on a designated in-game weak point.
+- Destroying certain objects can trigger a larger collapse that clears all zombies in the affected area. Some collapses also open a new route.
 
-### Give the waves a rhythm
+## Taipei, language and story
 
-Let players hear the city again when a wave ends. Rain on awnings, a buzzing sign or a distant crossing signal could fill the quiet. Then a sound down a different street draws their attention toward the next wave.
+The goal is to make the player feel present on a real Taiwanese street. Everyday Taipei matters as much as its landmarks.
 
-## Questions for the next conversation
-
-1. **What feels like a great win?** Escaping by the skin of your teeth, watching a clever turret layout hold, or rescuing a defense that was seconds from falling?
-2. **Where would you like to spend the first night?** An exposed intersection near Taipei 101, a tight night market, or the point where a wide road meets a crowded market lane?
-3. **What makes a turret matter to you?** Is it a temporary tool you expect to lose, or a familiar part of the street you want to keep standing across waves?
-
-## Later, when we narrow the MVP
-
-Use the favorite moments from brainstorming to decide what the first playable version needs to prove. Then define the goal and failure conditions, movement and shooting feel, turret placement and loss, zombie behavior, wave structure, map size and art budget.
+- **Locations under consideration** include Taipei 101 and its surrounding streets, Ximending (西門町), Gongguan (公館), an MRT station, a night market and other everyday Taipei settings.
+- **Street details** include covered pedestrian arcades (騎樓), scooters, and road and shop signs in Traditional Chinese.
+- **Sound and dialogue** include distant emergency broadcasts in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
+- **Tone** is undecided. Avoid a heavily serious or sad tone and avoid outright comedy.
