@@ -32,13 +32,15 @@ Weather changes as the player explores Taipei. During heavy rain, water pours fr
 
 Some ground-floor stores are open to explore. Their contents reflect the kind of shop. Other ground-floor spaces have locked doors that can be opened through the game's lock or door destruction mechanics. Zombies and loot await inside.
 
-The player can also break a window and climb into certain buildings. In some stores this sets off an alarm, drawing nearby zombies to the shop.
+Depending on the building, the player can open a door, break a window and climb through, or crouch under a half-open metal rolling shutter (鐵捲門). Breaking a window sets off an alarm in some stores, drawing nearby zombies to the shop.
+
+Players should be able to tell at a glance which entrances they can use and how. The specific visual cues for doors, windows and shutters will be decided in a later design phase.
 
 Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
 
 Some locked chain-link gates conceal routes between blocks. Destroying a gate opens the route, often rewarding curious players with a shortcut.
 
-### Scripted events
+### Scripted events and side missions
 
 #### A one-way trip
 
@@ -59,6 +61,18 @@ Just as the player enters the area, a military Jeep slams into a wall at high sp
 #### The midnight call
 
 At one safehouse, a telephone booth rings at midnight if the player is nearby. If they pick up the receiver, a mysterious voice speaks from the other end of the line.
+
+#### 蝦皮取貨 — A Shopee pickup
+
+In this comedic side mission, a homebody who is out of work and school asks the player to pick up a Shopee parcel for him. Even in the middle of a zombie outbreak, he really doesn't want to leave home.
+
+#### The 6 AM garbage truck
+
+At 6 AM, a garbage truck starts playing its familiar collection melody. For a moment, it sounds as though someone is still making the morning rounds. Around the corner, a crowd has gathered by the truck. Every one of them is a zombie. The music keeps playing.
+
+#### The abandoned wedding banquet
+
+Upstairs in an ordinary building, a wedding slideshow plays on a projector. A sentimental Mandarin love song drifts across round tables covered with untouched dishes. Behind the curtains, something moves. The couple's photos keep changing on the screen.
 
 ## Clearing a block and holding it
 
@@ -88,7 +102,7 @@ The number of blocks the player has cleared drives a small set of upgrades. Maxi
 | Maximum turrets deployed in uncleared areas | 1 | 3 |
 | Material cost of building resistance defenses | 100% of base cost | 50% of base cost |
 
-The milestones for these upgrades and how overruns affect the count are still open.
+The milestones for these upgrades and how overruns affect upgrade progress are still open.
 
 ### Human NPCs
 
@@ -133,13 +147,34 @@ The player can switch between one longarm, one sidearm, one special weapon and m
 - **Throwables.** Examples include grenades and Molotov cocktails.
 - **Attachments.** At a safehouse, the player can customize owned guns with a silencer, stability upgrade, optics (e.g. 1–2×, 3–5× or 7–10×), capacity upgrade, weapon skin or lightweight upgrade. Skins are cosmetic. A flashlight can also be equipped for exploring dark areas.
 
+### Team stealth
+
+The human companion crouches whenever the player crouches. Human companions and robot dogs can equip the silencer upgrade. Stationary turrets cannot.
+
+When the entire traveling team has silencers equipped and is crouching, zombies ignore the human companion and all accompanying robot dogs. The player can still be spotted. This keeps an awkward route taken by a companion from spoiling the player's stealth.
+
 ## Zombie behavior
 
 Zombies are slow. They navigate around obstacles, pursue the player, hurl nearby objects and attack defenses.
 
+### Appearance, location and loot
+
+Most zombies look like everyday people on the streets of Taipei. In certain locations, the player can recognize zombies by their former occupations and anticipate what they might drop.
+
+| Zombie | Where they appear | Possible loot |
+| --- | --- | --- |
+| Police officer | Around police stations and police vehicles | Guns and ammunition |
+| Paramedic or nurse | Near hospitals and ambulances | Medkits |
+| Construction worker | At construction sites | Building materials |
+| Helmeted food delivery rider | Around delivery scooters | Food |
+| Office worker | In front of office buildings | Regular loot |
+| Supermarket employee | Supermarkets | Regular loot |
+| Street vendor | Traditional markets and night markets | Food |
+| Convenience store employee | Convenience stores | Regular loot |
+
 ### Sight, sound and pursuit
 
-The player, turrets, robot dogs, the companion and guards all have equal priority. This also applies to any other human NPCs. A zombie goes after the first valid target it sees.
+The player, turrets, robot dogs, the companion and guards all have equal priority. This also applies to any other human NPCs. A zombie goes after the first valid target it sees. While team stealth is active, the traveling companions are excluded from this choice.
 
 | Cue | Zombie response |
 | --- | --- |
@@ -157,12 +192,12 @@ Exploring new areas advances the story and expands the player's collection of gu
 
 | Loot | Purpose | Where to find it |
 | --- | --- | --- |
-| Food | Restores 15 HP per item. | Restaurants, cafés, supermarkets and farm harvests |
-| Medkits | Restore 75 HP each. | Ambulances, pharmacies and occasional zombie drops |
-| Guns and attachments | Expand the choices available at safehouses. | Found while exploring |
+| Food | Restores 15 HP per item. | Restaurants, cafés, supermarkets, farm harvests and drops from delivery riders and street vendors |
+| Medkits | Restore 75 HP each. | Ambulances, pharmacies and occasional zombie drops, including from paramedics and nurses |
+| Guns and attachments | Expand the choices available at safehouses. | Found while exploring. Police officer zombies can also drop guns. |
 | Ammunition | Replenishes shared ammo pools. | Found while exploring. Law enforcement zombies sometimes drop ammo. |
-| Materials | Used to build turrets, robot dogs and traps. | Stores and occasional zombie drops |
-| Seeds | Establish a renewable food supply. | Seed shops (種子行), garden centers, gardening stalls at flower markets and supply shelves in rooftop gardens |
+| Materials | Used to build turrets, robot dogs and traps. | Stores and occasional zombie drops, including from construction workers |
+| Seeds | Grow food and medicinal crops. | Seed shops (種子行), garden centers, gardening stalls at flower markets and supply shelves in rooftop gardens |
 
 ### Taiwanese food
 
@@ -179,9 +214,22 @@ Taiwanese snacks, fruit and meals all provide the same healing. There is no hung
 | Local restaurant | 滷肉飯、牛肉麵、雞肉飯 |
 | Supermarket | 乖乖-style snacks, instant noodles, canned food |
 
-### Farming
+### Rooftop farming and medicinal crops
 
-Some blocks have predefined planting sites, including rooftop farms. Supply seeds once, then return periodically to harvest food from the same planting. The food supply is effectively unlimited over time. Keep planting simple. What makes the repeated harvests enjoyable is still open.
+Some blocks have designated planting sites, including rooftop farms. Plant seeds once and return periodically to harvest the same plants. Food crops provide a renewable supply of food. Some seeds grow medicinal crops whose harvest restores HP.
+
+Mature crops remain ready to harvest indefinitely. The player can collect them whenever they return.
+
+**Food and medkit scarcity.** Food and medkits spawn less often as the player clears more distinct blocks. Only the first clear of each block counts toward scarcity. Losing and retaking a block has no effect on that count. Sleeping or spending time exploring also leaves it unchanged. An early rooftop farm gives the player a dependable source of healing as scavenged supplies dwindle.
+
+### Souvenir collection
+
+Players can search Taipei for distinctive Taiwanese decorative objects and collect the whole set. The initial list is open for expansion.
+
+- A miniature Taipei 101 found near the tower itself
+- A Tatung electric cooker (大同電鍋)
+- A pair of blue-and-white slippers (藍白拖)
+- A miniature Chiang Kai-shek Memorial Hall (中正紀念堂)
 
 ## Physics and destruction
 
