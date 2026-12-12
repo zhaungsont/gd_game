@@ -9,9 +9,22 @@ Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Fig
 The player sees one continuous open world of streets, cars, scooters, shops, high-rises and roaming zombies. Blocks are a design tool. There are no visible dividing lines, and zombies can walk freely between blocks.
 
 - **Places.** The streets around Taipei 101, Ximending (西門町), Gongguan (公館), an MRT station, a night market and everyday Taipei neighborhoods are all under consideration.
-- **Street details.** Covered pedestrian arcades (騎樓), Taiwanese road signs and storefronts with Traditional Chinese signs help the player feel present in Taipei.
 - **Voices.** Distant emergency broadcasts play in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
 - **Tone.** The story is still open. Avoid a heavily serious or sad tone and avoid outright comedy.
+
+### Everyday Taipei
+
+| Part of the city | Details to look for |
+| --- | --- |
+| Sidewalks and homes | Covered pedestrian arcades (騎樓), apartment windows with metal grilles (鐵窗), exterior air-conditioning units and unauthorized sheet-metal rooftop additions (頂樓鐵皮屋違建) |
+| Shops and markets | 7-ELEVEN, FamilyMart (全家), PX Mart (全聯福利中心), traditional breakfast shops, claw machine shops, lottery shops (彩券行) and traditional markets |
+| Getting around | MRT stations, Taipei buses, YouBike stations, Taiwan Taxi (台灣大車隊) cabs, scooters and Gogoro electric scooters |
+| Neighborhood landmarks | Post offices, temples (寺廟) and small Earth God shrines (土地公廟) |
+| Signs and banners | Taiwanese road signs, Traditional Chinese storefront signs and political candidates' campaign banners (競選布條) |
+
+### Day and night
+
+Taipei goes through a full day–night cycle. Power outages leave some streets and buildings unlit after dark. A place that felt familiar during the day can be unnerving to explore at night. Players caught outside after sunset can use a flashlight equipped on their gun to find their way home.
 
 ### Buildings and shortcuts
 
@@ -20,6 +33,10 @@ Some ground-floor stores are open to explore. Their contents reflect the kind of
 Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
 
 Some locked chain-link gates conceal routes between blocks. Destroying a gate opens the route, often rewarding curious players with a shortcut.
+
+### Scripted events
+
+In certain buildings, the way in becomes a one-way trip. The player might drop from the end of a ladder or see the entrance collapse behind them. Finding another exit becomes the immediate goal. In a more unsettling version, the event separates the player from their companion, leaving them to explore alone.
 
 ## Clearing a block and holding it
 
@@ -34,6 +51,18 @@ Every block starts infested. The player explores and clears streets at their own
 | Overrun | Local zombie respawns resume. The player encounters more zombies here. | Stays unlocked with all its functions |
 
 Clearing a block leaves the streets visually unchanged. The new activity comes from the resistance and the zombies it encounters. Clearing can also open access to interiors, rooftop farms and story locations.
+
+### Player progression (tentative)
+
+The number of blocks the player has cleared drives a small set of upgrades. Maximum health and stamina grow gradually. Sprinting consumes stamina.
+
+| Upgrade | Starting value | Eventual maximum |
+| --- | ---: | ---: |
+| Maximum health | 100 HP | 200 HP |
+| Maximum stamina | 100 points | 200 points |
+| Robot dogs deployed at once | 1 | 3 |
+
+The milestones for these upgrades and how overruns affect the count are still open.
 
 ### Human NPCs
 
@@ -58,7 +87,7 @@ The player builds turrets and robot dogs at an unlocked safehouse, then deploys 
 | Defense | Behavior | Limits |
 | --- | --- | --- |
 | Turret | Automatically fires at the closest enemy. | Unlimited ammunition, limited HP. No placement cap in cleared blocks. In uncleared areas the intended cap ranges from one to five, depending on skill points. |
-| Robot dog | A four-legged mobile turret follows the player and shoots zombies. | One deployed at a time. Unlimited ammunition, limited HP. |
+| Robot dog | A four-legged mobile turret follows the player and shoots zombies. | Initially one deployed at a time, rising to three as the player clears blocks. Unlimited ammunition, limited HP. |
 | Traps | Reward creative placement and give the player more ways to engage zombies. | Specific types and effects are undecided. |
 
 The skill tree and how skill points affect the turret limit are still under consideration.
@@ -76,7 +105,7 @@ The player can switch between one longarm, one sidearm, one special weapon and m
 - **Ammunition.** Variants in a category share an ammo type. For example, the AK-47 and M4A1 both draw from the same longarm ammo pool.
 - **Special weapons.** Examples include a flamethrower and an RPG.
 - **Throwables.** Examples include grenades and Molotov cocktails.
-- **Attachments.** At a safehouse, the player can customize owned guns with a silencer, stability upgrade, optics (e.g. 1–2×, 3–5× or 7–10×), capacity upgrade, weapon skin or lightweight upgrade. Skins are cosmetic.
+- **Attachments.** At a safehouse, the player can customize owned guns with a silencer, stability upgrade, optics (e.g. 1–2×, 3–5× or 7–10×), capacity upgrade, weapon skin or lightweight upgrade. Skins are cosmetic. A flashlight can also be equipped for exploring dark areas.
 
 ## Zombie behavior
 
@@ -111,7 +140,7 @@ Exploring new areas advances the story and expands the player's collection of gu
 
 ### Taiwanese food
 
-Start with 100 maximum HP. Taiwanese snacks, fruit and meals all provide the same healing. There is no hunger meter, nutrition tracking, spoilage or cooking requirement.
+Taiwanese snacks, fruit and meals all provide the same healing. There is no hunger meter, nutrition tracking, spoilage or cooking requirement.
 
 | Location | Examples |
 | --- | --- |
@@ -136,3 +165,31 @@ Encourage players to experiment with objects and scenery.
 - Fire spreads and can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
 - Destroying certain objects can trigger a larger collapse that clears all zombies in the affected area. Some collapses also open a new route.
+
+## A possible 30 minutes in Gongguan
+
+*An imagined play session to revisit when thinking about the pace and feel of the game. The details in this scene are illustrative and remain open for discussion.*
+
+You start at a safehouse in Gongguan in the late afternoon.
+
+You check your equipment, collect some food from the rooftop garden and spend a moment watching your guards chatting downstairs.
+
+You head out with your companion toward an unexplored commercial neighborhood.
+
+Along the way, you notice a narrow alley you previously overlooked. You investigate it and discover a shortcut connecting two familiar streets.
+
+Your companion comments on a restaurant they used to visit.
+
+You hear activity inside an abandoned supermarket. You decide to explore it. Things go unexpectedly wrong, and suddenly you're scrambling through the aisles while the environment around you descends into chaos.
+
+You escape through a back entrance and discover a staircase leading to a rooftop.
+
+From there, you can see Taipei 101 in the distance, the neighborhood you've already secured and the streets you haven't explored yet.
+
+You spot something interesting across the road and decide to investigate.
+
+Twenty minutes later, you've rescued someone, unlocked a new safehouse and established a small resistance presence.
+
+Before leaving, you stand underneath a shop awning as it begins to rain. Your guards encounter a group of wandering zombies. You watch them handle the situation independently.
+
+You leave for your next destination.
