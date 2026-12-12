@@ -64,10 +64,10 @@ Aim for satisfying gunplay and nimble movement. The player can jump, vault and c
 The player can switch between one longarm, one sidearm, one special weapon and multiple throwables.
 
 - **Collection.** Finding a new gun adds it permanently to the player's collection. At any unlocked safehouse, the player can swap among owned guns when configuring a loadout.
-- **Variants.** Guns within a category have distinct appearances and a few simple game stats. Damage and handling are possibilities. The final stat list is open.
+- **Variants.** Guns within a category differ in appearance and five stats — damage, fire rate, handling, accuracy and capacity.
 - **Ammunition.** Variants in a category share an ammo type. For example, the AK-47 and M4A1 both draw from the same longarm ammo pool.
 - **Special weapons.** Examples include a flamethrower and an RPG.
-- **Attachments.** At a safehouse, the player can equip owned attachments on owned guns to improve their game stats. A silencer changes how zombies react to gunfire. An upgraded stock is under consideration.
+- **Attachments.** At a safehouse, the player can customize owned guns with a silencer, stability upgrade, optics (e.g. 1–2×, 3–5× or 7–10×), capacity upgrade, weapon skin or lightweight upgrade. Skins are cosmetic.
 
 ## Zombie behavior
 
@@ -75,9 +75,11 @@ Zombies are slow. They navigate around obstacles, pursue the player, hurl nearby
 
 ### Sight, sound and pursuit
 
+The player, turrets, robot dogs, the companion and guards all have equal priority. This also applies to any other human NPCs. A zombie goes after the first valid target it sees.
+
 | Cue | Zombie response |
 | --- | --- |
-| Sees the player, a turret or a robot dog | These three targets have equal priority. Pursue or attack whichever the zombie spots first. A visible target takes priority over sound. |
+| Sees a valid target | Pursue or attack it. Sight takes priority over sound. |
 | Hears the player's footsteps | If there is no visible target, pursue the player. Crouching eliminates footstep noise and reduces the chance of being spotted. |
 | Hears unsilenced gunfire | Nearby zombies without a higher-priority cue move toward the source of the sound. |
 | Hears an explosion | The sound attracts zombies. Sight still takes priority. |
@@ -91,12 +93,27 @@ Exploring new areas advances the story, gives the player opportunities to rescue
 
 | Loot | Purpose | Where to find it |
 | --- | --- | --- |
-| Food | Restores a little HP. Food takes the form of Taiwanese snacks, fruit and dishes. | Restaurants, cafés, supermarkets and farm harvests |
-| Medkits | Restore a large amount of HP. | Ambulances, pharmacies and occasional zombie drops |
+| Food | Restores 15 HP per item. | Restaurants, cafés, supermarkets and farm harvests |
+| Medkits | Restore 75 HP each. | Ambulances, pharmacies and occasional zombie drops |
 | Guns and attachments | Expand the choices available at safehouses. | Found while exploring |
 | Ammunition | Replenishes shared ammo pools. | Found while exploring. Law enforcement zombies sometimes drop ammo. |
 | Materials | Used to build turrets, robot dogs and traps. | Stores and occasional zombie drops |
 | Seeds | Establish a renewable food supply. | Seed shops (種子行), garden centers, gardening stalls at flower markets and supply shelves in rooftop gardens |
+
+### Taiwanese food
+
+Start with 100 maximum HP. Taiwanese snacks, fruit and meals all provide the same healing. There is no hunger meter, nutrition tracking, spoilage or cooking requirement.
+
+| Location | Examples |
+| --- | --- |
+| Convenience store | 茶葉蛋、御飯糰、關東煮 |
+| Breakfast shop | 蛋餅、蘿蔔糕、鐵板麵 |
+| Night market | 鹽酥雞、地瓜球、臭豆腐 |
+| Beverage shop | 珍珠奶茶、冬瓜茶 |
+| Fruit stand | 芭樂、蓮霧、鳳梨、香蕉 |
+| Bakery | 菠蘿麵包、蔥花麵包 |
+| Local restaurant | 滷肉飯、牛肉麵、雞肉飯 |
+| Supermarket | 乖乖-style snacks, instant noodles, canned food |
 
 ### Farming
 
