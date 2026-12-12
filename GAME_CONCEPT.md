@@ -66,9 +66,9 @@ At one safehouse, a telephone booth rings at midnight if the player is nearby. I
 
 In this comedic side mission, a homebody who is out of work and school asks the player to pick up a Shopee parcel for him. Even in the middle of a zombie outbreak, he really doesn't want to leave home.
 
-#### The 6 AM garbage truck
+#### The 6 PM garbage truck
 
-At 6 AM, a garbage truck starts playing its familiar collection melody. For a moment, it sounds as though someone is still making the morning rounds. Around the corner, a crowd has gathered by the truck. Every one of them is a zombie. The music keeps playing.
+At 6 PM, a garbage truck starts playing its familiar collection melody. For a moment, it sounds as though someone is still making the evening rounds. Around the corner, a crowd has gathered by the truck. Every one of them is a zombie. The music keeps playing.
 
 #### The abandoned wedding banquet
 
