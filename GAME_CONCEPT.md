@@ -13,11 +13,13 @@ The player sees one continuous open world of streets, cars, scooters, shops, hig
 - **Voices.** Distant emergency broadcasts play in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
 - **Tone.** The story is still open. Avoid a heavily serious or sad tone and avoid outright comedy.
 
-### Buildings and exploration
+### Buildings and shortcuts
 
 Some ground-floor stores are open to explore. Their contents reflect the kind of shop. Other ground-floor spaces have locked doors that can be opened through the game's lock or door destruction mechanics. Zombies and loot await inside.
 
 Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
+
+Some locked chain-link gates conceal routes between blocks. Destroying a gate opens the route, often rewarding curious players with a shortcut.
 
 ## Clearing a block and holding it
 
@@ -28,14 +30,20 @@ Every block starts infested. The player explores and clears streets at their own
 | Block condition | What happens on the streets | Safehouse |
 | --- | --- | --- |
 | Uncleared | The block starts full of zombies. The player can deploy a limited number of turrets. | Locked |
-| Cleared | Local zombie respawns stop. Zombies can still enter from elsewhere. The player can assign guards and place turrets throughout the block. | Unlocked for saving, fast travel and loadout management |
+| Cleared | Local zombie respawns stop. Zombies can still enter from elsewhere. The player can assign guards and place turrets throughout the block. | Unlocked for saving, fast travel, loadout management and building turrets and robot dogs |
 | Overrun | Local zombie respawns resume. The player encounters more zombies here. | Stays unlocked with all its functions |
 
 Clearing a block leaves the streets visually unchanged. The new activity comes from the resistance and the zombies it encounters. Clearing can also open access to interiors, rooftop farms and story locations.
 
+### Human NPCs
+
+**Recruitment is tentative.** The current idea is to meet and rescue people through missions. Random encounters with potential recruits on the street are outside this proposal.
+
+**NPC deaths.** Human NPCs have health bars. Zombies and environmental hazards can kill them only when the player is present to witness it. This applies to the companion and guards, including during a block overrun. How the game determines whether the player is present is still open.
+
 ### Local resistance
 
-The player can assign rescued human NPCs to guard positions anywhere in a cleared block, place turrets, or combine the two. Zombies can arrive from uncleared blocks or predefined special spawn points. They can destroy turrets and kill guards.
+The player can assign rescued human NPCs to guard positions anywhere in a cleared block, place turrets, or combine the two. Zombies can arrive from uncleared blocks or predefined special spawn points. They can destroy turrets. Guards follow the same rule for NPC deaths during these encounters.
 
 Defenders should normally cope without the player returning. An occasional overrun gives the player more zombies to fight. It should be uncommon in defended blocks, and the player should feel free to move on without constant upkeep.
 
@@ -45,7 +53,7 @@ The exact trigger for an overrun, including what happens when a player deliberat
 
 ## Defenses
 
-Building turrets, robot dogs and traps costs materials. Gathering them should fit naturally into exploration and avoid repetitive chores.
+The player builds turrets and robot dogs at an unlocked safehouse, then deploys them outside. The limits below apply to deployed units. Turrets, robot dogs and traps all cost materials. Gathering materials should fit naturally into exploration and avoid repetitive chores.
 
 | Defense | Behavior | Limits |
 | --- | --- | --- |
@@ -67,6 +75,7 @@ The player can switch between one longarm, one sidearm, one special weapon and m
 - **Variants.** Guns within a category differ in appearance and five stats — damage, fire rate, handling, accuracy and capacity.
 - **Ammunition.** Variants in a category share an ammo type. For example, the AK-47 and M4A1 both draw from the same longarm ammo pool.
 - **Special weapons.** Examples include a flamethrower and an RPG.
+- **Throwables.** Examples include grenades and Molotov cocktails.
 - **Attachments.** At a safehouse, the player can customize owned guns with a silencer, stability upgrade, optics (e.g. 1–2×, 3–5× or 7–10×), capacity upgrade, weapon skin or lightweight upgrade. Skins are cosmetic.
 
 ## Zombie behavior
@@ -89,7 +98,7 @@ A pursuing zombie eventually loses track of the player. The length of time is un
 
 ## Loot and reasons to explore
 
-Exploring new areas advances the story, gives the player opportunities to rescue people for the resistance and expands the player's collection of guns and attachments. Store type influences what the player finds.
+Exploring new areas advances the story and expands the player's collection of guns and attachments. Store type influences what the player finds.
 
 | Loot | Purpose | Where to find it |
 | --- | --- | --- |
@@ -124,6 +133,6 @@ Some blocks have predefined planting sites, including rooftop farms. Supply seed
 Encourage players to experiment with objects and scenery.
 
 - The player can pick up and throw explosive props such as gas canisters, then shoot them to trigger an explosion.
-- Fire spreads, burns the player and zombies, and can trigger explosive props.
+- Fire spreads and can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
 - Destroying certain objects can trigger a larger collapse that clears all zombies in the affected area. Some collapses also open a new route.
