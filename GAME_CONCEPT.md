@@ -22,13 +22,17 @@ The player sees one continuous open world of streets, cars, scooters, shops, hig
 | Neighborhood landmarks | Post offices, temples (寺廟) and small Earth God shrines (土地公廟) |
 | Signs and banners | Taiwanese road signs, Traditional Chinese storefront signs and political candidates' campaign banners (競選布條) |
 
-### Day and night
+### Day, night and weather
 
 Taipei goes through a full day–night cycle. Power outages leave some streets and buildings unlit after dark. A place that felt familiar during the day can be unnerving to explore at night. Players caught outside after sunset can use a flashlight equipped on their gun to find their way home.
+
+Weather changes as the player explores Taipei. During heavy rain, water pours from rooftop structures, rain drums on metal awnings and shop signs reflect on the wet pavement underfoot.
 
 ### Buildings and shortcuts
 
 Some ground-floor stores are open to explore. Their contents reflect the kind of shop. Other ground-floor spaces have locked doors that can be opened through the game's lock or door destruction mechanics. Zombies and loot await inside.
+
+The player can also break a window and climb into certain buildings. In some stores this sets off an alarm, drawing nearby zombies to the shop.
 
 Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
 
@@ -36,7 +40,25 @@ Some locked chain-link gates conceal routes between blocks. Destroying a gate op
 
 ### Scripted events
 
+#### A one-way trip
+
 In certain buildings, the way in becomes a one-way trip. The player might drop from the end of a ladder or see the entrance collapse behind them. Finding another exit becomes the immediate goal. In a more unsettling version, the event separates the player from their companion, leaving them to explore alone.
+
+#### The supermarket blackout
+
+The player and their companion enter a brightly lit PX Mart (全聯福利中心). Refrigerators hum beneath the soft store music. The lights, the music and the hum all cut out at once.
+
+A few seconds pass before the emergency lights come on. Somewhere between the aisles, something falls off a shelf. The companion whispers.
+
+> 「欸……你有沒有聽到？」
+
+#### The military Jeep crash
+
+Just as the player enters the area, a military Jeep slams into a wall at high speed. The bang draws a crowd of zombies already positioned nearby for this encounter. The player can stay, fend them off and collect valuable gear from the wreck, or walk away before the crowd closes in.
+
+#### The midnight call
+
+At one safehouse, a telephone booth rings at midnight if the player is nearby. If they pick up the receiver, a mysterious voice speaks from the other end of the line.
 
 ## Clearing a block and holding it
 
@@ -50,17 +72,21 @@ Every block starts infested. The player explores and clears streets at their own
 | Cleared | Local zombie respawns stop. Zombies can still enter from elsewhere. The player can assign guards and place turrets throughout the block. | Unlocked for saving, fast travel, loadout management and building turrets and robot dogs |
 | Overrun | Local zombie respawns resume. The player encounters more zombies here. | Stays unlocked with all its functions |
 
+Every safehouse has a bed. The player can sleep until daylight or skip ahead to nightfall.
+
 Clearing a block leaves the streets visually unchanged. The new activity comes from the resistance and the zombies it encounters. Clearing can also open access to interiors, rooftop farms and story locations.
 
 ### Player progression (tentative)
 
 The number of blocks the player has cleared drives a small set of upgrades. Maximum health and stamina grow gradually. Sprinting consumes stamina.
 
-| Upgrade | Starting value | Eventual maximum |
+| Upgrade | Starting value | Final value |
 | --- | ---: | ---: |
 | Maximum health | 100 HP | 200 HP |
 | Maximum stamina | 100 points | 200 points |
 | Robot dogs deployed at once | 1 | 3 |
+| Maximum turrets deployed in uncleared areas | 1 | 3 |
+| Material cost of building resistance defenses | 100% of base cost | 50% of base cost |
 
 The milestones for these upgrades and how overruns affect the count are still open.
 
@@ -86,11 +112,11 @@ The player builds turrets and robot dogs at an unlocked safehouse, then deploys 
 
 | Defense | Behavior | Limits |
 | --- | --- | --- |
-| Turret | Automatically fires at the closest enemy. | Unlimited ammunition, limited HP. No placement cap in cleared blocks. In uncleared areas the intended cap ranges from one to five, depending on skill points. |
+| Turret | Automatically fires at the closest enemy. | Unlimited ammunition, limited HP. No placement cap in cleared blocks. In uncleared areas the cap rises from one to three as the player clears blocks. |
 | Robot dog | A four-legged mobile turret follows the player and shoots zombies. | Initially one deployed at a time, rising to three as the player clears blocks. Unlimited ammunition, limited HP. |
 | Traps | Reward creative placement and give the player more ways to engage zombies. | Specific types and effects are undecided. |
 
-The skill tree and how skill points affect the turret limit are still under consideration.
+Whether to include a skill tree remains open.
 
 ## First-person action and loadouts
 
@@ -120,7 +146,7 @@ The player, turrets, robot dogs, the companion and guards all have equal priorit
 | Sees a valid target | Pursue or attack it. Sight takes priority over sound. |
 | Hears the player's footsteps | If there is no visible target, pursue the player. Crouching eliminates footstep noise and reduces the chance of being spotted. |
 | Hears unsilenced gunfire | Nearby zombies without a higher-priority cue move toward the source of the sound. |
-| Hears an explosion | The sound attracts zombies. Sight still takes priority. |
+| Hears an explosion, a store alarm or the Jeep crash | Move toward the sound. Sight still takes priority. |
 | A silenced gun fires | The shot itself never alerts zombies, even at close range. |
 
 A pursuing zombie eventually loses track of the player. The length of time is undecided.
