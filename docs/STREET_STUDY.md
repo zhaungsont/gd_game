@@ -4,7 +4,7 @@ Open [taipei_study.tscn](../scenes/district/taipei_study.tscn) in Godot 4.5.1 an
 
 On a clean checkout let Godot finish importing the embedded model textures. If a generated image is missing on the first scan, reopen the project for a second import pass. The district test below also checks the meshes.
 
-**Walk the boulevard.** Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. The scene starts at sunset. Walk toward the burning sedan and continue through the gap at 防疫檢查站 to reach the elevated line. Compare how the signs, tiled columns and street read in the three lighting presets.
+**Walk the boulevard.** Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. The scene starts at sunset. Walk toward the burning sedan and continue through the gap at 防疫檢查站 to reach the elevated line. Compare how the signs, tiled columns and street read in the four lighting presets.
 
 | Input | In the running study |
 | --- | --- |
@@ -12,8 +12,11 @@ On a clean checkout let Godot finish importing the embedded model textures. If a
 | 1, 2, 3 | Daylight panorama, sunset, night |
 | 4 | Toggle the north-up overview. Movement pauses while overhead. |
 | 5, 6 | Jump to the checkpoint or the market-side cordon |
+| 7, 8 | Bus viewpoint, overcast sky |
 | R | Return to the Start marker |
 | Esc, left click | Release or recapture the mouse |
+
+For a 1920 × 1080 preview, use **Project → Project Settings → Display → Window**. The viewport is 1920 × 1080 with both window overrides at 0. In the editor's **Game** panel, turn off embedding before launching with F6 if the game is being scaled to fit the panel. The project still renders the viewport internally at 1080p in its default 16:9 window.
 
 ## Hand-place a prop in the whole street
 
@@ -27,6 +30,8 @@ Use the local scene tree to make edits. Changes in the Remote tree during play a
 The **Outbreak** instance holds the [checkpoint and viaduct](../scenes/district/quarantine.tscn). Open that scene to move an existing barrier or reposition a wreck. The effects are separate nodes. When moving a burning car, move its flame, smoke and glow with it. For a clean comparison toggle the eye beside Outbreak. The wet pavement and lighting presets are shared across the map.
 
 See the [asset library, pack licenses and MVP art priorities](ASSET_LIBRARY.md).
+
+Use [aftermath.tscn](../scenes/district/aftermath.tscn) for the new bus corridor. The [city kit](../scenes/district/kit/city/) supplies the replacement streetlights, shutters and scooters. The previous lamp and OLA scooter files remain available as references. All new sources are listed in [West approach and surface credits](ASSET_LIBRARY.md#west-approach-and-surface-credits).
 
 ## What is built
 
@@ -48,7 +53,7 @@ This is a 380 m × 380 m layout study. Most of the area away from the boulevard 
 - Compare one photo at walking height on a sunny day, one under a covered walkway, and one at night or in rain. Give each a short note about which detail matters. A loose overhead sketch with paths and doors will guide placement better than a polished painting alone.
 - Build one convincing storefront at a time. Vary shutter paint, AC drains, 鐵窗, worn signs, parking marks, drains, meter boxes, pots, water stains and faded notices. Check the silhouettes against the street before adding more clutter.
 - Start with 1K repeatable base color, OpenGL normal and roughness maps. Try 2K only where the close-up looks soft. Save custom illustration for local signs, menus and decals. [Material files](../assets/materials/) use world scale in metres.
-- Keep the three light presets for comparison before blending a time cycle. Next compare the sound of rain on the road and under cover. Test one frame with the HUD off before deciding whether more screen effects help.
+- Keep the four light presets for comparison before blending a time cycle. Next compare the sound of rain on the road and under cover. Test one frame with the HUD off before deciding whether more screen effects help.
 
 Run [the scene checks](../tests/district_test.gd) from the project root with the local Godot executable.
 

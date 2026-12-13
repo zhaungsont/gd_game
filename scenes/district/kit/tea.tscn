@@ -1,6 +1,7 @@
-[gd_scene load_steps=53 format=3]
+[gd_scene load_steps=54 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="1_ce5et"]
+[ext_resource type="Material" path="res://assets/materials/paintedplaster015/paintedplaster015.tres" id="1_m60vu"]
 [ext_resource type="Material" path="res://assets/materials/square_tiled_wall/square_tiled_wall.tres" id="2_m60vu"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_2dr2g"]
@@ -208,6 +209,7 @@ size = Vector3(0.15, 2.28, 0.18)
 
 [node name="Stone" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+material_override = ExtResource("1_m60vu")
 mesh = SubResource("BoxMesh_2dr2g")
 
 [node name="Collision" type="StaticBody3D" parent="Stone"]

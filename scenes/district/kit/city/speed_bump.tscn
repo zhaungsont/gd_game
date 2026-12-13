@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/speed_bump/speed_bump_2.res" id="1_sqsy1"]
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/speed_bump/speed_bump_3.res" id="2_r0btc"]
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/speed_bump/speed_bump_4.res" id="3_xa3f7"]
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/speed_bump/speed_bump_5.res" id="4_lnpon"]
+
+[node name="SpeedBump" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="."]
+transform = Transform3D(0.87, 0, 0, 0, 0.87, 0, 0, 0, 0.87, -5.5506, 0.0435, -0.0032911734)
+
+[node name="Part2" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, 0.22, -4.440892e-18, -9.860761e-34)
+visibility_range_end = 82.0
+mesh = ExtResource("1_sqsy1")
+
+[node name="Part3" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, 0.22, -4.440892e-18, -9.860761e-34)
+visibility_range_end = 82.0
+mesh = ExtResource("2_r0btc")
+
+[node name="Part4" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, 0.22, -4.440892e-18, -9.860761e-34)
+visibility_range_end = 82.0
+mesh = ExtResource("3_xa3f7")
+
+[node name="Part5" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, 0.22, -4.440892e-18, -9.860761e-34)
+visibility_range_end = 82.0
+mesh = ExtResource("4_lnpon")

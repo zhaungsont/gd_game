@@ -1,0 +1,136 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/paintedplaster015/paintedplaster015.tres" id="1_1eb3h"]
+[ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="2_l7u4g"]
+[ext_resource type="Material" path="res://assets/materials/painted_metal_shutter/painted_metal_shutter.tres" id="3_y0vlq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4cruc"]
+material = ExtResource("2_l7u4g")
+size = Vector3(4.86, 3.16, 0.37)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2dvb"]
+size = Vector3(4.86, 3.16, 0.37)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0odox"]
+albedo_color = Color(0.16078432, 0.32156864, 0.31764707, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_yryqq"]
+material = SubResource("StandardMaterial3D_0odox")
+size = Vector3(4.81, 0.84, 0.21)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i76cl"]
+albedo_color = Color(0.9607843, 0.92941177, 0.85882354, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5skw"]
+material = SubResource("StandardMaterial3D_i76cl")
+size = Vector3(4.75, 0.034, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c7sle"]
+material = SubResource("StandardMaterial3D_i76cl")
+size = Vector3(4.75, 0.034, 0.02)
+
+[sub_resource type="SystemFont" id="SystemFont_qa8pe"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_8c02s"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc7c7"]
+albedo_color = Color(0.3372549, 0.37254903, 0.36862746, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_183sh"]
+material = SubResource("StandardMaterial3D_yc7c7")
+size = Vector3(4.53, 2.28, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wct5j"]
+albedo_color = Color(0.21568628, 0.2509804, 0.24313726, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryfam"]
+material = SubResource("StandardMaterial3D_wct5j")
+size = Vector3(4.51, 0.17, 0.05)
+
+[sub_resource type="SystemFont" id="SystemFont_qj51n"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="BoxMesh" id="BoxMesh_sw83y"]
+material = ExtResource("2_l7u4g")
+size = Vector3(0.15, 2.28, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uiawx"]
+material = ExtResource("2_l7u4g")
+size = Vector3(0.15, 2.28, 0.18)
+
+[node name="MetalShutter" type="Node3D"]
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+material_override = ExtResource("1_1eb3h")
+mesh = SubResource("BoxMesh_4cruc")
+
+[node name="Collision" type="StaticBody3D" parent="Stone"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stone/Collision"]
+shape = SubResource("BoxShape3D_y2dvb")
+
+[node name="ShopSign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0.23)
+mesh = SubResource("BoxMesh_yryqq")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.35)
+mesh = SubResource("BoxMesh_u5skw")
+
+[node name="Trim2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.09, 0.35)
+mesh = SubResource("BoxMesh_c7sle")
+
+[node name="Lettering" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.36)
+pixel_size = 0.0035892858
+modulate = Color(0.9607843, 0.92941177, 0.85882354, 1)
+text = "建 成 水 電 行"
+font = SubResource("SystemFont_qa8pe")
+font_size = 112
+outline_size = 0
+
+[node name="Lettering2" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, 0.36)
+pixel_size = 0.0012053571
+modulate = Color(0.9607843, 0.92941177, 0.85882354, 1)
+text = "衛浴設備     冷氣安裝     維修服務"
+font = SubResource("SystemFont_8c02s")
+font_size = 112
+outline_size = 0
+
+[node name="Shutter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0.21)
+material_override = ExtResource("3_y0vlq")
+mesh = SubResource("BoxMesh_183sh")
+
+[node name="Lock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.258)
+mesh = SubResource("BoxMesh_ryfam")
+
+[node name="Lettering3" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, 0.28)
+pixel_size = 0.0029464285
+modulate = Color(0.54509807, 0.23921569, 0.1882353, 1)
+text = "休  息"
+font = SubResource("SystemFont_qj51n")
+font_size = 112
+outline_size = 0
+
+[node name="Jamb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 1.14, 0.25)
+mesh = SubResource("BoxMesh_sw83y")
+
+[node name="Jamb2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 1.14, 0.25)
+mesh = SubResource("BoxMesh_uiawx")

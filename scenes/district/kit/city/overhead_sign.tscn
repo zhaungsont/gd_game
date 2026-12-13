@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/gantry/overhead_sign_4.res" id="1_dpg54"]
+[ext_resource type="ArrayMesh" path="res://assets/street/traffic/gantry/overhead_sign_5.res" id="2_8j6hv"]
+
+[node name="OverheadSign" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="."]
+transform = Transform3D(0.055, 0, 0, 0, 0.055, 0, 0, 0, 0.055, 0, -1.1170585e-15, 5.5)
+
+[node name="Part4" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(1.9150634, 0, 0, 0, 1.9150634, -4.252295e-16, 0, 4.252295e-16, 1.9150634, 0, 2.220446e-14, -100)
+visibility_range_end = 82.0
+mesh = ExtResource("1_dpg54")
+
+[node name="Part5" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(1.9150634, 0, 0, 0, 1.9150634, -4.252295e-16, 0, 4.252295e-16, 1.9150634, 0, 2.220446e-14, -100)
+visibility_range_end = 82.0
+mesh = ExtResource("2_8j6hv")

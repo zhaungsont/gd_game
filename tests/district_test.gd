@@ -52,6 +52,19 @@ func _run() -> void:
 		await _ticks(12)
 		var marker = site.get_node("CheckpointView" if code == KEY_5 else "MarketView")
 		_check(actor.position.distance_to(marker.position)<0.15 and actor.is_on_floor(),"walkable "+str(marker.name))
+	var city := {}
+	for obj in site.find_children("*","Node3D",true,false):
+		if obj.scene_file_path.begins_with("res://scenes/district/kit/city/"):
+			city[obj.scene_file_path.get_file().get_basename()] = true
+	for kit in ["tw_delivery_truck","tw_classic_scooter","tw_electric_scooter","tw_scooter3","tw_pole","tw_transformer",
+			"tw_recycling_bins","tw_plastic_chair","wooden_barrier","barbed_wire","no_entry","no_parking","speed_bump",
+			"overhead_sign","destroyed_bus","streetlamp","oil_barrels","teal_shutter"]:
+		_check(city.has(kit),"new street placement "+kit)
+	await _key(KEY_7)
+	await _ticks(10)
+	_check(actor.is_on_floor() and actor.position.distance_to(site.get_node("BusView").position)<0.15,"walkable bus view")
+	await _key(KEY_8)
+	_check(site.sky.sky.sky_material is PanoramaSkyMaterial and site.sky.sky != site._day,"overcast panorama")
 	var example = site.get_node("HandPlaced/A_BreakfastLane/ExamplePlanter")
 	var moved: Vector3 = example.position+Vector3(1.3,0,0)
 	example.position = moved

@@ -2,6 +2,8 @@
 
 ## In development
 
+- Rebuilt the west approach with the supplied bus, trucks, scooters, street furniture, textured storefronts, overcast sky and 25 new surfaces. F6 opens [the street study](STREET_STUDY.md) at 1080p when that scene is active.
+
 - Organized [originals and Godot assets](ASSET_LIBRARY.md) by use. Updated project paths and local preparation instructions.
 - Added 27 placeable props, a quarantine checkpoint, elevated line, wet pavement, sunset and vehicle fire effects to the [Taipei street study](STREET_STUDY.md). Press 5 or 6 to visit the new areas.
 

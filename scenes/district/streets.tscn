@@ -1,12 +1,19 @@
-[gd_scene load_steps=387 format=3]
+[gd_scene load_steps=394 format=3]
 
+[ext_resource type="Material" path="res://assets/materials/ground110/ground110.tres" id="1_bds6s"]
 [ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="1_njy06"]
 [ext_resource type="Material" path="res://assets/materials/asphalt_02/asphalt_02.tres" id="2_oxjl3"]
 [ext_resource type="Shader" path="res://scenes/district/paint.gdshader" id="3_y82p6"]
 [ext_resource type="Texture2D" path="res://assets/materials/asphalt_02/asphalt_02_diff_1k.jpg" id="4_1vjy6"]
 [ext_resource type="Material" path="res://assets/materials/square_tiles/square_tiles.tres" id="5_bnrn8"]
-[ext_resource type="PackedScene" path="res://scenes/district/kit/lamp.tscn" id="6_te8jp"]
+[ext_resource type="Material" path="res://assets/materials/pavingstones072/pavingstones072.tres" id="6_530e8"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/road_name.tscn" id="7_aqxtn"]
+[ext_resource type="Material" path="res://assets/materials/chipped_concrete/chipped_concrete.tres" id="8_tf2va"]
+[ext_resource type="Material" path="res://assets/materials/terrazzo_tiles/terrazzo_tiles.tres" id="9_06xqh"]
+[ext_resource type="Material" path="res://assets/materials/granite_tile_04/granite_tile_04.tres" id="10_qgkmk"]
+[ext_resource type="Material" path="res://assets/materials/brick_pavement_02/brick_pavement_02.tres" id="11_s3tre"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/city/streetlamp.tscn" id="12_2fh3h"]
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="13_5wd7y"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_bds6s"]
 material = ExtResource("1_njy06")
@@ -1526,6 +1533,7 @@ size = Vector3(3.1853201, 0.026, 0.026)
 
 [node name="Footprint" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, -0.18, -30)
+material_override = ExtResource("1_bds6s")
 mesh = SubResource("BoxMesh_bds6s")
 
 [node name="Collision" type="StaticBody3D" parent="Roadbed/Footprint"]
@@ -1563,10 +1571,12 @@ mesh = SubResource("BoxMesh_pnmbj")
 
 [node name="ArcadePaving" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.015, -11.76)
+material_override = ExtResource("6_530e8")
 mesh = SubResource("BoxMesh_empci")
 
 [node name="Gutter" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.021, -9.03)
+material_override = ExtResource("8_tf2va")
 mesh = SubResource("BoxMesh_jfepk")
 
 [node name="RedCurb" type="MeshInstance3D" parent="Roadbed"]
@@ -1575,10 +1585,12 @@ mesh = SubResource("BoxMesh_bdwjj")
 
 [node name="ArcadePaving2" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.015, 11.76)
+material_override = ExtResource("9_06xqh")
 mesh = SubResource("BoxMesh_qmhtn")
 
 [node name="Gutter2" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.021, 9.03)
+material_override = ExtResource("8_tf2va")
 mesh = SubResource("BoxMesh_oj6yd")
 
 [node name="RedCurb2" type="MeshInstance3D" parent="Roadbed"]
@@ -1812,10 +1824,12 @@ mesh = SubResource("BoxMesh_3j231")
 
 [node name="ArcadePaving3" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0.015, -11.76)
+material_override = ExtResource("10_qgkmk")
 mesh = SubResource("BoxMesh_8uof3")
 
 [node name="Gutter3" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0.021, -9.03)
+material_override = ExtResource("8_tf2va")
 mesh = SubResource("BoxMesh_73wmy")
 
 [node name="RedCurb3" type="MeshInstance3D" parent="Roadbed"]
@@ -1824,10 +1838,12 @@ mesh = SubResource("BoxMesh_o5k2i")
 
 [node name="ArcadePaving4" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0.015, 11.76)
+material_override = ExtResource("11_s3tre")
 mesh = SubResource("BoxMesh_vw52y")
 
 [node name="Gutter4" type="MeshInstance3D" parent="Roadbed"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0.021, 9.03)
+material_override = ExtResource("8_tf2va")
 mesh = SubResource("BoxMesh_f0f4v")
 
 [node name="RedCurb4" type="MeshInstance3D" parent="Roadbed"]
@@ -2487,65 +2503,97 @@ outline_size = 0
 
 [node name="Poles" type="Node3D" parent="."]
 
-[node name="Lamp" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp2" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp2" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp3" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp3" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
 [node name="RoadName" type="Node3D" parent="Poles" instance=ExtResource("7_aqxtn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -51, 5.62, -8.02)
 
-[node name="Lamp4" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp4" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp5" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp5" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.95, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
 [node name="RoadName2" type="Node3D" parent="Poles" instance=ExtResource("7_aqxtn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.95, 5.62, -8.02)
 
-[node name="Lamp6" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp6" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp7" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp7" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp8" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp8" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0.05, -9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp9" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp9" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -103, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp10" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp10" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -77, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp11" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp11" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -51, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
 [node name="RoadName3" type="Node3D" parent="Poles" instance=ExtResource("7_aqxtn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -51, 5.62, 8.02)
 
-[node name="Lamp12" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp12" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -26, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp13" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp13" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.95, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
 [node name="RoadName4" type="Node3D" parent="Poles" instance=ExtResource("7_aqxtn")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.95, 5.62, 8.02)
 
-[node name="Lamp14" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp14" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 18, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp15" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp15" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 46, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
-[node name="Lamp16" type="Node3D" parent="Poles" instance=ExtResource("6_te8jp")]
+[node name="Lamp16" type="Node3D" parent="Poles" instance=ExtResource("12_2fh3h")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 72, 0.05, 9.5)
+script = ExtResource("13_5wd7y")
+far_distance = 108.0
 
 [node name="OverheadLines" type="Node3D" parent="."]
 

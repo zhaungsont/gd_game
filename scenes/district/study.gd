@@ -49,6 +49,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_light(event.keycode-KEY_1)
 		KEY_4:
 			_set_camera(not view.current)
+		KEY_7:
+			_set_camera(false)
+			actor.reset_at($BusView.position,$BusView.rotation.y)
+		KEY_8:
+			set_light(3)
 		KEY_5, KEY_6:
 			_set_camera(false)
 			var marker: Marker3D = $CheckpointView if event.keycode == KEY_5 else $MarketView
@@ -60,7 +65,13 @@ func _physics_process(_delta: float) -> void:
 
 func set_light(index: int) -> void:
 	# Comparison presets for the same view. Keep the saved editor environment intact.
-	if index == 0:
+	if index == 3:
+		var panorama := PanoramaSkyMaterial.new()
+		panorama.panorama = preload("res://assets/environment/skies/kloofendal_overcast_puresky_2k.hdr")
+		var clouds := Sky.new()
+		clouds.sky_material = panorama
+		sky.sky = clouds
+	elif index == 0:
 		sky.sky = _day
 	elif index==1:
 		var sunset := ShaderMaterial.new()
@@ -77,13 +88,13 @@ func set_light(index: int) -> void:
 		var evening := Sky.new()
 		evening.sky_material = material
 		sky.sky = evening
-	sky.background_energy_multiplier = [0.60,0.94,0.64][index]
-	sky.ambient_light_energy = [0.61,0.52,0.59][index]
-	sky.fog_light_color = Color(["d4e3ec","ac7964","243351"][index])
-	sky.fog_density = [0.0024,0.0062,0.006][index]
-	sun.rotation_degrees = [Vector3(-48,-33,0),Vector3(-11,94.8,0),Vector3(-56,-50,0)][index]
-	sun.light_color = Color(["fff2d8","ff9f63","9fbfff"][index])
-	sun.light_energy = [1.14,2.5,0.24][index]
+	sky.background_energy_multiplier = [0.60,0.87,0.64,0.54][index]
+	sky.ambient_light_energy = [0.61,0.49,0.59,0.51][index]
+	sky.fog_light_color = Color(["d4e3ec","ac7964","243351","73818b"][index])
+	sky.fog_density = [0.0024,0.008,0.006,0.008][index]
+	sun.rotation_degrees = [Vector3(-48,-33,0),Vector3(-11,94.8,0),Vector3(-56,-50,0),Vector3(-58,-15,0)][index]
+	sun.light_color = Color(["fff2d8","ff9f63","9fbfff","d3e2ef"][index])
+	sun.light_energy = [1.14,1.94,0.24,0.24][index]
 
 func _setup_guide() -> void:
 	add_child(_guide)

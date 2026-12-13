@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://scenes/district/effects/ground_detail.gdshader" id="1_6xky8"]
+[ext_resource type="Texture2D" path="res://assets/materials/manholecover008/manholecover008_alpha.png" id="2_b5ufd"]
+[ext_resource type="Texture2D" path="res://assets/materials/manholecover008/manholecover008_diff.jpg" id="3_qrtit"]
+[ext_resource type="Texture2D" path="res://assets/materials/manholecover008/manholecover008_nor_gl.jpg" id="4_jn22b"]
+
+[resource]
+resource_name = "manholecover008"
+render_priority = 0
+shader = ExtResource("1_6xky8")
+shader_parameter/paint = ExtResource("3_qrtit")
+shader_parameter/mask = ExtResource("2_b5ufd")
+shader_parameter/relief = ExtResource("4_jn22b")
+shader_parameter/grime = false

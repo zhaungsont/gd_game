@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_60.res" id="1_a70gf"]
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_61.res" id="2_xgneh"]
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_62.res" id="3_bfec1"]
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_63.res" id="4_nix86"]
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_64.res" id="5_ojwkq"]
+[ext_resource type="ArrayMesh" path="res://assets/street/signs/road_signs/no_entry_65.res" id="6_cqotb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p2xca"]
+size = Vector3(0.1, 2.5, 0.1)
+
+[node name="NoEntry" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6999998, 1.1920929e-07, -8.941116)
+
+[node name="Part60" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, -3.6999998, 2.3, 9)
+visibility_range_end = 82.0
+mesh = ExtResource("1_a70gf")
+
+[node name="Part61" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, -3.6999998, 2.2, 8.918607)
+visibility_range_end = 82.0
+mesh = ExtResource("2_xgneh")
+
+[node name="Part62" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, -3.6999998, 2.3999999, 8.918607)
+visibility_range_end = 82.0
+mesh = ExtResource("3_bfec1")
+
+[node name="Part63" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, -3.6999998, 2.2, 9.001739)
+visibility_range_end = 82.0
+mesh = ExtResource("4_nix86")
+
+[node name="Part64" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, -3.6999998, 2.3999999, 9.001739)
+visibility_range_end = 82.0
+mesh = ExtResource("5_ojwkq")
+
+[node name="Part65" type="MeshInstance3D" parent="Art"]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.220446e-18, 0, 2.220446e-18, 0.01, -3.6999998, 1.2499999, 8.9330015)
+visibility_range_end = 82.0
+mesh = ExtResource("6_cqotb")
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_p2xca")

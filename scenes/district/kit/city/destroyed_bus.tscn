@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/vehicles/buses/destroyed_bus_01/destroyed_bus_01.glb" id="1_painl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ob4x6"]
+size = Vector3(12.5, 2.96, 2.81)
+
+[node name="DestroyedBus" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_painl")]
+transform = Transform3D(0.88, 0, 0, 0, 0.88, 0, 0, 0, 0.88, 0.41307405, -0.00543136, 0.25833324)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_ob4x6")

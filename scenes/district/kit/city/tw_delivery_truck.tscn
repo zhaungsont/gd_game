@@ -1,0 +1,71 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_s7yv1"]
+[ext_resource type="Material" path="res://assets/materials/rough_linen/rough_linen.tres" id="2_vbere"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/trucks/tw_delivery_truck.fbx" id="3_j88xu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ofdrn"]
+albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nafe"]
+albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
+metallic = 0.32
+roughness = 0.56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2ygn"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xc4da"]
+albedo_color = Color(0.1254902, 0.19215687, 0.20784314, 1)
+metallic = 0.64
+roughness = 0.17
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhh6s"]
+albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
+metallic = 0.32
+roughness = 0.56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5lv0"]
+albedo_color = Color(0.3882353, 0.3764706, 0.35686275, 1)
+metallic = 0.78
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylsh2"]
+albedo_color = Color(0.14509805, 0.32156864, 0.4509804, 1)
+metallic = 0.37
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jhco"]
+albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
+metallic = 0.32
+roughness = 0.56
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8sv1w"]
+size = Vector3(1.75, 2.08, 4.34)
+
+[node name="TwDeliveryTruck" type="Node3D"]
+script = ExtResource("1_s7yv1")
+finishes = Dictionary[String, Material]({
+"Truck_a_HeadBase_Mesh": SubResource("StandardMaterial3D_2nafe"),
+"Truck_a_Head_Mesh": SubResource("StandardMaterial3D_ylsh2"),
+"Truck_a_PongFabric_Mesh": ExtResource("2_vbere"),
+"Truck_a_TruckBack_Mesh": SubResource("StandardMaterial3D_2jhco"),
+"Truck_a_base_Mesh": SubResource("StandardMaterial3D_dhh6s"),
+"Truck_a_glass_01_Mesh": SubResource("StandardMaterial3D_xc4da"),
+"Truck_a_iron_Mesh": SubResource("StandardMaterial3D_b5lv0"),
+"Truck_a_lights_Mesh": SubResource("StandardMaterial3D_g2ygn"),
+"Truck_a_tire_Mesh": SubResource("StandardMaterial3D_ofdrn")
+})
+far_distance = 100.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("3_j88xu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0015706337, -0.11485124)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_8sv1w")

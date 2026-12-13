@@ -58,3 +58,37 @@ The adapted [steel_obstacle.glb](../assets/street/checkpoint/steel_obstacle/stee
 | [Abandoned Car - BMW E30 Sedan](https://sketchfab.com/3d-models/abandoned-car-bmw-e30-sedan-32498418a32d43a78d0847ce4c55fcb0) | [ROH3D](https://sketchfab.com/roh3d) | [sedan](../scenes/district/kit/outbreak/sedan.tscn) | [BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 See also the [base street art and material credits](STREET_STUDY.md#credits-and-sources) and [gameplay trial credits](TRIAL_ASSETS.md).
+
+## West approach and surface credits
+
+The [Aftermath scene](../scenes/district/aftermath.tscn) and [city kit](../scenes/district/kit/city/) add a burned bus, utility poles, wires, vehicles, market furnishings, roof structures and road repairs. The saved instances can be moved in the local scene tree. BusWreck holds the props around the bus. The road surface details are under RoadWear. Move the associated prop copies and collision with the parent. The road signs and speed bump use selected mesh resources from their packs. The other meshes remain available in the original files.
+
+The eight GLB models below are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) according to their embedded metadata. Changes include scale, pivot, placement, selected parts, import resolution, collision and visibility ranges. Keep this credit with the street study.
+
+| Download | Author | Project file |
+| --- | --- | --- |
+| [Barbed Wire](https://sketchfab.com/3d-models/barbed-wire-55ecdba178e94003856fb2aad45d7a31) | [CliffUnderside](https://sketchfab.com/CliffUnderside) | [barbed_wire.glb](../assets/street/checkpoint/coil/barbed_wire.glb) |
+| [Barrier _ Wooden_ Barbed_ Wire Protection_13_MB](https://sketchfab.com/3d-models/barrier---wooden--barbed--wire-protection-13-mb-a99f8daa113a4439b24869e41643ecb4) | [Mehdi Shahsavan](https://sketchfab.com/ahmagh2e) | [wooden_barrier.glb](../assets/street/checkpoint/wooden_barrier/wooden_barrier.glb) |
+| [Bridge street light 3](https://sketchfab.com/3d-models/bridge-street-light-3-758491c162e74077950a67fda4953b6c) | [Streetlights & ETC](https://sketchfab.com/daffyxxcoolxx) | [bridge_street_light_3.glb](../assets/street/fixtures/lighting/bridge_street_light_3.glb) |
+| [Chinese Road Signs (32 road signs and more)](https://sketchfab.com/3d-models/chinese-road-signs-32-road-signs-and-more-241ed4fd2fc145259ff9b51bd6f04877) | [bobymonsuta](https://sketchfab.com/bobymonsuta) | [chinese_road_signs_32_road_signs_and_more.glb](../assets/street/signs/road_signs/chinese_road_signs_32_road_signs_and_more.glb) |
+| [Oil barrel](https://sketchfab.com/3d-models/oil-barrel-ec37cc2a844f4f0ca0873d85a8b3b976) | [farsmok](https://sketchfab.com/farsmok) | [oil_barrel.glb](../assets/props/containers/oil_barrel/oil_barrel.glb) |
+| [Road Traffic Sign](https://sketchfab.com/3d-models/road-traffic-sign-13eeb2da01c046a1a0fc8ce8a7e262ab) | [Solarliu](https://sketchfab.com/jacky15621419) | [road_traffic_sign.glb](../assets/street/traffic/gantry/road_traffic_sign.glb) |
+| [speed bump Bump the traffic Avenue_13MB](https://sketchfab.com/3d-models/speed-bump-bump-the-traffic-avenue-13mb-5cab02a4935044218cec674e29f2df0c) | [Mehdi Shahsavan](https://sketchfab.com/ahmagh2e) | [speed_bump.glb](../assets/street/traffic/speed_bump/speed_bump.glb) |
+| [destroyed Bus 01](https://sketchfab.com/3d-models/destroyed-bus-01-fdf39ca893a64368af45f82a6b6d68a4) | [o0ozexo0o](https://sketchfab.com/dadndan0091) | [destroyed_bus_01.glb](../assets/vehicles/buses/destroyed_bus_01/destroyed_bus_01.glb) |
+
+The supplied FBX models had no external image references. We applied material finishes by part name. No separate author or license information came with these files. Confirm their distribution rights before publishing a build or repository containing them.
+
+| Supplied FBX name | Project path |
+| --- | --- |
+| `09ce5918feb34a8f8d400d0e192feeee.FBX` | [assets/vehicles/trucks/tw_delivery_truck.fbx](../assets/vehicles/trucks/tw_delivery_truck.fbx) |
+| `245e3a9cf7094b93af2c5ae405f28cae.FBX` | [assets/vehicles/scooters/tw_classic_scooter.fbx](../assets/vehicles/scooters/tw_classic_scooter.fbx) |
+| `62eb4b42fe6b467fa88cf2ae3cdc775e.FBX` | [assets/vehicles/scooters/tw_electric_scooter.fbx](../assets/vehicles/scooters/tw_electric_scooter.fbx) |
+| `c528b839bf1c494cadbdb370e42fd23d.FBX` | [assets/street/fixtures/tw_recycling_bins.fbx](../assets/street/fixtures/tw_recycling_bins.fbx) |
+| `tw_plastic_chair.FBX` | [assets/street/fixtures/tw_plastic_chair.fbx](../assets/street/fixtures/tw_plastic_chair.fbx) |
+| `tw_pole.fbx` | [assets/street/utilities/tw_pole.fbx](../assets/street/utilities/tw_pole.fbx) |
+| `tw_scooter3.FBX` | [assets/vehicles/scooters/tw_scooter3.fbx](../assets/vehicles/scooters/tw_scooter3.fbx) |
+| `tw_transformer.fbx` | [assets/street/utilities/tw_transformer.fbx](../assets/street/utilities/tw_transformer.fbx) |
+
+The [original ambientCG archives](../source_art/ambientcg/) are kept outside the import scan via `.gdignore`. Game copies in [materials](../assets/materials/) use OpenGL normals, color, roughness, ambient occlusion, metalness or opacity as appropriate. Most color and normal maps are limited to 1K. The [ambientCG CC0 license](https://docs.ambientcg.com/license/) applies to [Bricks066](https://ambientcg.com/view?id=Bricks066), [Concrete026](https://ambientcg.com/view?id=Concrete026), [Concrete042C](https://ambientcg.com/view?id=Concrete042C), [CorrugatedSteel009](https://ambientcg.com/view?id=CorrugatedSteel009), [Ground110](https://ambientcg.com/view?id=Ground110), [ManholeCover008](https://ambientcg.com/view?id=ManholeCover008), [PaintedPlaster014](https://ambientcg.com/view?id=PaintedPlaster014), [PaintedPlaster015](https://ambientcg.com/view?id=PaintedPlaster015), [PavingStones072](https://ambientcg.com/view?id=PavingStones072), [PavingStones107](https://ambientcg.com/view?id=PavingStones107), [SurfaceImperfections001](https://ambientcg.com/view?id=SurfaceImperfections001), [TactilePaving003](https://ambientcg.com/view?id=TactilePaving003), [Tiles136C](https://ambientcg.com/view?id=Tiles136C).
+
+The additional surfaces and sky are from [Poly Haven, CC0](https://polyhaven.com/license). They include [Painted Metal Shutter](https://polyhaven.com/a/painted_metal_shutter), [Rusty Metal Shutter](https://polyhaven.com/a/rusty_metal_shutter), [Long White Tiles](https://polyhaven.com/a/long_white_tiles), [Terrazzo Tiles](https://polyhaven.com/a/terrazzo_tiles), [Concrete Pavement 02](https://polyhaven.com/a/concrete_pavement_02), [Brick Pavement 02](https://polyhaven.com/a/brick_pavement_02), [Granite Tile 04](https://polyhaven.com/a/granite_tile_04), [Worn Mossy Plasterwall](https://polyhaven.com/a/worn_mossy_plasterwall), [Chipped Concrete](https://polyhaven.com/a/chipped_concrete), [Worn Corrugated Iron](https://polyhaven.com/a/worn_corrugated_iron), [Metal Grate Rusty](https://polyhaven.com/a/metal_grate_rusty), [Rough Linen](https://polyhaven.com/a/rough_linen), [Kloofendal Overcast (Pure Sky)](https://polyhaven.com/a/kloofendal_overcast_puresky).

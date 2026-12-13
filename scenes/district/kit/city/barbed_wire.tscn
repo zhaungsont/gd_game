@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_6f8n8"]
+[ext_resource type="PackedScene" path="res://assets/street/checkpoint/coil/barbed_wire.glb" id="2_266bh"]
+
+[node name="BarbedWire" type="Node3D"]
+script = ExtResource("1_6f8n8")
+far_distance = 39.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_266bh")]
+transform = Transform3D(26, 0, 0, 0, 26, 0, 0, 0, 26, -0.40892076, 0.25009, 0.13978256)

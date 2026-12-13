@@ -1,0 +1,97 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_yta8k"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/scooters/tw_classic_scooter.fbx" id="2_6lc53"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k884e"]
+albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_536mb"]
+albedo_color = Color(0.5176471, 0.16078432, 0.13333334, 1)
+metallic = 0.25
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gom73"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l88xw"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7e76"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb74r"]
+albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwgsa"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nps43"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi5ne"]
+albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
+metallic = 0.18
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_addx4"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjwe5"]
+albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
+metallic = 0.3
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rs4b"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lmjmn"]
+albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
+roughness = 0.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2md0"]
+size = Vector3(0.52, 1.1, 1.65)
+
+[node name="TwClassicScooter" type="Node3D"]
+script = ExtResource("1_yta8k")
+finishes = Dictionary[String, Material]({
+"Scooter_b_BodyGray_Mesh": SubResource("StandardMaterial3D_gjwe5"),
+"Scooter_b_BodyRed_Mesh": SubResource("StandardMaterial3D_536mb"),
+"Scooter_b_DashBoard_Mesh": SubResource("StandardMaterial3D_k884e"),
+"Scooter_b_FrontDeco_Mesh": SubResource("StandardMaterial3D_j7e76"),
+"Scooter_b_FrontLightBulb_Mesh": SubResource("StandardMaterial3D_l88xw"),
+"Scooter_b_FrontLightCap_Mesh": SubResource("StandardMaterial3D_nps43"),
+"Scooter_b_FrontLightSilver_Mesh": SubResource("StandardMaterial3D_rwgsa"),
+"Scooter_b_HeadLightBulb_Mesh": SubResource("StandardMaterial3D_addx4"),
+"Scooter_b_HeadLightGlass_Mesh": SubResource("StandardMaterial3D_gom73"),
+"Scooter_b_LightSilver_Mesh": SubResource("StandardMaterial3D_2rs4b"),
+"Scooter_b_Parts_Mesh": SubResource("StandardMaterial3D_gi5ne"),
+"Scooter_b_Step_Mesh": SubResource("StandardMaterial3D_nb74r"),
+"Scooter_b_Tire_Mesh": SubResource("StandardMaterial3D_lmjmn")
+})
+far_distance = 54.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_6lc53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0003565848, -0.001283778, 0.13205361)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_o2md0")

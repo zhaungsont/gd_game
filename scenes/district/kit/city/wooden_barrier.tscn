@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_rle0d"]
+[ext_resource type="PackedScene" path="res://assets/street/checkpoint/wooden_barrier/wooden_barrier.glb" id="2_nexuf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t8l31"]
+size = Vector3(4.76, 1.35, 1.14)
+
+[node name="WoodenBarrier" type="Node3D"]
+script = ExtResource("1_rle0d")
+far_distance = 64.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_nexuf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.536743e-07, 0.84621644, 8.34465e-07)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_t8l31")

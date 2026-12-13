@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_krb7o"]
+[ext_resource type="PackedScene" path="res://assets/street/fixtures/tw_plastic_chair.fbx" id="2_37uuu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pi41f"]
+albedo_color = Color(0.14509805, 0.27058825, 0.29803923, 1)
+metallic = 0.13
+roughness = 0.57
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4t5f"]
+albedo_color = Color(0.63529414, 0.18431373, 0.15294118, 1)
+metallic = 0.13
+roughness = 0.57
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43e12"]
+albedo_color = Color(0.14509805, 0.27058825, 0.29803923, 1)
+metallic = 0.13
+roughness = 0.57
+
+[node name="TwPlasticChair" type="Node3D"]
+script = ExtResource("1_krb7o")
+finishes = Dictionary[String, Material]({
+"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
+"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
+"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
+})
+far_distance = 42.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_37uuu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010001838, 0.0011835417, -7.4505806e-08)

@@ -1,0 +1,63 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_7clca"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/scooters/tw_scooter3.fbx" id="2_vquca"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p2rn"]
+albedo_color = Color(0.7647059, 0.7254902, 0.64705884, 1)
+metallic = 0.27
+roughness = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ec5cc"]
+albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
+metallic = 0.18
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6hnp0"]
+albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
+metallic = 0.3
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lty1k"]
+albedo_color = Color(0.1254902, 0.19215687, 0.20784314, 1)
+metallic = 0.64
+roughness = 0.17
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ixgp"]
+albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_koru3"]
+albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
+metallic = 0.68
+roughness = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmkih"]
+albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
+metallic = 0.3
+roughness = 0.54
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gon6p"]
+size = Vector3(0.57, 1.13, 1.75)
+
+[node name="TwScooter3" type="Node3D"]
+script = ExtResource("1_7clca")
+finishes = Dictionary[String, Material]({
+"Scooter_d_BoardSP_Mesh": SubResource("StandardMaterial3D_ec5cc"),
+"Scooter_d_Board_BodyShell_Mesh": SubResource("StandardMaterial3D_8p2rn"),
+"Scooter_d_Board_Light_Mesh": SubResource("StandardMaterial3D_koru3"),
+"Scooter_d_Board_MachineStuff_Mesh": SubResource("StandardMaterial3D_nmkih"),
+"Scooter_d_Board_Mirror_Mesh": SubResource("StandardMaterial3D_lty1k"),
+"Scooter_d_Board_Tire_Mesh": SubResource("StandardMaterial3D_3ixgp"),
+"Scooter_d_Board_bodyGray_Mesh": SubResource("StandardMaterial3D_6hnp0")
+})
+far_distance = 54.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_vquca")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, -0.0024890064, 0.047997534)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_gon6p")

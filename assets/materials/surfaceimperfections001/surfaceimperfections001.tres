@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://scenes/district/effects/ground_detail.gdshader" id="1_hfjlq"]
+[ext_resource type="Texture2D" path="res://assets/materials/surfaceimperfections001/surfaceimperfections001_alpha.png" id="2_20xuc"]
+[ext_resource type="Texture2D" path="res://assets/materials/surfaceimperfections001/surfaceimperfections001_diff.png" id="3_wfjsy"]
+[ext_resource type="Texture2D" path="res://assets/materials/surfaceimperfections001/surfaceimperfections001_nor_gl.png" id="4_u28gb"]
+
+[resource]
+resource_name = "surfaceimperfections001"
+render_priority = 0
+shader = ExtResource("1_hfjlq")
+shader_parameter/paint = ExtResource("3_wfjsy")
+shader_parameter/mask = ExtResource("2_20xuc")
+shader_parameter/relief = ExtResource("4_u28gb")
+shader_parameter/grime = true

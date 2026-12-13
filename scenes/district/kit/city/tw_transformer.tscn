@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_ej5ev"]
+[ext_resource type="PackedScene" path="res://assets/street/utilities/tw_transformer.fbx" id="2_i0xcq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4lc"]
+albedo_color = Color(0.31764707, 0.40784314, 0.3254902, 1)
+metallic = 0.34
+roughness = 0.66
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uquve"]
+size = Vector3(0.71, 0.8, 0.94)
+
+[node name="TwTransformer" type="Node3D"]
+script = ExtResource("1_ej5ev")
+finishes = Dictionary[String, Material]({
+"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
+})
+far_distance = 60.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_i0xcq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1259995e-06, -0.000714, 4.4196844e-05)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_uquve")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=555 format=3]
+[gd_scene load_steps=557 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/sandbags.tscn" id="1_iukg6"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/concrete_barrier.tscn" id="2_28q1b"]
@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/fence.tscn" id="7_8ll1p"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/ped_barrier.tscn" id="8_efi2r"]
 [ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="9_u8ty5"]
+[ext_resource type="Material" path="res://assets/materials/concrete026/concrete026.tres" id="10_3i54x"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/sedan.tscn" id="10_jb1qt"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/tires.tscn" id="11_2wp3l"]
+[ext_resource type="Material" path="res://assets/materials/concrete042c/concrete042c.tres" id="11_mnwng"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/construction.tscn" id="12_lx46o"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/cardboard.tscn" id="13_ru6bu"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/trash.tscn" id="14_cf6xd"]
@@ -2413,10 +2415,12 @@ mesh = SubResource("BoxMesh_xahs2")
 
 [node name="Span" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 7.65, -26)
+material_override = ExtResource("10_3i54x")
 mesh = SubResource("BoxMesh_gn87w")
 
 [node name="Parapet" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.53, 9.08, -26)
+material_override = ExtResource("10_3i54x")
 mesh = SubResource("BoxMesh_cbm50")
 
 [node name="Rail" type="MeshInstance3D" parent="ElevatedLine"]
@@ -2817,10 +2821,12 @@ mesh = SubResource("BoxMesh_dis6f")
 
 [node name="Span2" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 7.65, -26)
+material_override = ExtResource("10_3i54x")
 mesh = SubResource("BoxMesh_jbaj3")
 
 [node name="Parapet2" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.53, 9.08, -26)
+material_override = ExtResource("10_3i54x")
 mesh = SubResource("BoxMesh_aqsdg")
 
 [node name="Rail2" type="MeshInstance3D" parent="ElevatedLine"]
@@ -3221,6 +3227,7 @@ mesh = SubResource("BoxMesh_ao2bw")
 
 [node name="Pillar" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -144)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_xc6a6")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar"]
@@ -3234,6 +3241,7 @@ mesh = SubResource("BoxMesh_p5tau")
 
 [node name="Pillar2" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -119)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_t6pml")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar2"]
@@ -3247,6 +3255,7 @@ mesh = SubResource("BoxMesh_euh0s")
 
 [node name="Pillar3" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -94)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_tqqwn")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar3"]
@@ -3260,6 +3269,7 @@ mesh = SubResource("BoxMesh_jenot")
 
 [node name="Pillar4" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -69)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_815b8")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar4"]
@@ -3273,6 +3283,7 @@ mesh = SubResource("BoxMesh_h68c5")
 
 [node name="Pillar5" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -44)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_0r5nl")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar5"]
@@ -3286,6 +3297,7 @@ mesh = SubResource("BoxMesh_f3km1")
 
 [node name="Pillar6" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, -18)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_a8mqq")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar6"]
@@ -3299,6 +3311,7 @@ mesh = SubResource("BoxMesh_ogjeh")
 
 [node name="Pillar7" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 18)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_ptwca")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar7"]
@@ -3312,6 +3325,7 @@ mesh = SubResource("BoxMesh_5ffj4")
 
 [node name="Pillar8" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 44)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_dxica")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar8"]
@@ -3325,6 +3339,7 @@ mesh = SubResource("BoxMesh_3i3c1")
 
 [node name="Pillar9" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 70)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_a2oy6")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar9"]
@@ -3338,6 +3353,7 @@ mesh = SubResource("BoxMesh_nex8y")
 
 [node name="Pillar10" type="MeshInstance3D" parent="ElevatedLine"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 96)
+material_override = ExtResource("11_mnwng")
 mesh = SubResource("BoxMesh_8il31")
 
 [node name="Solid" type="StaticBody3D" parent="ElevatedLine/Pillar10"]
@@ -3402,7 +3418,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.9, 0.019, 2.23)
 [node name="MarketSide" type="Node3D" parent="."]
 
 [node name="Sedan" type="Node3D" parent="MarketSide" instance=ExtResource("10_jb1qt")]
-transform = Transform3D(-0.75470966, 0, 0.65605897, 0, 1, 0, -0.65605897, 0, -0.75470966, -46.28, 0.019, -5.58)
+transform = Transform3D(-0.75470966, 0, 0.65605897, 0, 1, 0, -0.65605897, 0, -0.75470966, -81, 0.016, -4.1)
 
 [node name="Pile" type="Node3D" parent="MarketSide" instance=ExtResource("23_ulox3")]
 transform = Transform3D(0.9335804, 0, 0.35836795, 0, 1, 0, -0.35836795, 0, 0.9335804, -49.3, -0.084, -7.25)

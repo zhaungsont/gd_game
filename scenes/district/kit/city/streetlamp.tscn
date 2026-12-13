@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_ufd20"]
+[ext_resource type="PackedScene" path="res://assets/street/fixtures/lighting/bridge_street_light_3.glb" id="2_7iymv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1cqp2"]
+albedo_color = Color(0.8784314, 0.88235295, 0.79607844, 1)
+roughness = 0.65
+emission_enabled = true
+emission = Color(1, 0.91764706, 0.75686276, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_67qpw"]
+size = Vector3(0.21, 0.055, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tn1nr"]
+size = Vector3(0.25, 7, 0.25)
+
+[node name="Streetlamp" type="Node3D"]
+script = ExtResource("1_ufd20")
+far_distance = 108.0
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("2_7iymv")]
+transform = Transform3D(-8.086607e-10, 0, 0.0185, 0, 0.0185, 0, -0.0185, 0, -8.086607e-10, 3.1135504, -9.217455e-16, 3.2004998)
+
+[node name="LightPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.45, 2)
+material_override = SubResource("StandardMaterial3D_1cqp2")
+mesh = SubResource("BoxMesh_67qpw")
+
+[node name="WarmPool" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.85, 1.96)
+light_color = Color(1, 0.8666667, 0.654902, 1)
+light_energy = 3.2
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+omni_range = 10.0
+
+[node name="Solid" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid"]
+shape = SubResource("BoxShape3D_tn1nr")
