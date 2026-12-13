@@ -87,6 +87,8 @@ func _input(event: InputEvent) -> void:
 		_toggle_menu()
 	elif _menu.visible:
 		return
+	elif key == KEY_F4:
+		_go_to.call_deferred("res://scenes/encounter/range.tscn")
 	elif key == KEY_F3:
 		_switch_scene.call_deferred()
 	elif key == KEY_R:
@@ -166,7 +168,7 @@ func _draw_hud() -> void:
 	_box(w-602,h-195,560,155)
 	_text(w-576,h-156,"WASD   Move      Shift   Sprint      Alt   Walk",23)
 	_text(w-576,h-117,"Ctrl   Duck      Space   Jump / Vault / Climb",23)
-	_text(w-576,h-78,"Q   Retry      R   Restart      Tab   Tune     F3   Street",23,MINT)
+	_text(w-576,h-78,"Q  Retry   R  Reset   Tab  Tune   F3  Street   F4  Targets",23,MINT)
 	var spread: float = 5 + 14*player.action_flash
 	_ink.draw_circle(center,5,Color("0b182b"))
 	_ink.draw_circle(center,3,WHITE)
@@ -247,7 +249,7 @@ func _build_menu() -> void:
 func _instructions(stack: Control) -> void:
 	_label(stack,"1 – 8    Practice station        Q    Retry        R    Full lap        T    75 m lane",24)
 	_label(stack,"LMB    Range pulse        F1    HUD        F2    Sync / 30 / 60 / 120 FPS",24)
-	_label(stack,"Follow the arrows. Use Space when the vault or climb prompt appears.",24,DIM)
+	_label(stack,"F4    Target trial      •      Follow the arrows. Space to vault or climb.",24,DIM)
 
 func _other_name() -> String:
 	return "F3   Street"

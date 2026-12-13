@@ -10,7 +10,7 @@ func _switch_scene() -> void:
 
 func _instructions(stack: Control) -> void:
 	_label(stack,"1 – 5    Weather        6    Street view        7    Above        8    Walk",24)
-	_label(stack,"F1    HUD        F2    FPS cap        F3    Course        R    Reset",24)
+	_label(stack,"F1    HUD        F2    FPS cap        F3    Course      F4    Targets      R    Reset",24)
 	_label(stack,"WASD to move. Try walking through the two open storefronts.",24,DIM)
 
 func _input(event: InputEvent) -> void:
@@ -42,7 +42,7 @@ func _draw_hud() -> void:
 	_text(w-393,114,"Texture memory    %.1f MiB" % (RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED)/1048576.0),22,DIM)
 	_box(42,h-145,505,105)
 	_text(68,h-104,"1 – 5   Weather      6 / 7   Views      8   Walk",23)
-	_text(68,h-66,"R   Reset      F1   HUD      F3   Course      Tab   Tune",21,MINT)
+	_text(68,h-66,"R  Reset    F1  HUD    F3  Course    F4  Targets",21,MINT)
 	if course.view == 0:
 		_box(w-432,h-145,390,105)
 		_text(w-407,h-103,"%s    /    %.1f m/s" % [player.state,player.speed],26)

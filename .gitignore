@@ -1,3 +1,9 @@
 # Godot 4 generates its import cache and editor metadata here.
 .godot/
 export_credentials.cfg
+
+# User-supplied downloads and locally licensed trial content.
+/gd_game_assets/
+/assets/local_trials/
+# Texture copies generated during GLB import.
+/assets/actors/zombie_woman_*.png*

@@ -1,6 +1,6 @@
 # POC 01 · Movement lab
 
-**Playtest question** — Would you take another lap just for the movement? Try the [playground](../scenes/playground/playground.tscn) with F6, or run the project with F5. The [original scale scene](../scenes/main.tscn) remains available separately.
+**Playtest question** — Would you take another lap just for the movement? Try the [playground](../scenes/playground/playground.tscn) with F6, or use F5 and press F3 twice from the target trial. The [original scale scene](../scenes/main.tscn) remains available separately.
 
 ## First lap
 

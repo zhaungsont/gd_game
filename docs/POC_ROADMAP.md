@@ -30,6 +30,10 @@ Build a small, untextured route with flat ground, stairs, a slope, a narrow shop
 
 **Exit check.** Complete the route repeatedly without snagging, unwanted camera motion or inconsistent traversal. Record which actions still feel awkward. Carry this controller into the street scene.
 
+## 01B · First-person feedback
+
+[Play the target trial and compare it with the street encounter](POC_01B_03.md). Test responsiveness, focus, hit feedback, animation timing and sound with the existing movement controller. [Asset sources and local setup](TRIAL_ASSETS.md).
+
 ## 02 · Taipei street and asset pipeline
 
 [Street controls, asset trial and first results](POC_02.md)
@@ -46,6 +50,8 @@ Dress a 60–80 m section of Block A with four to six buildings. Include a break
 
 ## 03 · Zombie playground
 
+[Playable trial, controls and check results](POC_01B_03.md)
+
 **Question.** Can slow zombies create pressure while leaving the player free to improvise?
 
 Use the shared player and a short street with stairs, a blind corner, a low divider, a shop and a second route. Begin with one animated character. Increase the population gradually.
@@ -57,6 +63,8 @@ Use the shared player and a short street with stairs, a blind corner, a low divi
 **Exit check.** A player can explain why a pursuit started or ended. Zombies consistently take available walking routes and groups remain interesting without faster variants.
 
 ## 04 · Combined benchmark and engine decision
+
+[Initial release benchmark and retest](POC_04.md)
 
 **Question.** Can the street art, animation, navigation and active population coexist at the intended quality?
 

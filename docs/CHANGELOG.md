@@ -2,6 +2,9 @@
 
 ## In development
 
+- F5 opens the [first-person target trial](POC_01B_03.md). F4 switches to the zombie encounter. Added a procedural character rig, navigation, hearing, debug views and repeatable group tests.
+- Added [exported street benchmark results](POC_04.md) and [source credits and local pack preparation](TRIAL_ASSETS.md).
+
 - Increased run speed from 4.5 to 6 m/s and sprint speed from 7 to 9 m/s in both scenes. Extended the [stamina lane](POC_01.md) to 75 m for the full eight-second sprint.
 
 - Added the [POC 01 movement lab](POC_01.md), shared first-person controller, tuning menu, course and repeatable physics checks. The original scale scene remains playable.
