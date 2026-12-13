@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="Environment" id="Environment_studio"]
+background_mode = 1
+background_color = Color(0.63, 0.74, 0.84, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.79, 0.87, 1, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.44, 0.5, 0.56, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Material_reference"]
+albedo_color = Color(0.98, 0.38, 0.12, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Material_concrete"]
+albedo_color = Color(0.8, 0.81, 0.8, 1)
+roughness = 0.9
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_studio")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -42, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(3.5, 2.35, 5)
+rotation_degrees = Vector3(-13, 30, 0)
+current = true
+fov = 52.0
+
+[node name="ScaleCheck" type="Node3D" parent="."]
+
+[node name="Ground" type="CSGBox3D" parent="ScaleCheck"]
+position = Vector3(0, -0.1, 0)
+size = Vector3(40, 0.2, 40)
+use_collision = true
+material = SubResource("Material_ground")
+
+[node name="MeterCube" type="CSGBox3D" parent="ScaleCheck"]
+position = Vector3(-0.85, 0.5, 0.4)
+use_collision = true
+material = SubResource("Material_reference")
+
+[node name="LeftColumn" type="CSGBox3D" parent="ScaleCheck"]
+position = Vector3(-0.35, 1.2, -1.6)
+size = Vector3(0.4, 2.4, 0.5)
+use_collision = true
+material = SubResource("Material_concrete")
+
+[node name="RightColumn" type="CSGBox3D" parent="ScaleCheck"]
+position = Vector3(1.95, 1.2, -1.6)
+size = Vector3(0.4, 2.4, 0.5)
+use_collision = true
+material = SubResource("Material_concrete")
+
+[node name="Lintel" type="CSGBox3D" parent="ScaleCheck"]
+position = Vector3(0.8, 2.6, -1.6)
+size = Vector3(2.7, 0.4, 0.5)
+use_collision = true
+material = SubResource("Material_concrete")

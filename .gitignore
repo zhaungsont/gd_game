@@ -1,0 +1,3 @@
+# Godot 4 generates its import cache and editor metadata here.
+.godot/
+export_credentials.cfg
