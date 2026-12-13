@@ -18,6 +18,8 @@ Initialize the project in the repository root. Pin the engine version and render
 
 ## 01 · Player playground
 
+[Playtest guide and first results](POC_01.md)
+
 **Question.** Is moving around enjoyable before there is an objective?
 
 Build a small, untextured route with flat ground, stairs, a slope, a narrow shop entrance, a low shutter, obstacles of different heights, a drop and a moving platform. Mark distances and heights. Include a short stretch resembling a covered sidewalk (騎樓).
@@ -29,6 +31,8 @@ Build a small, untextured route with flat ground, stairs, a slope, a narrow shop
 **Exit check.** Complete the route repeatedly without snagging, unwanted camera motion or inconsistent traversal. Record which actions still feel awkward. Carry this controller into the street scene.
 
 ## 02 · Taipei street and asset pipeline
+
+[Street controls, asset trial and first results](POC_02.md)
 
 **Question.** Can a short street look and feel like everyday Taipei on a zero-dollar asset budget?
 

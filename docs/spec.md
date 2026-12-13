@@ -96,7 +96,7 @@ Use real seconds of active play for action timings. The accelerated world clock 
 
 | Action | First playtest value |
 | --- | --- |
-| Crouch / walk / run / sprint | 1.6 / 2.8 / 4.5 / 7.0 m/s. Run is the default movement at full input. Crouching eliminates footstep noise and reduces visibility. |
+| Crouch / walk / run / sprint | 1.6 / 2.8 / 6.0 / 9.0 m/s. Run is the default movement at full input. Crouching eliminates footstep noise and reduces visibility. |
 | Acceleration / stopping | Reach running speed in 0.25 s. Stop from a run in 0.18 s on level ground. |
 | Sprint stamina | Spend 12.5 points/s. At zero return to running. Allow sprint again at 20 points. |
 | Stamina recovery | After 1 s without sprinting, regain 20 points/s to maximum. Starting pool gives 8 s of sprinting and refills from empty in 6 s including delay. |
