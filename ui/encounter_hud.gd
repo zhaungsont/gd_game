@@ -6,7 +6,7 @@ func _toggle_menu() -> void:
 	super()
 
 func _instructions(stack: Control) -> void:
-	_label(stack,"LMB   Fire     RMB   Focus     R   Reload     Q   Restart     F4   Change trial",23)
+	_label(stack,"LMB   Fire     RMB   Focus     R   Reload     Q   Restart     F4   Trial     P   Shops",23)
 	_label(stack,"1–5   Weather     F1   HUD     F2   Frame cap     M   Quiet mode",23)
 	_label(stack,"Zombies    Z   1 / 3 / 6 / 10     G   Routes     B   Test ally     N   Noise",23,DIM)
 	_label(stack,"Zombie Woman by samsikua (CC BY 4.0, adapted)     •     First-person art by LiminalProps",18,DIM)
@@ -62,15 +62,9 @@ func _draw_hud() -> void:
 	if course.debug and not training:
 		for actor in course.walkers:
 			_debug_actor(actor)
-	_box(38,36,425,103)
-	_box(38,36,6,103,AMBER)
-	_text(65,76,"01B     /     TARGET TRIAL" if training else "03     /     STREET ENCOUNTER",26,MINT)
-	var detail := "Hits    %d / %d" % [course.score,course.shots] if training else "Remaining    %d / %d" % [course.population-course.down,course.population]
-	if course.beacon_hp > 0:
-		detail += "      Ally  %d" % course.beacon_hp
-	_text(65,116,detail,26)
+	_trial_status(training)
 	_box(w-432,36,394,103)
-	_text(w-410,76,"F4     %s      F3    Street" % ("Zombies" if training else "Targets"),24)
+	_text(w-410,76,"F4   %s     P   Shops     F3   Street" % ("Zombies" if training else "Targets"),21)
 	_text(w-410,114,"%s     /     %d FPS     %.1f ms" % [course.NAMES[course.mode],Engine.get_frames_per_second(),_ms],22,DIM)
 	_box(38,h-153,510,117)
 	_bar(h-105,"HEALTH",player.hp,WHITE)
@@ -93,7 +87,7 @@ func _draw_hud() -> void:
 			_ink.draw_line(c+d*14,c+d*27,AMBER,4)
 	if player.hp == 0:
 		_center(c.x,c.y-110,"DOWN    /    Q   Replay",40,AMBER)
-	elif not training and course.down == course.population:
+	elif _show_clear():
 		_center(c.x,c.y-110,"CLEAR    /    Q   Replay      Z   Change group",30,MINT)
 	elif hands.reload_time >= 0:
 		_center(c.x,c.y+132,"RELOADING",22,DIM)
@@ -103,7 +97,23 @@ func _draw_hud() -> void:
 		_center(c.x,c.y+118,"SPACE    /    "+player.hint,24,MINT)
 	if _life>0:
 		_center(c.x,h-88,_msg,22,WHITE)
-	elif not training:
+	else:
+		_trial_hint(c,h,training)
+
+func _show_clear() -> bool:
+	return not course.range_only and course.down == course.population
+
+func _trial_status(training: bool) -> void:
+	_box(38,36,425,103)
+	_box(38,36,6,103,AMBER)
+	_text(65,76,"01B     /     TARGET TRIAL" if training else "03     /     STREET ENCOUNTER",26,MINT)
+	var detail := "Hits    %d / %d" % [course.score,course.shots] if training else "Remaining    %d / %d" % [course.population-course.down,course.population]
+	if course.beacon_hp > 0:
+		detail += "      Ally  %d" % course.beacon_hp
+	_text(65,116,detail,26)
+
+func _trial_hint(c: Vector2, h: float, training: bool) -> void:
+	if not training:
 		_center(c.x,h-78,"Z   Group     G   Routes     B   Ally     N   Noise",21,DIM)
 	else:
 		_center(c.x,h-78,"LMB   Fire      RMB   Focus      1 – 5   Weather",21,DIM)

@@ -87,6 +87,8 @@ func _input(event: InputEvent) -> void:
 		_toggle_menu()
 	elif _menu.visible:
 		return
+	elif key == KEY_P:
+		_go_to.call_deferred("res://scenes/environment/interaction.tscn")
 	elif key == KEY_F4:
 		_go_to.call_deferred("res://scenes/encounter/range.tscn")
 	elif key == KEY_F3:
@@ -209,7 +211,7 @@ func _build_menu() -> void:
 	stack.offset_right = 455
 	stack.offset_bottom = 445
 	stack.add_theme_constant_override("separation",12)
-	_label(stack,"MOVEMENT LAB     /     PAUSED",39,MINT)
+	_label(stack,"TAIPEI     /     PAUSED",39,MINT)
 	_label(stack,"Adjust this session only.  Tab or Esc to return.",25,DIM)
 	var table := GridContainer.new()
 	table.columns = 3
@@ -249,7 +251,7 @@ func _build_menu() -> void:
 func _instructions(stack: Control) -> void:
 	_label(stack,"1 – 8    Practice station        Q    Retry        R    Full lap        T    75 m lane",24)
 	_label(stack,"LMB    Range pulse        F1    HUD        F2    Sync / 30 / 60 / 120 FPS",24)
-	_label(stack,"F4    Target trial      •      Follow the arrows. Space to vault or climb.",24,DIM)
+	_label(stack,"F4    Targets     P    Shops     •     Follow the arrows. Space to vault or climb.",24,DIM)
 
 func _other_name() -> String:
 	return "F3   Street"

@@ -14,6 +14,7 @@ const SHOPS := [
 	["新   生   眼   鏡", "眼\n鏡", "243951","fffdf2","專業驗光    •    快速取件"],
 ]
 const WALLS := ["baac97","c6beb1","a5806d","c5c7b7","a8a9a0","c1a899"]
+var service_side := 0
 var rng := RandomNumberGenerator.new()
 
 func build(kind: int, index: int, open: bool) -> void:
@@ -105,17 +106,24 @@ func _interior(kind: int) -> void:
 	block(Vector3(0,1.74,-7.85),Vector3(12,3.48,0.3),WHITE,true,TILE)
 	block(Vector3(0,3.51,-3.87),Vector3(12,0.14,7.8),WHITE,true)
 	for s in [-1,1]:
-		block(Vector3(s*5.9,1.74,-3.86),Vector3(0.18,3.48,7.72),WHITE,true,TILE)
+		if s == service_side:
+			# A shared passage between the two shop interiors.
+			block(Vector3(s*5.9,1.74,-1.01),Vector3(0.18,3.48,2.02),WHITE,true,TILE)
+			block(Vector3(s*5.9,1.74,-5.92),Vector3(0.18,3.48,3.6),WHITE,true,TILE)
+			block(Vector3(s*5.9,3.04,-3.07),Vector3(0.18,0.88,2.1),WHITE,true,TILE)
+		else:
+			block(Vector3(s*5.9,1.74,-3.86),Vector3(0.18,3.48,7.72),WHITE,true,TILE)
 		block(Vector3(s*3.66,0.48,0),Vector3(4.51,0.96,0.2),"ebddbf",true,TILE)
 		block(Vector3(s*1.39,1.71,0),Vector3(0.09,3.44,0.13),STEEL,true)
-		block(Vector3(s*3.65,2.05,0),Vector3(4.39,0.055,0.085),STEEL)
-		var panel := box(Vector3(s*3.65,2.1,0),Vector3(4.4,2.22,0.05),"83b2bd")
-		var glass := paint("83b2bd")
-		glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		glass.albedo_color.a = 0.19
-		glass.roughness = 0.14
-		panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hull(Vector3(s*3.65,2.1,0),Vector3(4.4,2.22,0.08))
+		if service_side == 0:
+			block(Vector3(s*3.65,2.05,0),Vector3(4.39,0.055,0.085),STEEL)
+			var panel := box(Vector3(s*3.65,2.1,0),Vector3(4.4,2.22,0.05),"83b2bd")
+			var glass := paint("83b2bd")
+			glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			glass.albedo_color.a = 0.19
+			glass.roughness = 0.14
+			panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			hull(Vector3(s*3.65,2.1,0),Vector3(4.4,2.22,0.08))
 		block(Vector3(s*2.65,3.41,-3.94),Vector3(0.32,0.07,4.7),"ffffdf",false,LIT)
 		light(Vector3(s*2.65,2.95,-3.79),"fff2d8",2.3,6)
 	block(Vector3(0,2.48,-7.65),Vector3(9.36,1.25,0.08),"faf1d5")
@@ -125,6 +133,8 @@ func _interior(kind: int) -> void:
 	block(Vector3(0,1.055,-5.82),Vector3(7.97,0.08,0.94),STEEL)
 	for x in [-3.2,3.2]:
 		for z in [-1.67,-3.9]:
+			if service_side != 0 and z == -1.67:
+				continue
 			if kind == 0:
 				block(Vector3(x,0.78,z),Vector3(1.35,0.09,0.79),"c79864",true)
 				block(Vector3(x,0.38,z),Vector3(0.14,0.76,0.14),STEEL,true)

@@ -13,6 +13,7 @@ var mode := 0
 var view := 0
 var weather := ATMOSPHERE.new()
 var scooters := 0
+var interactive_shops := false
 
 func _ready() -> void:
 	daylight()
@@ -114,6 +115,8 @@ func _row(side: int, kinds: Array) -> void:
 		add_child(bay)
 		bay.position = Vector3(i*12-30,0,side*8.12)
 		bay.rotation.y = 0 if side < 0 else PI
+		if interactive_shops and side < 0 and i in [1,2]:
+			bay.service_side = 1 if i == 1 else -1
 		bay.build(kinds[i],i + (0 if side < 0 else 6),side < 0 and i in [1,2])
 		bay.bake()
 	for x in [-31.5,-29.5,-24.5,-22.5,-17.5,-16.5,-14.5,-7.5,-5.5,6.5,8.5,13.5,14.5,19.5,21.5,29.5]:

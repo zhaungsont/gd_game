@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Taipei MVP"
-run/main_scene="res://scenes/encounter/range.tscn"
+run/main_scene="res://scenes/environment/interaction.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 
 [display]

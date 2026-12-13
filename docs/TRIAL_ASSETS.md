@@ -16,6 +16,12 @@ The [preparation script](../tools/prepare_trial.ps1) extracts the GLB, five WAVs
 
 [Zombie Woman](https://sketchfab.com/3d-models/zombie-woman-4cd9c13dabcc4181b4546e976e444068) by [samsikua](https://sketchfab.com/samsikua), licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), as recorded in the supplied GLB metadata. The original model accompanies the source. [Walker pose](../scenes/encounter/walker_pose.gd) changes scale and axes and adds skin weights, a skeleton and animations at runtime. Godot converts legacy material maps on import and warns that gloss may differ. The generated texture copies are local. Preserve this attribution and changes notice with distributed builds.
 
+## Delivery props
+
+[Gas Bottles Set](https://sketchfab.com/3d-models/gas-bottles-set-d671d93577b546b3bc8eda586ee75b31) by [Gamefruit](https://sketchfab.com/step), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game separates the three meshes at runtime, centers and rescales them, adjusts orientation and adds physics shapes. Godot converts the material maps on import. Source and license are recorded in the supplied GLB metadata. Keep the model, import settings and this credit together. Generated PNG copies are ignored.
+
+The trial uses original placeholder sounds. Useful optional replacements are short glass and gate impacts, a rolling shutter, and looping shop alarm and fire ambience. WAV or OGG is fine. A shop shutter with a separate movable panel and a gate with distinct posts and door would be useful as textured GLBs. Include the creator, source URL and license with each download.
+
 ## Selecting downloads
 
 Prefer GLB including textures and named clips. Keep FBX if it has alternate clips, a better rig or editable source data. A glTF folder is equally useful if it includes all referenced binary and texture files. No USDZ copy is required for the present Godot pipeline. See [Godot 4.5 import formats](https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html).

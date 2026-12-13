@@ -1,5 +1,6 @@
 extends "../street/street.gd"
 ## The target course and live encounter share the actual street, controller and HUD.
+signal world_hit(body: Node3D)
 const Hands := preload("res://player/trial_view.gd")
 const Walker := preload("walker.gd")
 const Pose := preload("walker_pose.gd")
@@ -145,7 +146,7 @@ func _plate(pos: Vector3) -> void:
 	_plates[plate] = 0.0
 
 func _build_navigation() -> void:
-	# Bake once from the street's static collision proxies. Decorative details
+	# Bake from the street's static collision proxies. Decorative details
 	# and dynamic bodies never participate in the bake.
 	var mesh := NavigationMesh.new()
 	mesh.cell_size = 0.15
@@ -158,14 +159,15 @@ func _build_navigation() -> void:
 	mesh.filter_baking_aabb = AABB(Vector3(-36,-0.6,-16.2),Vector3(72,3.6,32.4))
 	var data := NavigationMeshSourceGeometryData3D.new()
 	mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
-	mesh.geometry_collision_mask = 1
+	mesh.geometry_collision_mask = 1 | 8
 	NavigationServer3D.parse_source_geometry_data(mesh,data,self)
 	NavigationServer3D.bake_from_source_geometry_data(mesh,data)
-	region = NavigationRegion3D.new()
-	region.navigation_mesh = mesh
-	add_child(region)
+	if not region:
+		region = NavigationRegion3D.new()
+		add_child(region)
 	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map,mesh.cell_size)
 	NavigationServer3D.map_set_cell_height(get_world_3d().navigation_map,mesh.cell_height)
+	region.navigation_mesh = mesh
 
 func actors() -> Array:
 	return [player,beacon] if is_instance_valid(beacon) else [player]
@@ -291,6 +293,7 @@ func _resolve() -> void:
 	if result.is_empty():
 		return
 	var entity = result.collider
+	world_hit.emit(entity)
 	if _plates.has(entity):
 		_plates[entity] = 1.1
 		entity.visible = false

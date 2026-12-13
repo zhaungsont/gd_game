@@ -83,6 +83,8 @@ Record median and 95th-percentile frame times, slow frames, CPU and GPU time whe
 
 ## 05 · Environmental interactions
 
+[Playable shopfronts, routes and checks](POC_05.md)
+
 **Question.** Does the player experiment because the surroundings respond consistently?
 
 Use the street scene to try movable props, breakable windows, alarmed stores, doors, shutters, short-lived fire, destructible scenery and a shortcut. Check which openings are readable before interaction. Repeat after leaving and returning to the active area.

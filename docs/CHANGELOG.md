@@ -2,7 +2,8 @@
 
 ## In development
 
-- F5 opens the [first-person target trial](POC_01B_03.md). F4 switches to the zombie encounter. Added a procedural character rig, navigation, hearing, debug views and repeatable group tests.
+- F5 starts [Shopfronts](POC_05.md). Try the delivery props, alarmed windows, sliding doors, shutter, shortcut, spreading fire and shelter. P returns here from the other trials.
+- F4 opens the [first-person target trial](POC_01B_03.md). Press F4 again for the zombie encounter. Added a procedural character rig, navigation, hearing, debug views and repeatable group tests.
 - Added [exported street benchmark results](POC_04.md) and [source credits and local pack preparation](TRIAL_ASSETS.md).
 
 - Increased run speed from 4.5 to 6 m/s and sprint speed from 7 to 9 m/s in both scenes. Extended the [stamina lane](POC_01.md) to 75 m for the full eight-second sprint.
