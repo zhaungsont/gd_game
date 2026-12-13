@@ -1,8 +1,8 @@
 # Game concept — Taipei zombie FPS and tower defense
 
-*Early concept for a 3D Godot game. The main story, progression systems and MVP scope are still taking shape.*
+*Creative direction for a 3D Godot game. See [the gameplay specification](spec.md) for rules, numbers, examples and open decisions.*
 
-Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Fight alongside a human companion, rescue survivors and clear infested streets to advance the story. After clearing a neighborhood, organize a local resistance and watch it defend the streets, or leave the area undefended and keep exploring.
+Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Fight alongside a human companion, rescue survivors and reduce the infestation block by block. After unlocking a neighborhood, organize a local resistance and watch it defend the streets, or leave the area undefended and keep exploring.
 
 ## Taipei at street level
 
@@ -36,7 +36,7 @@ Depending on the building, the player can open a door, break a window and climb 
 
 Players should be able to tell at a glance which entrances they can use and how. The specific visual cues for doors, windows and shutters will be decided in a later design phase.
 
-Some buildings have stairs to upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
+Some buildings have stairs to ordinary upper floors or rooftops where the player can assign guards or place turrets. Zombies cannot climb over obstacles, but they can walk up stairs and reach defenders above street level.
 
 Some locked chain-link gates conceal routes between blocks. Destroying a gate opens the route, often rewarding curious players with a shortcut.
 
@@ -74,67 +74,62 @@ At 6 PM, a garbage truck starts playing its familiar collection melody. For a mo
 
 Upstairs in an ordinary building, a wedding slideshow plays on a projector. A sentimental Mandarin love song drifts across round tables covered with untouched dishes. Behind the curtains, something moves. The couple's photos keep changing on the screen.
 
-## Clearing a block and holding it
+## Unlocking a neighborhood
 
-Every block starts infested. The player explores and clears streets at their own pace. There are no scheduled waves.
+The MVP explores a continuous stretch of Taipei spanning three to five adjoining blocks, each roughly 200 metres across and shaped by real streets and buildings. The question for a first playtest is whether an outing feels rewarding enough that the player wants to head out again.
 
-**Clearing a block permanently unlocks its safehouse. Keeping the streets clear is optional.** Players who enjoy tower defense can watch their arrangements work. Players who prefer more zombie encounters can skip placing defenders and continue the story.
+Every block starts **locked** and infested. The player can already walk its streets. Stay in the block and bring its living zombie population down to a small fraction of its original size. Keep it low for a few seconds and the block becomes **unlocked**. A zombie that wanders away counts as leaving. An incoming one can interrupt the attempt. Players can earn the unlock without tracking down every last zombie.
 
-| Block condition | What happens on the streets | Safehouse |
-| --- | --- | --- |
-| Uncleared | The block starts full of zombies. The player can deploy a limited number of turrets. | Locked |
-| Cleared | Local zombie respawns stop. Zombies can still enter from elsewhere. The player can assign guards and place turrets throughout the block. | Unlocked for saving, fast travel, loadout management and building turrets and robot dogs |
-| Overrun | Local zombie respawns resume. The player encounters more zombies here. | Stays unlocked with all its functions |
+Unlocking permanently opens the local safehouse and its associated facilities. Familiar streets look the same and can still be dangerous. Local respawns initially stop, but zombies can wander in or arrive from special spawn points. Even if all the defenders fall, the block stays unlocked. The player can leave it undefended and keep exploring.
 
-Every safehouse has a bed. The player can sleep until daylight or skip ahead to nightfall.
+### Safehouses and saving
 
-Clearing a block leaves the streets visually unchanged. The new activity comes from the resistance and the zombies it encounters. Clearing can also open access to interiors, rooftop farms and story locations.
+Each block has a safehouse. Zombies can never enter or harm people using its facilities. Visit an unlocked safehouse to save, change equipment or build defenses. The player can fast travel there and use the bed to sleep until day or night. Any rooftop farm has a protected route from inside the safehouse and is just as safe as the rooms below.
+
+Death means loading the last save and losing all unsaved progress, including any unsaved unlock. The opening stretch before the first save still needs a rule.
 
 ### Player progression (tentative)
 
-The number of blocks the player has cleared drives a small set of upgrades. Maximum health and stamina grow gradually. Sprinting consumes stamina.
-
-| Upgrade | Starting value | Final value |
-| --- | ---: | ---: |
-| Maximum health | 100 HP | 200 HP |
-| Maximum stamina | 100 points | 200 points |
-| Robot dogs deployed at once | 1 | 3 |
-| Maximum turrets deployed in uncleared areas | 1 | 3 |
-| Material cost of building resistance defenses | 100% of base cost | 50% of base cost |
-
-The milestones for these upgrades and how overruns affect upgrade progress are still open.
+Each new neighborhood unlock can increase health and sprint stamina, let the player deploy more robot dogs and more stationary turrets in locked areas, and reduce material costs. Every block counts once. The pace of these upgrades and whether to include a skill tree remain open.
 
 ### Human NPCs
 
-**Recruitment is tentative.** The current idea is to meet and rescue people through missions. Random encounters with potential recruits on the street are outside this proposal.
+**Recruitment is tentative.** The current idea is to meet and rescue people through missions. Random street recruitment remains undecided.
 
-**NPC deaths.** Human NPCs have health bars. Zombies and environmental hazards can kill them only when the player is present to witness it. This applies to the companion and guards, including during a block overrun. How the game determines whether the player is present is still open.
+Human NPCs have health bars. Zombies and environmental hazards can kill a guard or companion only when the player is present to witness it. The exact meaning of being present is still open.
 
-### Local resistance
+### Fortification and local resistance
 
-The player can assign rescued human NPCs to guard positions anywhere in a cleared block, place turrets, or combine the two. Zombies can arrive from uncleared blocks or predefined special spawn points. They can destroy turrets. Guards follow the same rule for NPC deaths during these encounters.
+A block's **fortification** consists of its assigned human guards and placed stationary turrets. Robot dogs and traveling human companions go with the player, so they contribute no fortification. Quiet moments belong here too. Guards chat, acknowledge the player, react to approaching zombies and return to their posts afterward.
 
-Defenders should normally cope without the player returning. An occasional overrun gives the player more zombies to fight. It should be uncommon in defended blocks, and the player should feel free to move on without constant upkeep.
+Players can assign guards anywhere in unlocked blocks and decide how much to invest in each neighborhood. A well-defended street should usually take care of itself while the player watches. Repairs and guard healing remain open. Defending a neighborhood should never become a round of obligatory maintenance visits.
 
-Guards chat during quiet periods, acknowledge the player, react when they notice approaching zombies and return to their assigned positions after an encounter.
+### Helicopter swarms
 
-The exact trigger for an overrun, including what happens when a player deliberately leaves a block undefended, is still open. Turret repairs and healing guards are also undecided.
+A helicopter passes overhead. The player cannot interact with it, but its arrival brings a swarm in from around the player's current block. Stronger fortification makes this event more likely, giving players a chance to see a layout they invested in handle a crowd.
+
+After a swarm, several in-game days pass before the first chance of another. If a check fails, the next chance comes the following day, wherever the player is then. Only a successful event starts a fresh cooldown. The safehouse and its facilities remain safe throughout.
+
+*For future brainstorming only.* Other city sounds, such as a public announcement, power returning to a shopping street or a disturbance at an MRT station, might someday draw a swarm. Only the helicopter is part of the current swarm design.
+
+### What happens when the player leaves
+
+Nearby streets stay active across block boundaries, including behind the player. Distant action pauses completely. Return to an unfinished encounter and it resumes where it stopped. The player never misses a distant fight or comes back to find a guard lost during their absence.
+
+Blocks govern access and local resistance. The area of active play moves with the player and can cover parts of several blocks. The skyline can remain visible beyond it. Pausing a distant zombie leaves it in the population of its street. A distant guard still holds their assignment. How far activity extends, what happens at its edge and whether distant crops keep growing are still open.
 
 ## Defenses
 
-The player builds turrets and robot dogs at an unlocked safehouse, then deploys them outside. The limits below apply to deployed units. Turrets, robot dogs and traps all cost materials. Gathering materials should fit naturally into exploration and avoid repetitive chores.
+The player builds stationary turrets and robot dogs at an unlocked safehouse, then deploys them outside. Turrets, dogs and traps cost materials. Gathering materials should fit naturally into exploration.
 
-| Defense | Behavior | Limits |
-| --- | --- | --- |
-| Turret | Automatically fires at the closest enemy. | Unlimited ammunition, limited HP. No placement cap in cleared blocks. In uncleared areas the cap rises from one to three as the player clears blocks. |
-| Robot dog | A four-legged mobile turret follows the player and shoots zombies. | Initially one deployed at a time, rising to three as the player clears blocks. Unlimited ammunition, limited HP. |
-| Traps | Reward creative placement and give the player more ways to engage zombies. | Specific types and effects are undecided. |
-
-Whether to include a skill tree remains open.
+- **Stationary turrets** automatically engage the nearest zombie, have unlimited ammunition and can be destroyed. Placement is limited in locked areas and uncapped in unlocked areas.
+- **Upgrades** belong to the individual placed turret. The draft gives each one three stages, with higher damage, fire rate and HP at each step. Destruction leaves a share of the materials invested in that turret. An upgraded turret still counts as one defender.
+- **Robot dogs** are four-legged mobile turrets that follow the player. They have unlimited ammunition and limited HP.
+- **Traps** reward creative placement. Their specific forms and effects are undecided.
 
 ## First-person action and loadouts
 
-Aim for satisfying gunplay and nimble movement. The player can jump, vault and climb over moderately sized obstacles. A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
+Aim for satisfying gunplay and nimble movement. The player can sprint, crouch, jump, vault and climb over moderately sized obstacles. A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
 
 ### What the player can carry
 
@@ -216,11 +211,11 @@ Taiwanese snacks, fruit and meals all provide the same healing. There is no hung
 
 ### Rooftop farming and medicinal crops
 
-Some blocks have designated planting sites, including rooftop farms. Plant seeds once and return periodically to harvest the same plants. Food crops provide a renewable supply of food. Some seeds grow medicinal crops whose harvest restores HP.
+Where a safehouse has a rooftop farm, the player plants in designated spots. Whether every safehouse should have a farm is open. Plant seeds once and return periodically to harvest the same plants. Food crops provide a renewable supply of food. Some seeds grow medicinal crops whose harvest restores HP.
 
 Mature crops remain ready to harvest indefinitely. The player can collect them whenever they return.
 
-**Food and medkit scarcity.** Food and medkits spawn less often as the player clears more distinct blocks. Only the first clear of each block counts toward scarcity. Losing and retaking a block has no effect on that count. Sleeping or spending time exploring also leaves it unchanged. An early rooftop farm gives the player a dependable source of healing as scavenged supplies dwindle.
+**Food and medkit scarcity.** Food and medkits spawn less often as the player unlocks more distinct blocks. Each unlock counts once. Losing defenders has no effect on that count. Sleeping or spending time exploring also leaves it unchanged. An early rooftop farm gives the player a dependable source of healing as scavenged supplies dwindle.
 
 ### Souvenir collection
 
@@ -238,7 +233,11 @@ Encourage players to experiment with objects and scenery.
 - The player can pick up and throw explosive props such as gas canisters, then shoot them to trigger an explosion.
 - Fire spreads and can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
-- Destroying certain objects can trigger a larger collapse that clears all zombies in the affected area. Some collapses also open a new route.
+- Destroying certain objects can trigger a larger collapse that eliminates all zombies in the affected area. Some collapses also open a new route.
+
+## What to watch for during play
+
+Can players read an entrance, recognize an unlock and find a familiar safehouse without visible block borders? Does investing in a street make it satisfying to revisit? The first outings should leave space for discovery, tension, relief and a quiet moment to watch the resistance at work. The [playtest prompts and open decisions](spec.md#11-gameplay-checks) cover the details, including the balance between useful feedback and an unobstructed view of Taipei.
 
 ## A possible 30 minutes in Gongguan
 
