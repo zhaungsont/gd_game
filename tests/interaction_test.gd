@@ -46,15 +46,17 @@ func move(t: int) -> void:
 func _run() -> void:
 	change_scene_to_file("res://scenes/environment/interaction.tscn")
 	await load_trial()
-	check(site.bottles.size()==3 and site.windows.size()==4 and site.walkers.size()==3,"initial fixtures")
+	check(site.bottles.size()==1 and site.windows.size()==4 and site.walkers.size()==3,"initial fixtures")
 	check(not site.alert and not site.alarm_used,"quiet start")
 	await at(Vector3(-20.67,0.02,-4.85),0,-0.49)
-	check(site._target() == site.bottles[1],"delivery in reach")
+	check(site._target() == site.bottles[0],"delivery in reach")
 	await key(KEY_E)
-	check(site.held==site.bottles[1] and not site.hands.visible,"carry")
+	check(site.held==site.bottles[0] and not site.hands.visible,"carry")
 	await key(KEY_E)
-	check(site.held==null and site.hands.visible and not site.bottles[1].freeze,"drop")
-	await at(Vector3(-21.28,0.02,-4.9),0,-0.54)
+	check(site.held==null and site.hands.visible and not site.bottles[0].freeze,"drop")
+	await ticks(45)
+	var dropped: Vector3 = site.bottles[0].position
+	await at(Vector3(dropped.x,0.02,dropped.z+1.7),0,-0.55)
 	await key(KEY_E)
 	check(site.held==site.bottles[0],"pick up again")
 	player.eye.rotation.x = 0.08
@@ -91,7 +93,9 @@ func _run() -> void:
 	await at(Vector3(-17.6,0.02,-10.87),-PI/2,-0.54)
 	check(site._target()==site.crates[0],"crate in reach")
 	await key(KEY_E)
-	await ticks(46)
+	# Wait outside the advancing fire until the direct-contact check.
+	await at(Vector3(-20.5,0.02,-10.45))
+	await ticks(40)
 	check(site.burning.size()==2 and site.gate.visible,"spread begins with adjacent crate")
 	var age: float = site.burning[site.crates[0]].age
 	site.ignite(site.crates[0])
@@ -103,6 +107,7 @@ func _run() -> void:
 	await key(KEY_T)
 	await ticks(91)
 	check(site.burning.size()==3 and not site.gate.visible and site.gate.collision_layer==0,"chain opens passage")
+	check(player.hp==100,"watch the fire from outside its reach")
 	await at(Vector3(-16.92,0.02,-10.87))
 	check(player.hp==90,"fire damages player")
 	await at(Vector3(-18.3,0.02,-10.87))

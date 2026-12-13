@@ -2,6 +2,8 @@
 
 ## In development
 
+- [Shopfronts](POC_05.md) now uses a single red bottle with a delayed explosion. Fire spreads onto pavement, shop floors and furniture, can return to props and walkers, and stops at the shelter boundary.
+
 - F5 starts [Shopfronts](POC_05.md). Try the delivery props, alarmed windows, sliding doors, shutter, shortcut, spreading fire and shelter. P returns here from the other trials.
 - F4 opens the [first-person target trial](POC_01B_03.md). Press F4 again for the zombie encounter. Added a procedural character rig, navigation, hearing, debug views and repeatable group tests.
 - Added [exported street benchmark results](POC_04.md) and [source credits and local pack preparation](TRIAL_ASSETS.md).

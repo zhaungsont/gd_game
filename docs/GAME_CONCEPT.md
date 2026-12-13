@@ -237,8 +237,8 @@ Players can search Taipei for distinctive Taiwanese decorative objects and colle
 
 Encourage players to experiment with objects and scenery.
 
-- The player can pick up and throw explosive props such as gas canisters, then shoot them to trigger an explosion.
-- Fire burns and spreads for ten seconds at a time. It can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
+- The player can pick up and throw the red propane bottle. A shot or spreading fire sets it alight, giving the player a few seconds to react before it explodes.
+- Fire spreads outward across the street, shop floors and furniture, even where there is nothing to interact with. Each patch burns for ten seconds and can hurt the player or ignite zombies and nearby props. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
 - Destroying certain objects can trigger a larger collapse that eliminates all zombies in the affected area. Some collapses also open a new route.
 

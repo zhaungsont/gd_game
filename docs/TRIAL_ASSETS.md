@@ -18,7 +18,7 @@ The [preparation script](../tools/prepare_trial.ps1) extracts the GLB, five WAVs
 
 ## Delivery props
 
-[Gas Bottles Set](https://sketchfab.com/3d-models/gas-bottles-set-d671d93577b546b3bc8eda586ee75b31) by [Gamefruit](https://sketchfab.com/step), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The game separates the three meshes at runtime, centers and rescales them, adjusts orientation and adds physics shapes. Godot converts the material maps on import. Source and license are recorded in the supplied GLB metadata. Keep the model, import settings and this credit together. Generated PNG copies are ignored.
+[Gas Bottles Set](https://sketchfab.com/3d-models/gas-bottles-set-d671d93577b546b3bc8eda586ee75b31) by [Gamefruit](https://sketchfab.com/step), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [standalone GLB](../assets/props/gas_bottle_red.glb) retains only the red mesh, its material and three texture maps. The game centers, reorients and rescales the mesh and adds a physics shape. The original pack remains under `gd_game_assets/props/` on the development PC. Source and license are recorded in the supplied GLB metadata. Keep the model, import settings and this credit together. Generated PNG copies are ignored.
 
 The trial uses original placeholder sounds. Useful optional replacements are short glass and gate impacts, a rolling shutter, and looping shop alarm and fire ambience. WAV or OGG is fine. A shop shutter with a separate movable panel and a gate with distinct posts and door would be useful as textured GLBs. Include the creator, source URL and license with each download.
 

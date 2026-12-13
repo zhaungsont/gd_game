@@ -319,8 +319,8 @@ A full day–night cycle changes the feel of familiar streets. Power outages lea
 - **Entrances.** Make accessible doors, breakable windows and half-open rolling shutters (鐵捲門) visually recognizable. Players can walk in, climb through a broken window or crouch beneath a shutter. Some store windows trigger alarms that draw zombies.
 - **Interiors.** Some locked ground-floor rooms contain zombies and loot. Destructible doors or locks provide entry. Zombies can use stairs to reach ordinary upper floors and rooftops. Safehouse facilities and rooftop farms remain protected (§3).
 - **Shortcuts.** Some destructible chain-link gates reveal new routes between blocks. Selected collapses can eliminate zombies in the affected area and sometimes open a passage.
-- **Physics.** Players can move and throw certain explosive game props, which can react to a later hit. Vehicles can explode from accumulated damage or a designated in-game weak point.
-- **Fire.** An ignition can burn and propagate for 10 seconds, then expires. Burning zombies can ignite nearby scenery, other zombies, turrets, human NPCs and explosive props. **Draft timing.** Each newly ignited object gets 10 local simulation seconds. Repeated contact during that interval does not restart it. A2 pauses remaining burn time outside the active area. Safehouse protection takes priority.
+- **Physics.** The playable propane prop uses the red bottle model. Players can pick it up and throw it. A shot or contact with spreading fire starts a visible burn, followed by a single explosion that consumes the prop. Repeated hits do not restart the delay. An ordinary drop or toss alone does not ignite it. **Draft timing.** Allow three active simulation seconds between ignition and explosion. Vehicles can explode from accumulated damage or a designated in-game weak point.
+- **Fire.** Fire spreads outward onto ordinary scenery, including pavement, interior floors and furniture. A surface can burn without an interaction prompt. Burning surfaces hurt the player and can ignite zombies and nearby props. Solid barriers block spread through them. Burning zombies can ignite nearby scenery, other zombies, turrets, human NPCs and explosive props. **Draft timing.** Each newly ignited surface patch or ordinary object burns for 10 local simulation seconds. The red bottle uses the shorter delay above. Further contact does not refresh a timer. A2 pauses both timers outside the active area. Safehouse protection blocks spread, ignition, damage and explosions inside the protected space.
 
 ## 9. Encounter catalog
 
@@ -365,7 +365,8 @@ The [Gongguan scene](GAME_CONCEPT.md#a-possible-30-minutes-in-gongguan) is a sep
 | A distant guard has two seconds left before recovery. | After reactivation two seconds remain. A damaged zombie or dog never regenerates. |
 | Plant six seeds, attempt a seventh and sleep past several growth intervals. | Six occupied slots, no seventh planting, one mature yield per plot. Collection starts regrowth. |
 | Leave fixed loot beside dropped loot for 600 unpaused real seconds. | The drop expires. The fixed loot remains. A bed time skip alone cannot expire the drop. |
-| Ignite an object and remain in range. | It stops burning and spreading fire after 10 seconds. Repeated contact does not extend the current burn in the draft. |
+| Ignite an ordinary object beside a floor or pavement. | Flames reach the surrounding surface without further input. Each patch expires after its own 10 seconds. A solid wall blocks direct spread. |
+| In separate trials, hit the red bottle and let an existing fire reach it. | Either event starts the same visible countdown. A second hit does not extend it. The prop explodes once at three active seconds and disappears. Leaving the simulation area pauses the timer. |
 | Sprint with 100 stamina, then release after eight seconds. | The bar empties, waits one second, then refills in five seconds. A 5 m fall removes 20 HP at the proposed values. |
 
 ### Suggested playtest prompts

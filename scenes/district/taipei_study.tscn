@@ -1,0 +1,87 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/district/study.gd" id="1_cdhl0"]
+[ext_resource type="PackedScene" path="res://scenes/district/streets.tscn" id="2_axy0a"]
+[ext_resource type="PackedScene" path="res://scenes/district/block_a.tscn" id="3_4gvw6"]
+[ext_resource type="PackedScene" path="res://scenes/district/block_b.tscn" id="4_vfbeu"]
+[ext_resource type="PackedScene" path="res://scenes/district/block_c.tscn" id="5_rg8ng"]
+[ext_resource type="PackedScene" path="res://scenes/district/block_d.tscn" id="6_y8pgo"]
+[ext_resource type="Texture2D" path="res://assets/district/materials/kloofendal_48d_partly_cloudy_puresky_2k.hdr" id="7_hvne6"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="8_0n8eg"]
+[ext_resource type="Script" path="res://player/player.gd" id="9_cm5dn"]
+
+[ext_resource type="PackedScene" path="res://scenes/district/kit/planter.tscn" id="10_planter"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qigls"]
+panorama = ExtResource("7_hvne6")
+
+[sub_resource type="Sky" id="Sky_kpsq2"]
+sky_material = SubResource("PanoramaSkyMaterial_qigls")
+
+[sub_resource type="Environment" id="Environment_sgb8i"]
+background_mode = 2
+background_energy_multiplier = 0.6
+sky = SubResource("Sky_kpsq2")
+ambient_light_source = 3
+ambient_light_energy = 0.61
+tonemap_mode = 3
+ssao_enabled = true
+ssao_radius = 0.85
+ssao_intensity = 2.3
+glow_enabled = true
+glow_intensity = 0.37
+fog_enabled = true
+fog_light_color = Color(0.83137256, 0.8901961, 0.9254902, 1)
+fog_density = 0.0024
+fog_sky_affect = 0.12
+
+[node name="TaipeiStudy" type="Node3D"]
+script = ExtResource("1_cdhl0")
+
+[node name="SharedStreets" type="Node3D" parent="." instance=ExtResource("2_axy0a")]
+
+[node name="A_BreakfastLane" type="Node3D" parent="." instance=ExtResource("3_4gvw6")]
+
+[node name="B_ShoppingStreet" type="Node3D" parent="." instance=ExtResource("4_vfbeu")]
+
+[node name="C_Market" type="Node3D" parent="." instance=ExtResource("5_rg8ng")]
+
+[node name="D_Station" type="Node3D" parent="." instance=ExtResource("6_y8pgo")]
+
+[node name="HandPlaced" type="Node3D" parent="."]
+
+[node name="A_BreakfastLane" type="Node3D" parent="HandPlaced"]
+
+[node name="ExamplePlanter" parent="HandPlaced/A_BreakfastLane" instance=ExtResource("10_planter")]
+position = Vector3(-65.5, 0.049, 10.31)
+
+[node name="B_ShoppingStreet" type="Node3D" parent="HandPlaced"]
+
+[node name="C_Market" type="Node3D" parent="HandPlaced"]
+
+[node name="D_Station" type="Node3D" parent="HandPlaced"]
+
+[node name="Daylight" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sgb8i")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.83867055, 0.40474573, -0.36443463, 0, 0.66913056, 0.74314487, 0.54463905, -0.6232537, 0.5611801, 0, 0, 0)
+light_color = Color(1, 0.9490196, 0.84705883, 1)
+light_energy = 1.14
+light_angular_distance = 0.85
+shadow_enabled = true
+directional_shadow_max_distance = 115.0
+
+[node name="Start" type="Marker3D" parent="."]
+transform = Transform3D(-0.3746066, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, -0.3746066, -70, 0.07, 5.6)
+
+[node name="Overview" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 30, 240, -30)
+projection = 1
+size = 407.0
+
+[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("8_0n8eg")]
+transform = Transform3D(-0.3746066, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, -0.3746066, -70, 0.07, 5.6)
+floor_constant_speed = true
+floor_snap_length = 0.32
+script = ExtResource("9_cm5dn")

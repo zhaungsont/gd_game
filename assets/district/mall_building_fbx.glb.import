@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ip1lgbuigu1j"
-path="res://.godot/imported/gas_bottles_set.glb-8367b782602bcd4f0004abf695a507c3.scn"
+uid="uid://by4fhw2y2iava"
+path="res://.godot/imported/mall_building_fbx.glb-d314979c0f901474caf1634551572dfd.scn"
 
 [deps]
 
-source_file="res://assets/props/gas_bottles_set.glb"
-dest_files=["res://.godot/imported/gas_bottles_set.glb-8367b782602bcd4f0004abf695a507c3.scn"]
+source_file="res://assets/district/mall_building_fbx.glb"
+dest_files=["res://.godot/imported/mall_building_fbx.glb-d314979c0f901474caf1634551572dfd.scn"]
 
 [params]
 

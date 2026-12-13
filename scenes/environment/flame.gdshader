@@ -1,6 +1,17 @@
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled;
 uniform float age;
+uniform bool patch = false;
+
+void vertex() {
+	if (patch) {
+		vec3 axis = MODEL_MATRIX[1].xyz;
+		vec3 side = normalize(cross(vec3(0.0,1.0,0.0),INV_VIEW_MATRIX[2].xyz));
+		vec3 front = cross(side,normalize(axis));
+		MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(side * length(MODEL_MATRIX[0].xyz),0.0),
+			vec4(axis,0.0),vec4(front,0.0),MODEL_MATRIX[3]);
+	}
+}
 
 float hash(vec2 p) {
 	return fract(sin(dot(p,vec2(127.1,311.7))) * 43758.5453);
@@ -22,5 +33,8 @@ void fragment() {
 	float edge=abs(p.x+0.3*(warp-0.5)*p.y);
 	float heat=(1.0-edge)*0.61-p.y+0.52*curl-0.35;
 	ALBEDO=mix(vec3(2.1,0.079,0.007),vec3(3.6,1.45,0.09),smoothstep(0.03,0.45,heat));
-	ALPHA=smoothstep(0.0,0.14,heat)*smoothstep(0.0,0.13,p.y)*(1.0-smoothstep(0.86,1.0,p.y));
+	if (patch) {
+		ALBEDO *= vec3(0.88,0.61,0.64);
+	}
+	ALPHA=(1.0-smoothstep(0.62,1.0,abs(p.x)))*smoothstep(0.0,0.14,heat)*smoothstep(0.0,0.13,p.y)*(1.0-smoothstep(0.86,1.0,p.y));
 }

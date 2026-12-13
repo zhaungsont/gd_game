@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=4]
+
+[ext_resource type="Texture2D" path="res://assets/district/materials/signboard_albedo.png" id="1_7o0b8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfjao"]
+cull_mode = 2
+albedo_texture = ExtResource("1_7o0b8")
+roughness = 0.46
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.54
+emission_operator = 1
+emission_texture = ExtResource("1_7o0b8")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nonqe"]
+_surfaces = [{
+"aabb": AABB(-0.6290141, -0.54999995, -0.057873964, 1.2580281, 1.0999999, 0.115748204),
+"attribute_data": PackedByteArray("7oDtPdcIVz6J+og+s5CyPon6iD7XCFc+7oDtPbOQsj6J+og+1whXPu6A7T2zkLI+ifqIPrOQsj7ugO091whXPu6A7T3XCFc+ifqIPtcIVz6J+og+1whXPu6A7T3XCFc+ifqIPtcIVz6J+og+s5CyPon6iD6zkLI+ifqIPtcIVz6J+og+s5CyPu6A7T2zkLI+7oDtPbOQsj6J+og+s5CyPu6A7T2zkLI+7oDtPdcIVz7ugO091whXPu6A7T2zkLI+"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_tfjao"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("EQchv8zMDL+KDW09EQchP8zMDD+KDW09EQchP8zMDL+KDW09EQchv8zMDD+KDW09EQchv8zMDL9ADW29EQchP8zMDD9ADW29EQchv8zMDD9ADW29EQchP8zMDL9ADW29EQchv8zMDL9ADW29EQchP8zMDL+KDW09EQchP8zMDL9ADW29EQchv8zMDL+KDW09EQchP8zMDL9ADW29EQchP8zMDD+KDW09EQchP8zMDD9ADW29EQchP8zMDL+KDW09EQchP8zMDD9ADW29EQchv8zMDD+KDW09EQchv8zMDD9ADW29EQchP8zMDD+KDW09EQchv8zMDD9ADW29EQchv8zMDL+KDW09EQchv8zMDL9ADW29EQchv8zMDD+KDW09/3/+f/v/AMD/f/5/+/8AwP9//n/7/wDA/3/+f/v/AMADAP7/BgAAwAMA/v8GAADAAwD+/wYAAMADAP7/BgAAwP9/AAD6//y//38AAPr//L//fwAA+v/8v/9/AAD6//y/8P/zf/9//r/w//N//3/+v/D/83//f/6/8P/zf/9//r8AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwYAE4D+/wCABgATgP7/AIAGABOA/v8AgAYAE4D+/wCA")
+}]
+
+[node name="board18" type="Node3D"]
+
+[node name="Lightbox" type="MeshInstance3D" parent="."]
+mesh = SubResource("ArrayMesh_nonqe")

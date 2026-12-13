@@ -1,0 +1,348 @@
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="Material" path="res://assets/district/materials/concrete_wall_007.tres" id="1_oguyc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4cruc"]
+material = ExtResource("1_oguyc")
+size = Vector3(4.86, 3.16, 0.37)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2dvb"]
+size = Vector3(4.86, 3.16, 0.37)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0odox"]
+albedo_color = Color(0.16078432, 0.32156864, 0.31764707, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_yryqq"]
+material = SubResource("StandardMaterial3D_0odox")
+size = Vector3(4.81, 0.84, 0.21)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i76cl"]
+albedo_color = Color(0.9607843, 0.92941177, 0.85882354, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_u5skw"]
+material = SubResource("StandardMaterial3D_i76cl")
+size = Vector3(4.75, 0.034, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c7sle"]
+material = SubResource("StandardMaterial3D_i76cl")
+size = Vector3(4.75, 0.034, 0.02)
+
+[sub_resource type="SystemFont" id="SystemFont_qa8pe"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_8c02s"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yc7c7"]
+albedo_color = Color(0.3372549, 0.37254903, 0.36862746, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_183sh"]
+material = SubResource("StandardMaterial3D_yc7c7")
+size = Vector3(4.53, 2.28, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kha1d"]
+albedo_color = Color(0.5019608, 0.5254902, 0.50980395, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_qnjg2"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jbsid"]
+albedo_color = Color(0.5294118, 0.5568628, 0.5372549, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_iy8p0"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_efesm"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fek3e"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_usqux"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgtel"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhxby"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c31yj"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f3t2h"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4fk2v"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f7qul"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p7772"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7pshd"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_no32w"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qis4m"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iqd1m"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_75673"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w7nti"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubavl"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xnnmy"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5svxy"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5c313"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i2m8c"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kr5mh"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xjna"]
+material = SubResource("StandardMaterial3D_kha1d")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6kaey"]
+material = SubResource("StandardMaterial3D_jbsid")
+size = Vector3(4.5, 0.081, 0.036)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wct5j"]
+albedo_color = Color(0.21568628, 0.2509804, 0.24313726, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_ryfam"]
+material = SubResource("StandardMaterial3D_wct5j")
+size = Vector3(4.51, 0.17, 0.05)
+
+[sub_resource type="SystemFont" id="SystemFont_qj51n"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="BoxMesh" id="BoxMesh_sw83y"]
+material = ExtResource("1_oguyc")
+size = Vector3(0.15, 2.28, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uiawx"]
+material = ExtResource("1_oguyc")
+size = Vector3(0.15, 2.28, 0.18)
+
+[node name="MetalShutter" type="Node3D"]
+
+[node name="Stone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0)
+mesh = SubResource("BoxMesh_4cruc")
+
+[node name="Collision" type="StaticBody3D" parent="Stone"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stone/Collision"]
+shape = SubResource("BoxShape3D_y2dvb")
+
+[node name="ShopSign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 0.23)
+mesh = SubResource("BoxMesh_yryqq")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0.35)
+mesh = SubResource("BoxMesh_u5skw")
+
+[node name="Trim2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.09, 0.35)
+mesh = SubResource("BoxMesh_c7sle")
+
+[node name="Lettering" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.36)
+pixel_size = 0.0035892858
+modulate = Color(0.9607843, 0.92941177, 0.85882354, 1)
+text = "建 成 水 電 行"
+font = SubResource("SystemFont_qa8pe")
+font_size = 112
+outline_size = 0
+
+[node name="Lettering2" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, 0.36)
+pixel_size = 0.0012053571
+modulate = Color(0.9607843, 0.92941177, 0.85882354, 1)
+text = "衛浴設備     冷氣安裝     維修服務"
+font = SubResource("SystemFont_8c02s")
+font_size = 112
+outline_size = 0
+
+[node name="Shutter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.14, 0.21)
+mesh = SubResource("BoxMesh_183sh")
+
+[node name="Slat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.055, 0.246)
+mesh = SubResource("BoxMesh_qnjg2")
+
+[node name="Slat2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.142, 0.246)
+mesh = SubResource("BoxMesh_iy8p0")
+
+[node name="Slat3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.229, 0.246)
+mesh = SubResource("BoxMesh_efesm")
+
+[node name="Slat4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.316, 0.246)
+mesh = SubResource("BoxMesh_fek3e")
+
+[node name="Slat5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.403, 0.246)
+mesh = SubResource("BoxMesh_usqux")
+
+[node name="Slat6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.49, 0.246)
+mesh = SubResource("BoxMesh_rgtel")
+
+[node name="Slat7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.577, 0.246)
+mesh = SubResource("BoxMesh_yhxby")
+
+[node name="Slat8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.664, 0.246)
+mesh = SubResource("BoxMesh_c31yj")
+
+[node name="Slat9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.751, 0.246)
+mesh = SubResource("BoxMesh_f3t2h")
+
+[node name="Slat10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.838, 0.246)
+mesh = SubResource("BoxMesh_4fk2v")
+
+[node name="Slat11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 0.925, 0.246)
+mesh = SubResource("BoxMesh_f7qul")
+
+[node name="Slat12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.012, 0.246)
+mesh = SubResource("BoxMesh_p7772")
+
+[node name="Slat13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.099, 0.246)
+mesh = SubResource("BoxMesh_7pshd")
+
+[node name="Slat14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.186, 0.246)
+mesh = SubResource("BoxMesh_no32w")
+
+[node name="Slat15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.273, 0.246)
+mesh = SubResource("BoxMesh_qis4m")
+
+[node name="Slat16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.36, 0.246)
+mesh = SubResource("BoxMesh_iqd1m")
+
+[node name="Slat17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.447, 0.246)
+mesh = SubResource("BoxMesh_75673")
+
+[node name="Slat18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.534, 0.246)
+mesh = SubResource("BoxMesh_w7nti")
+
+[node name="Slat19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.621, 0.246)
+mesh = SubResource("BoxMesh_ubavl")
+
+[node name="Slat20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.708, 0.246)
+mesh = SubResource("BoxMesh_xnnmy")
+
+[node name="Slat21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.795, 0.246)
+mesh = SubResource("BoxMesh_5svxy")
+
+[node name="Slat22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.882, 0.246)
+mesh = SubResource("BoxMesh_5c313")
+
+[node name="Slat23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 1.969, 0.246)
+mesh = SubResource("BoxMesh_i2m8c")
+
+[node name="Slat24" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 2.056, 0.246)
+mesh = SubResource("BoxMesh_kr5mh")
+
+[node name="Slat25" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 2.143, 0.246)
+mesh = SubResource("BoxMesh_2xjna")
+
+[node name="Slat26" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9820042, -0.1888589, 0, 0.1888589, 0.9820042, 0, 2.23, 0.246)
+mesh = SubResource("BoxMesh_6kaey")
+
+[node name="Lock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.27)
+mesh = SubResource("BoxMesh_ryfam")
+
+[node name="Lettering3" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.34, 0.28)
+pixel_size = 0.0029464285
+modulate = Color(0.54509807, 0.23921569, 0.1882353, 1)
+text = "休  息"
+font = SubResource("SystemFont_qj51n")
+font_size = 112
+outline_size = 0
+
+[node name="Jamb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36, 1.14, 0.25)
+mesh = SubResource("BoxMesh_sw83y")
+
+[node name="Jamb2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36, 1.14, 0.25)
+mesh = SubResource("BoxMesh_uiawx")

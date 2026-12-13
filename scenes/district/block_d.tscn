@@ -1,0 +1,47 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/district/kit/walkup.tscn" id="1_rriyb"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/mall.tscn" id="2_rmu3m"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/arcade.tscn" id="3_2g8g1"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/board22.tscn" id="4_dvh3v"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/board31.tscn" id="5_hegfp"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/board11.tscn" id="6_hahhy"]
+
+[node name="D_Station" type="Node3D"]
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="WalkUp1" type="Node3D" parent="Buildings" instance=ExtResource("1_rriyb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 0.03, -23.52)
+
+[node name="StationMassStudy" type="Node3D" parent="Buildings" instance=ExtResource("2_rmu3m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0, -34)
+
+[node name="Arcades" type="Node3D" parent="."]
+
+[node name="Arcade" type="Node3D" parent="Arcades" instance=ExtResource("3_2g8g1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 0.045, -14.05)
+
+[node name="Signs" type="Node3D" parent="."]
+
+[node name="Board22" type="Node3D" parent="Signs" instance=ExtResource("4_dvh3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1, 4.19, -10.97)
+
+[node name="Board31" type="Node3D" parent="Signs" instance=ExtResource("5_hegfp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.1, 5.53, -10.42)
+
+[node name="Board11" type="Node3D" parent="Signs" instance=ExtResource("6_hahhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.52, 4.54, -10.53)
+
+[node name="StreetFurniture" type="Node3D" parent="."]
+
+[node name="Vehicles" type="Node3D" parent="."]
+
+[node name="LayoutGuides" type="Node3D" parent="."]
+
+[node name="Junction" type="Marker3D" parent="LayoutGuides"]
+gizmo_extents = 3.0
+
+[node name="OuterCorner" type="Marker3D" parent="LayoutGuides"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 0, -220)
+gizmo_extents = 3.0

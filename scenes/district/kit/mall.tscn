@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/district/mall_building_fbx.glb" id="1_gc6w1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtj6x"]
+size = Vector3(54.4, 18.6, 33.9)
+
+[node name="mall" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_gc6w1")]
+transform = Transform3D(22, 0, 0, 0, 22, 0, 0, 0, 22, 0, 9.93, 0)
+
+[node name="Collision" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("BoxShape3D_vtj6x")

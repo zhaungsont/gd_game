@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/district/2022_suzuki_ertiga.glb" id="1_qf4nx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kg86"]
+size = Vector3(1.8, 1.65, 4.29)
+
+[node name="car" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_qf4nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0.19)
+
+[node name="Collision" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("BoxShape3D_1kg86")

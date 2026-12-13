@@ -22,7 +22,7 @@ func _clip(kind: String) -> AudioStreamWAV:
 	var clip := AudioStreamWAV.new()
 	clip.format = AudioStreamWAV.FORMAT_16_BITS
 	clip.mix_rate = 22050
-	var n := int(clip.mix_rate*float({"alarm":0.56,"glass":0.55,"fire":1.5,"metal":0.45}[kind]))
+	var n := int(clip.mix_rate*float({"alarm":0.56,"glass":0.55,"fire":1.5,"burst":1.15,"metal":0.45}[kind]))
 	var data := PackedByteArray()
 	data.resize(n*2)
 	var rng := RandomNumberGenerator.new()
@@ -41,6 +41,8 @@ func _clip(kind: String) -> AudioStreamWAV:
 				wave = (0.34*sample+0.28*sin(phase*1393)+0.17*sin(phase*1753))*exp(-5*t)*absf(cos(phase*4))
 			"metal":
 				wave = (low+0.29*sin(phase*83)+0.18*sin(phase*149))*exp(-6*t)
+			"burst":
+				wave = (0.68*sin(phase*(98.0-43*t))+1.9*low)*exp(-5*t)+sample*0.64*exp(-25*t)
 			"fire":
 				wave = low*0.29+sample*0.22*pow(rng.randf(),20)
 		data.encode_s16(i*2,int(clampf(wave,-1,1)*32000))
@@ -54,6 +56,8 @@ func flame(body: Node3D) -> Node3D:
 	var effect := Node3D.new()
 	body.add_child(effect)
 	effect.position.y = 0.76 if body is StaticBody3D else 1.02
+	if body is RigidBody3D:
+		effect.position.y = 0.40
 	var mat := ShaderMaterial.new()
 	mat.shader = FLAME
 	var plane := QuadMesh.new()
@@ -79,6 +83,8 @@ func flame(body: Node3D) -> Node3D:
 func animate(effect: Node3D, age: float) -> void:
 	effect.get_meta("material").set_shader_parameter("age",age)
 	var intensity := minf(minf(1.0,age*4),maxf(0.02,10-age))
+	if effect.get_parent() is RigidBody3D:
+		effect.global_transform = Transform3D(Basis.IDENTITY,effect.get_parent().global_position+Vector3.UP*0.4)
 	effect.scale = Vector3.ONE*intensity
 	effect.get_meta("lamp").light_energy = (2.5+0.35*sin(age*19)+0.22*sin(age*33))*intensity
 
@@ -97,3 +103,37 @@ func fragments(site, body: StaticBody3D) -> void:
 		tween.tween_property(chip,"rotation:x",TAU,0.42)
 		tween.tween_property(chip,"scale",Vector3.ONE*0.01,0.18).set_delay(0.39)
 		tween.chain().tween_callback(chip.queue_free)
+
+func burst(site: Node3D, pos: Vector3) -> void:
+	sound(site,pos,"burst")
+	var root := Node3D.new()
+	site.add_child(root)
+	root.position = pos
+	var flash := OmniLight3D.new()
+	root.add_child(flash)
+	flash.light_color = Color("ffab50")
+	flash.omni_range = 8.0
+	flash.light_energy = 23
+	var tween := root.create_tween().set_parallel()
+	tween.tween_property(flash,"light_energy",0.0,0.53).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var cloud := SphereMesh.new()
+	cloud.radius = 0.5
+	cloud.height = 1
+	var material := ShaderMaterial.new()
+	material.shader = preload("burst.gdshader")
+	cloud.material = material
+	tween.tween_method(func(t: float): material.set_shader_parameter("age",t),0.0,1.0,0.92)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1705
+	for i in 14:
+		var puff := MeshInstance3D.new()
+		puff.mesh = cloud
+		puff.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(puff)
+		var outward := Vector3(cos(i*2.4),rng.randf_range(0.0,1.4),sin(i*2.4))
+		puff.rotation = outward*3.0
+		puff.scale = Vector3.ONE*0.04
+		var extent := rng.randf_range(1.2,2.06)
+		tween.tween_property(puff,"position",outward*rng.randf_range(0.7,1.55),0.75).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+		tween.tween_property(puff,"scale",Vector3.ONE*extent,0.46).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_callback(root.queue_free)

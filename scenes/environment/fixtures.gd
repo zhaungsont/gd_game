@@ -1,6 +1,6 @@
 extends RefCounted
 ## One-off shop fixtures. All distances are in metres in the existing street.
-const BOTTLES := preload("res://assets/props/gas_bottles_set.glb")
+const RED_BOTTLE := preload("res://assets/props/gas_bottle_red.glb")
 const INK := "173043"
 const TEAL := "11bab0"
 const YELLOW := "ffb42f"
@@ -129,32 +129,31 @@ func _shelter() -> void:
 	barrier.collision_mask = 0
 
 func _delivery() -> void:
-	var source := BOTTLES.instantiate()
-	for i in 3:
-		var original = source.find_children("*","MeshInstance3D")[i]
-		var body := RigidBody3D.new()
-		body.name = "Bottle"+str(i)
-		site.add_child(body)
-		body.position = Vector3(-21.28+0.61*i,0.49,-6.66+0.23*sin(i*4))
-		body.mass = 3
-		body.continuous_cd = true
-		body.set_meta("action","carry")
-		var shape := CylinderShape3D.new()
-		shape.height = 0.92
-		shape.radius = 0.2
-		var collider := CollisionShape3D.new()
-		collider.shape = shape
-		body.add_child(collider)
-		var mesh := MeshInstance3D.new()
-		mesh.mesh = original.mesh
-		var bounds := mesh.get_aabb()
-		var basis := Basis(Vector3.UP,0.48+i)*Basis(Vector3.RIGHT,-PI/2)
-		basis = basis.scaled(Vector3.ONE*0.92/bounds.size.z)
-		mesh.transform = Transform3D(basis,-(basis*bounds.get_center()))
-		body.add_child(mesh)
-		site.bottles.append(body)
+	var source := RED_BOTTLE.instantiate()
+	var original = source.find_children("*","MeshInstance3D")[0]
+	var body := RigidBody3D.new()
+	body.name = "RedBottle"
+	site.add_child(body)
+	body.position = Vector3(-20.67,0.49,-6.66)
+	body.mass = 3
+	body.continuous_cd = true
+	body.set_meta("action","carry")
+	var shape := CylinderShape3D.new()
+	shape.height = 0.92
+	shape.radius = 0.2
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	body.add_child(collider)
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = original.mesh
+	var bounds := mesh.get_aabb()
+	var basis := Basis(Vector3.UP,0.41)*Basis(Vector3.RIGHT,-PI/2)
+	basis = basis.scaled(Vector3.ONE*0.92/bounds.size.z)
+	mesh.transform = Transform3D(basis,-(basis*bounds.get_center()))
+	body.add_child(mesh)
+	site.bottles.append(body)
 	source.free()
-	site.box(Vector3(-20.66,0.013,-6.68),Vector3(2.12,0.019,1.25),"11615c")
+	site.box(Vector3(-20.66,0.013,-6.68),Vector3(1.46,0.019,1.25),"11615c")
 	site.lettering("送 貨 區",Vector3(-20.66,0.03,-6.20),0.16,WHITE).rotation_degrees.x = -90
 
 func _crate(pos: Vector3, id: int) -> void:

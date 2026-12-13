@@ -38,10 +38,15 @@ func _trial_status(_training: bool) -> void:
 	elif course.alarm_time > 0:
 		status = "ALARM    %.1f s" % course.alarm_time
 	_text(65,116,"%s     •     %d nearby" % [status,course.population-course.down],24)
-	if course.burning.size():
-		var first: Dictionary = course.burning.values()[0]
-		_box(38,150,343,48)
-		_text(65,183,"FIRE    × %d      /      %.1f s" % [course.burning.size(),course.BURN-first.age],24,AMBER)
+	var bottle = course.bottles[0]
+	var count: int = course.surfaces.patches.size()
+	if course.burning.has(bottle):
+		_box(38,150,365,48)
+		_text(65,183,"EXPLOSION IN    %.1f s" % (course.BOTTLE_DELAY-course.burning[bottle].age),25,AMBER)
+	elif count or course.burning.size():
+		_box(38,150,401,48)
+		var first: Dictionary = course.burning.values()[0] if course.burning.size() else course.surfaces.patches.values()[0]
+		_text(65,183,"FIRE     %d patches    /    %.1f s" % [count,course.BURN-first.age],23,AMBER)
 	if player.hp > 0 and course.prompt:
 		var c := _ink.size/2
 		_center(c.x,c.y+76,course.prompt,25,WHITE)

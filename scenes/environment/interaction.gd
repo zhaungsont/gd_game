@@ -4,6 +4,9 @@ const SHOP := Vector3(-12,0,-8)
 const RADIUS := 32.0
 const REACH := 3.2
 const BURN := 10.0
+const BOTTLE_DELAY := 3.0
+const BURST_RANGE := 4.0
+var surfaces := preload("surface_fire.gd").new()
 const SPREAD := 1.55
 const ENTRY := Vector3(-20.1,0.02,-2.8)
 var fx := preload("shop_fx.gd").new()
@@ -53,6 +56,8 @@ func reset_street() -> void:
 
 func _obstacles() -> void:
 	preload("fixtures.gd").new().build(self)
+	add_child(surfaces)
+	surfaces.setup(self)
 
 func reset_encounter() -> void:
 	super()
@@ -151,12 +156,17 @@ func _hint(body: Node3D) -> String:
 			if burning.has(body):
 				return "Burning    %.1f s" % (BURN-burning[body].age)
 			return "E   Start fire test"
-		"carry": return "E   Pick up delivery"
+		"carry":
+			if burning.has(body):
+				return "Burning    %.1f s" % (BOTTLE_DELAY-burning[body].age)
+			return "E   Pick up red bottle"
 	return ""
 
 func _interact(body: Node3D) -> void:
 	match body.get_meta("action"):
 		"carry":
+			if burning.has(body) or not body.visible:
+				return
 			held = body
 			held.set_meta("flight",0.0)
 			held.freeze = true
@@ -173,7 +183,7 @@ func _hit(body: Node3D) -> void:
 		return
 	match body.get_meta("action",""):
 		"gate","glass": _open(body)
-		"crate": ignite(body)
+		"crate","carry": ignite(body)
 
 func _impact(other: Node, item: RigidBody3D) -> void:
 	if nearby and other.get_meta("action","") == "glass" and item.get_meta("flight",0.0)>0:
@@ -249,23 +259,73 @@ func _tick_alarm(delta: float) -> void:
 		siren.queue_free()
 
 func ignite(body: Node3D) -> void:
-	if body.has_meta("spent") or sheltered(body.position) or not body.visible:
+	if not nearby or body.has_meta("spent") or sheltered(body.position) or not body.visible:
 		return
 	if body is Walker and body.hp <= 0:
 		return
 	body.set_meta("spent",true)
-	burning[body] = {"age":0.0,"effect":fx.flame(body)}
+	burning[body] = {"age":0.0,"effect":fx.flame(body),"last_seed":Vector3.INF}
 
 func _touches(body: Node3D, other: Node3D) -> bool:
 	if body == other or sheltered(other.position):
 		return false
-	var start := body.position+Vector3.UP*(0.34 if body is StaticBody3D else 0.7)
-	var end := other.position+Vector3.UP*(0.34 if other is StaticBody3D else 0.7)
+	var start := _fire_point(body)
+	var end := _fire_point(other)
 	if start.distance_squared_to(end)>SPREAD*SPREAD:
 		return false
 	var query := PhysicsRayQueryParameters3D.create(start,end,1,[body.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return hit.is_empty() or hit.collider == other
+
+func _fire_point(body: Node3D) -> Vector3:
+	if body is Walker or body == player:
+		return body.position+Vector3.UP*0.7
+	if body is RigidBody3D:
+		return body.position
+	return body.position+Vector3.UP*0.34
+
+func _hurt_player(amount: int) -> void:
+	if player.hp > 0 and not sheltered(player.position):
+		player.hp = maxi(0,player.hp-amount)
+		player.hurt_flash = 0.7
+		player.cue.emit("hurt")
+
+func _burst_reaches(origin: Vector3, target: Node3D) -> bool:
+	var point := _fire_point(target)
+	if sheltered(target.position) or point.distance_squared_to(origin)>BURST_RANGE*BURST_RANGE:
+		return false
+	var query := PhysicsRayQueryParameters3D.create(origin,point,1 | 8)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return hit.is_empty() or hit.collider == target
+
+func _explode(body: RigidBody3D) -> void:
+	var at := body.global_position
+	if held == body:
+		held = null
+		hands.show()
+	body.hide()
+	body.collision_layer = 0
+	body.collision_mask = 0
+	body.freeze = true
+	body.get_child(0).disabled = true
+	fx.burst(self,at)
+	surfaces.seed_at(at)
+	noise(at,"explosion",36)
+	# Resolve all visibility against the same intact layout before breaking glass.
+	if _burst_reaches(at,player):
+		_hurt_player(45)
+	for actor in walkers:
+		if actor.hp > 0 and _burst_reaches(at,actor):
+			actor.take_hit(100)
+	for crate in crates:
+		if crate.visible and _burst_reaches(at,crate):
+			ignite(crate)
+	var broken := []
+	for target in windows+[gate]:
+		if target.visible and _burst_reaches(at,target):
+			broken.append(target)
+	for target in broken:
+		_open(target)
 
 func _tick_fire(delta: float) -> void:
 	_injury = maxf(0,_injury-delta)
@@ -273,10 +333,16 @@ func _tick_fire(delta: float) -> void:
 		var fire: Dictionary = burning[body]
 		var age: float = fire.age+delta
 		fire.age = age
-		if age >= BURN-0.00001 or sheltered(body.position):
+		var bottle := body is RigidBody3D
+		var duration := BOTTLE_DELAY if bottle else BURN
+		if age >= duration-0.00001 or sheltered(body.position):
 			fire.effect.queue_free()
 			burning.erase(body)
-			if body in crates:
+			if sheltered(body.position):
+				body.remove_meta("spent")
+			elif bottle:
+				_explode(body)
+			elif body in crates:
 				body.hide()
 				body.collision_layer = 0
 				body.get_child(0).disabled = true
@@ -285,18 +351,29 @@ func _tick_fire(delta: float) -> void:
 		fx.animate(fire.effect,age)
 		if _injury <= 0 and player.hp > 0 and _touches(body,player):
 			_injury = 1
-			player.hp = maxi(0,player.hp-10)
-			player.hurt_flash = 0.7
-			player.cue.emit("hurt")
+			_hurt_player(10)
 		if age < 0.75:
 			continue
+		if body.position.distance_squared_to(fire.last_seed)>1.0:
+			surfaces.seed_at(body.position)
+			fire.last_seed = body.position
 		if body is Walker and int(age) > int(age-delta):
 			body.take_hit(12)
-		for candidate in crates+walkers:
+		for candidate in crates+walkers+bottles:
 			if not candidate.has_meta("spent") and _touches(body,candidate):
 				ignite(candidate)
 		if gate.visible and _touches(body,gate):
 			_open(gate)
+
+	surfaces.advance(delta)
+	if surfaces.patches.is_empty():
+		return
+	if _injury <= 0 and player.hp > 0 and surfaces.touches(player):
+		_injury = 1
+		_hurt_player(10)
+	for candidate in crates+walkers+bottles:
+		if not candidate.has_meta("spent") and surfaces.touches(candidate):
+			ignite(candidate)
 
 func travel() -> void:
 	if player.state in ["VAULT","CLIMB"]:
@@ -319,12 +396,13 @@ func _set_nearby(value: bool) -> void:
 	if nearby == value:
 		return
 	nearby = value
+	surfaces.visible = nearby
 	if held:
 		_release(false)
 	for actor in walkers:
 		actor.set_physics_process(nearby and actor.death<1)
 	for item in bottles:
-		if item == held:
+		if item == held or not item.visible:
 			continue
 		if not nearby:
 			item.set_meta("motion",[item.linear_velocity,item.angular_velocity])

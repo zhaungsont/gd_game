@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5id3"]
+albedo_color = Color(0.40784314, 0.43529412, 0.4117647, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_m4eex"]
+material = SubResource("StandardMaterial3D_j5id3")
+size = Vector3(3.08, 0.06, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p3i5i"]
+albedo_color = Color(0.8980392, 0.9137255, 0.89411765, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehkyr"]
+material = SubResource("StandardMaterial3D_p3i5i")
+size = Vector3(2.93, 0.97, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ambjs"]
+albedo_color = Color(0.03137255, 0.4392157, 0.32156864, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_vm8k1"]
+material = SubResource("StandardMaterial3D_ambjs")
+size = Vector3(2.86, 0.91, 0.025)
+
+[sub_resource type="SystemFont" id="SystemFont_a5xns"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_oea61"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="BoxMesh" id="BoxMesh_14lkh"]
+material = SubResource("StandardMaterial3D_ambjs")
+size = Vector3(2.86, 0.91, 0.025)
+
+[sub_resource type="SystemFont" id="SystemFont_vdv0u"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_pjayl"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans TC", "Segoe UI")
+font_weight = 700
+
+[node name="RoadName" type="Node3D"]
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("BoxMesh_m4eex")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ehkyr")
+
+[node name="Direction" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Green" type="MeshInstance3D" parent="Direction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.045)
+mesh = SubResource("BoxMesh_vm8k1")
+
+[node name="Lettering" type="Label3D" parent="Direction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.066)
+pixel_size = 0.0030446427
+text = "和平東路二段"
+font = SubResource("SystemFont_a5xns")
+font_size = 112
+outline_size = 0
+
+[node name="Lettering2" type="Label3D" parent="Direction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.235, 0.066)
+pixel_size = 0.0015
+text = "Sec. 2, Heping E. Rd."
+font = SubResource("SystemFont_oea61")
+font_size = 112
+outline_size = 0
+
+[node name="Direction2" type="Node3D" parent="."]
+
+[node name="Green" type="MeshInstance3D" parent="Direction2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.045)
+mesh = SubResource("BoxMesh_14lkh")
+
+[node name="Lettering" type="Label3D" parent="Direction2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.066)
+pixel_size = 0.0030446427
+text = "和平東路二段"
+font = SubResource("SystemFont_vdv0u")
+font_size = 112
+outline_size = 0
+
+[node name="Lettering2" type="Label3D" parent="Direction2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.235, 0.066)
+pixel_size = 0.0015
+text = "Sec. 2, Heping E. Rd."
+font = SubResource("SystemFont_pjayl")
+font_size = 112
+outline_size = 0

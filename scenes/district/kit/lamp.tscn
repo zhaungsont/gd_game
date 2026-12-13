@@ -1,0 +1,124 @@
+[gd_scene load_steps=18 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6npro"]
+albedo_color = Color(0.3254902, 0.35686275, 0.3529412, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_t7enm"]
+material = SubResource("StandardMaterial3D_6npro")
+size = Vector3(0.16, 7.7, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2hmh6"]
+size = Vector3(0.16, 7.7, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ggja"]
+albedo_color = Color(0.19215687, 0.21176471, 0.2, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_qlhgf"]
+material = SubResource("StandardMaterial3D_1ggja")
+size = Vector3(0.22, 1.6, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sq4x4"]
+albedo_color = Color(0.8509804, 0.654902, 0.24313726, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_rgs4v"]
+material = SubResource("StandardMaterial3D_sq4x4")
+size = Vector3(0.23, 0.137, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ognk1"]
+material = SubResource("StandardMaterial3D_sq4x4")
+size = Vector3(0.23, 0.137, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ap3ud"]
+material = SubResource("StandardMaterial3D_sq4x4")
+size = Vector3(0.23, 0.137, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ypwku"]
+material = SubResource("StandardMaterial3D_sq4x4")
+size = Vector3(0.23, 0.137, 0.23)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3aoij"]
+material = SubResource("StandardMaterial3D_sq4x4")
+size = Vector3(0.23, 0.137, 0.23)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kn78"]
+albedo_color = Color(0.34509805, 0.38431373, 0.3764706, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_33lbe"]
+material = SubResource("StandardMaterial3D_3kn78")
+size = Vector3(0.14, 0.12, 2.68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_opghb"]
+albedo_color = Color(0.5372549, 0.5921569, 0.58431375, 1)
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_bscsf"]
+material = SubResource("StandardMaterial3D_opghb")
+size = Vector3(0.53, 0.17, 1.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_00mwm"]
+albedo_color = Color(1, 0.96862745, 0.8352941, 1)
+roughness = 0.64
+emission_enabled = true
+emission = Color(1, 0.96862745, 0.8352941, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vau1"]
+material = SubResource("StandardMaterial3D_00mwm")
+size = Vector3(0.45, 0.09, 1.07)
+
+[node name="Streetlamp" type="Node3D"]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0)
+mesh = SubResource("BoxMesh_t7enm")
+
+[node name="Collision" type="StaticBody3D" parent="Post"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Post/Collision"]
+shape = SubResource("BoxShape3D_2hmh6")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_qlhgf")
+
+[node name="Caution" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("BoxMesh_rgs4v")
+
+[node name="Caution2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("BoxMesh_ognk1")
+
+[node name="Caution3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, 0, 0.74, 0)
+mesh = SubResource("BoxMesh_ap3ud")
+
+[node name="Caution4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, 0, 1.02, 0)
+mesh = SubResource("BoxMesh_ypwku")
+
+[node name="Caution5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9950042, -0.09983342, 0, 0.09983342, 0.9950042, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("BoxMesh_3aoij")
+
+[node name="Arm" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.64, 1.27)
+mesh = SubResource("BoxMesh_33lbe")
+
+[node name="Hood" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.62, 2.68)
+mesh = SubResource("BoxMesh_bscsf")
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 2.68)
+mesh = SubResource("BoxMesh_8vau1")
+
+[node name="ShopLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.1, 2.68)
+light_color = Color(1, 0.9098039, 0.7372549, 1)
+light_energy = 3.8
+omni_range = 11.0
