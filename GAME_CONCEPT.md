@@ -2,13 +2,25 @@
 
 *Creative direction for a 3D Godot game. See [the gameplay specification](spec.md) for rules, numbers, examples and open decisions.*
 
-Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Fight alongside a human companion, rescue survivors and reduce the infestation block by block. After unlocking a neighborhood, organize a local resistance and watch it defend the streets, or leave the area undefended and keep exploring.
+Play a Taiwanese man in his twenties exploring a detailed, realistic Taipei. Open up a neighborhood on foot, establish a local resistance if you want one, then see how it feels to come home through those same streets. The MVP asks whether that loop alone makes the next outing appealing.
+
+## The four-block MVP
+
+Start at a courtyard facing a breakfast shop in the smallest block. A prompt asks you to reduce the local infestation and unlock your first safehouse. From there, cross a boulevard to the traditional market, follow covered shopfronts to a supermarket or take the underground MRT passage to the station plaza.
+
+| Northwest · C | Northeast · D |
+| --- | --- |
+| **Traditional market.** Striped awnings, seed stalls, a temple and the quieter MRT exit. | **Station district.** The busiest block, with a bus plaza, offices, hospital frontage and the main MRT entrance. |
+| **Southwest · A** | **Southeast · B** |
+| **Breakfast lane.** The starting courtyard, old walk-ups, scooters and a small shrine. | **Shopping street.** A continuous 騎樓, pharmacy, supermarket and rear delivery court. |
+
+The draft uses a fictional Taipei neighborhood. A central crossroads connects all four blocks. Dress the ground floors, connecting alleys and selected interiors well enough to judge atmosphere, scale and the pleasure of exploring. See the [street plan](spec.md#mvp-street-plan-draft).
 
 ## Taipei at street level
 
 The player sees one continuous open world of streets, cars, scooters, shops, high-rises and roaming zombies. Blocks are a design tool. There are no visible dividing lines, and zombies can walk freely between blocks.
 
-- **Places.** The streets around Taipei 101, Ximending (西門町), Gongguan (公館), an MRT station, a night market and everyday Taipei neighborhoods are all under consideration.
+- **Wider location references.** The streets around Taipei 101, Ximending (西門町), Gongguan (公館), an MRT station, a night market and everyday Taipei neighborhoods are all under consideration.
 - **Voices.** Distant emergency broadcasts play in Mandarin. The protagonist speaks Mandarin, Taiwanese or both. The creator may record his lines.
 - **Tone.** The story is still open. Avoid a heavily serious or sad tone and avoid outright comedy.
 
@@ -26,7 +38,7 @@ The player sees one continuous open world of streets, cars, scooters, shops, hig
 
 Taipei goes through a full day–night cycle. Power outages leave some streets and buildings unlit after dark. A place that felt familiar during the day can be unnerving to explore at night. Players caught outside after sunset can use a flashlight equipped on their gun to find their way home.
 
-Weather changes as the player explores Taipei. During heavy rain, water pours from rooftop structures, rain drums on metal awnings and shop signs reflect on the wet pavement underfoot.
+The draft gives daylight and night equal time, with a chance of rain at intervals throughout the day. During heavy rain, water pours from rooftop structures, rain drums on metal awnings and shop signs reflect on the wet pavement underfoot.
 
 ### Buildings and shortcuts
 
@@ -41,6 +53,8 @@ Some buildings have stairs to ordinary upper floors or rooftops where the player
 Some locked chain-link gates conceal routes between blocks. Destroying a gate opens the route, often rewarding curious players with a shortcut.
 
 ### Scripted events and side missions
+
+These are ideas for the broader game. The MVP prioritizes the core loop. No rescue or recruitment mission is required to play it.
 
 #### A one-way trip
 
@@ -76,60 +90,52 @@ Upstairs in an ordinary building, a wedding slideshow plays on a projector. A se
 
 ## Unlocking a neighborhood
 
-The MVP explores a continuous stretch of Taipei spanning three to five adjoining blocks, each roughly 200 metres across and shaped by real streets and buildings. The question for a first playtest is whether an outing feels rewarding enough that the player wants to head out again.
+All four blocks start **locked** and infested, with starting populations set by their size. They might eventually scale with difficulty or player level. Streets stay open to everyone. Reduce the number of living zombies inside a block and keep it low for a few seconds while you are there. The block becomes **unlocked** without requiring a hunt for every last zombie.
 
-Every block starts **locked** and infested. The player can already walk its streets. Stay in the block and bring its living zombie population down to a small fraction of its original size. Keep it low for a few seconds and the block becomes **unlocked**. A zombie that wanders away counts as leaving. An incoming one can interrupt the attempt. Players can earn the unlock without tracking down every last zombie.
+An unlock lasts for the rest of that saved playthrough. Streets look the same and wandering zombies can still cross in. Losing every defender never revokes services. Sleeping brings still-locked blocks back up to their starting populations. Players can decide whether to keep exploring a partly finished block before resting.
 
-Unlocking permanently opens the local safehouse and its associated facilities. Familiar streets look the same and can still be dangerous. Local respawns initially stop, but zombies can wander in or arrive from special spawn points. Even if all the defenders fall, the block stays unlocked. The player can leave it undefended and keep exploring.
+### Safehouses, saving and navigation
 
-### Safehouses and saving
+Each safehouse and its facilities are completely safe from zombies. Use it to save manually in one of several slots, choose companions, prepare equipment, construct defenses, visit the rooftop farm or sleep until day or night. Interact with a temporary travel prop to reach another unlocked safehouse.
 
-Each block has a safehouse. Zombies can never enter or harm people using its facilities. Visit an unlocked safehouse to save, change equipment or build defenses. The player can fast travel there and use the bed to sleep until day or night. Any rooftop farm has a protected route from inside the safehouse and is just as safe as the rooms below.
+There are no automatic saves. Death rolls back all unsaved progress, including unlocks. Returning to the initial courtyard before the first save is the proposed fallback.
 
-Death means loading the last save and losing all unsaved progress, including any unsaved unlock. The opening stretch before the first save still needs a rule.
+The test HUD favors information density. A safehouse icon stays over the entrance in an unlocked block, visible through buildings. An edge arrow can keep it readable when the player turns away. The prototype also exposes player stats, supplies, companions, defenses, world time, infestation and simulation activity. How to communicate block boundaries and the final visual style remain open.
 
-### Player progression (tentative)
+### Progression
 
-Each new neighborhood unlock can increase health and sprint stamina, let the player deploy more robot dogs and more stationary turrets in locked areas, and reduce material costs. Every block counts once. The pace of these upgrades and whether to include a skill tree remain open.
+Each distinct unlock advances the player directly, without a separate skill tree. Maximum health and sprint stamina rise, additional robot dogs and stationary placements in locked areas become available, and construction costs fall. The exact steps are playtest values. Jumping, crouching, climbing, vaulting, stamina recovery and fall damage should make quick movement enjoyable while keeping a sense of height and weight.
 
-### Human NPCs
+### Human NPCs and traveling companions
 
-**Recruitment is tentative.** The current idea is to meet and rescue people through missions. Random street recruitment remains undecided.
+Choose solo play, one human companion or a group of owned robot dogs up to the current allowance. Change the selection at any unlocked safehouse. Followers stay close and automatically engage nearby zombies. No commands or recruit management are needed. The larger idea of meeting survivors through missions can wait.
 
-Human NPCs have health bars. Zombies and environmental hazards can kill a guard or companion only when the player is present to witness it. The exact meaning of being present is still open.
+Human NPCs have health bars and gradually recover after five seconds without injury. All nearby actors behave normally, even out of sight. A nearby guard can die while the player looks away. Zombies and nonhuman AI never regenerate.
 
 ### Fortification and local resistance
 
-A block's **fortification** consists of its assigned human guards and placed stationary turrets. Robot dogs and traveling human companions go with the player, so they contribute no fortification. Quiet moments belong here too. Guards chat, acknowledge the player, react to approaching zombies and return to their posts afterward.
+Fortification consists of assigned human guards and placed stationary turrets. Each unlocked block holds up to 20 of each. They remain with that block until killed or destroyed. A traveling companion or robot dog never takes up a local position. Guards chat, acknowledge the player, respond to zombies and return to their posts.
 
-Players can assign guards anywhere in unlocked blocks and decide how much to invest in each neighborhood. A well-defended street should usually take care of itself while the player watches. Repairs and guard healing remain open. Defending a neighborhood should never become a round of obligatory maintenance visits.
-
-### Helicopter swarms
-
-A helicopter passes overhead. The player cannot interact with it, but its arrival brings a swarm in from around the player's current block. Stronger fortification makes this event more likely, giving players a chance to see a layout they invested in handle a crowd.
-
-After a swarm, several in-game days pass before the first chance of another. If a check fails, the next chance comes the following day, wherever the player is then. Only a successful event starts a fresh cooldown. The safehouse and its facilities remain safe throughout.
-
-*For future brainstorming only.* Other city sounds, such as a public announcement, power returning to a shopping street or a disturbance at an MRT station, might someday draw a swarm. Only the helicopter is part of the current swarm design.
+The player can invest in a street or leave it undefended. A well-defended street should usually take care of itself while the player watches. Routine maintenance should rarely interrupt an outing.
 
 ### What happens when the player leaves
 
-Nearby streets stay active across block boundaries, including behind the player. Distant action pauses completely. Return to an unfinished encounter and it resumes where it stopped. The player never misses a distant fight or comes back to find a guard lost during their absence.
+The active area follows the player across block boundaries. Distant encounters pause completely and resume in place when the player returns. A paused zombie still counts toward the population of its block. A distant guard retains their assignment. Crops, the world clock, timed loot and bed refills have separate rules.
 
-Blocks govern access and local resistance. The area of active play moves with the player and can cover parts of several blocks. The skyline can remain visible beyond it. Pausing a distant zombie leaves it in the population of its street. A distant guard still holds their assignment. How far activity extends, what happens at its edge and whether distant crops keep growing are still open.
+Favor established open-world techniques. Flag costly exceptions early and try the busiest street from a rooftop in heavy rain. Distant characters may fade out while the skyline remains visible.
 
 ## Defenses
 
-The player builds stationary turrets and robot dogs at an unlocked safehouse, then deploys them outside. Turrets, dogs and traps cost materials. Gathering materials should fit naturally into exploration.
+Build stationary turrets and robot dogs at an unlocked safehouse and deploy them outside. Use one pool of materials for construction, upgrades and repairs.
 
-- **Stationary turrets** automatically engage the nearest zombie, have unlimited ammunition and can be destroyed. Placement is limited in locked areas and uncapped in unlocked areas.
-- **Upgrades** belong to the individual placed turret. The draft gives each one three stages, with higher damage, fire rate and HP at each step. Destruction leaves a share of the materials invested in that turret. An upgraded turret still counts as one defender.
-- **Robot dogs** are four-legged mobile turrets that follow the player. They have unlimited ammunition and limited HP.
-- **Traps** reward creative placement. Their specific forms and effects are undecided.
+- **Stationary turrets** automatically engage the nearest zombie, have unlimited ammunition and limited HP. The locked-area allowance increases with progression. Unlocking raises the limit to 20.
+- **Upgrades and repair.** The three stages belong to each placed turret. Upgrades increase game stats, while spending materials restores missing HP. Destruction leaves one third of the materials invested in construction and upgrades. See the [draft tuning](spec.md#stationary-turret-upgrades-and-salvage-draft).
+- **Robot dogs** are four-legged mobile turrets with unlimited ammo and limited HP. They follow the player when selected.
+- **Traps** remain a concept for creative placement. Their inclusion and effects are open.
 
 ## First-person action and loadouts
 
-Aim for satisfying gunplay and nimble movement. The player can sprint, crouch, jump, vault and climb over moderately sized obstacles. A friendly human AI companion travels with the player, can equip weapons and helps clear zombies.
+Aim for satisfying gunplay and nimble movement. The player can sprint, crouch, jump, vault and climb over moderately sized obstacles. The selected party helps with encounters.
 
 ### What the player can carry
 
@@ -146,7 +152,7 @@ The player can switch between one longarm, one sidearm, one special weapon and m
 
 The human companion crouches whenever the player crouches. Human companions and robot dogs can equip the silencer upgrade. Stationary turrets cannot.
 
-When the entire traveling team has silencers equipped and is crouching, zombies ignore the human companion and all accompanying robot dogs. The player can still be spotted. This keeps an awkward route taken by a companion from spoiling the player's stealth.
+When everyone in the traveling party has the silencer upgrade and the player crouches, zombies ignore the selected human companion or accompanying robot dogs. The player can still be spotted. This keeps an awkward route taken by a companion from spoiling the player's stealth.
 
 ## Zombie behavior
 
@@ -179,11 +185,13 @@ The player, turrets, robot dogs, the companion and guards all have equal priorit
 | Hears an explosion, a store alarm or the Jeep crash | Move toward the sound. Sight still takes priority. |
 | A silenced gun fires | The shot itself never alerts zombies, even at close range. |
 
-A pursuing zombie eventually loses track of the player. The length of time is undecided.
+A pursuing zombie eventually loses track of the player. The first trial uses the duration in the gameplay specification.
 
 ## Loot and reasons to explore
 
-Exploring new areas advances the story and expands the player's collection of guns and attachments. Store type influences what the player finds.
+There is no carrying limit for collected resources. Equipped slots and deployed units still have limits. Items placed in the world at predefined locations remain until collected. Dropped loot lasts ten real-world minutes.
+
+Shop type and zombie occupation give clues to the supplies a player might find.
 
 | Loot | Purpose | Where to find it |
 | --- | --- | --- |
@@ -191,7 +199,7 @@ Exploring new areas advances the story and expands the player's collection of gu
 | Medkits | Restore 75 HP each. | Ambulances, pharmacies and occasional zombie drops, including from paramedics and nurses |
 | Guns and attachments | Expand the choices available at safehouses. | Found while exploring. Police officer zombies can also drop guns. |
 | Ammunition | Replenishes shared ammo pools. | Found while exploring. Law enforcement zombies sometimes drop ammo. |
-| Materials | Used to build turrets, robot dogs and traps. | Stores and occasional zombie drops, including from construction workers |
+| Materials | Build turrets and robot dogs, and upgrade or repair stationary turrets. | Stores and occasional zombie drops, including from construction workers |
 | Seeds | Grow food and medicinal crops. | Seed shops (種子行), garden centers, gardening stalls at flower markets and supply shelves in rooftop gardens |
 
 ### Taiwanese food
@@ -210,10 +218,9 @@ Taiwanese snacks, fruit and meals all provide the same healing. There is no hung
 | Supermarket | 乖乖-style snacks, instant noodles, canned food |
 
 ### Rooftop farming and medicinal crops
+Every safehouse has a protected rooftop farm reached only from inside. Its six planting spots each accept one seed, producing food or medicinal harvests. Plant once and return to collect repeated harvests.
 
-Where a safehouse has a rooftop farm, the player plants in designated spots. Whether every safehouse should have a farm is open. Plant seeds once and return periodically to harvest the same plants. Food crops provide a renewable supply of food. Some seeds grow medicinal crops whose harvest restores HP.
-
-Mature crops remain ready to harvest indefinitely. The player can collect them whenever they return.
+Crops grow while the player explores other blocks or sleeps. A mature crop waits indefinitely, yielding one harvest when the player returns. The next growth cycle starts after collection.
 
 **Food and medkit scarcity.** Food and medkits spawn less often as the player unlocks more distinct blocks. Each unlock counts once. Losing defenders has no effect on that count. Sleeping or spending time exploring also leaves it unchanged. An early rooftop farm gives the player a dependable source of healing as scavenged supplies dwindle.
 
@@ -231,17 +238,17 @@ Players can search Taipei for distinctive Taiwanese decorative objects and colle
 Encourage players to experiment with objects and scenery.
 
 - The player can pick up and throw explosive props such as gas canisters, then shoot them to trigger an explosion.
-- Fire spreads and can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
+- Fire burns and spreads for ten seconds at a time. It can burn the player and zombies. A burning zombie carries fire as it moves, igniting nearby scenery, other zombies, turrets, human NPCs and explosive props.
 - Cars can explode after enough damage or a hit on a designated in-game weak point.
 - Destroying certain objects can trigger a larger collapse that eliminates all zombies in the affected area. Some collapses also open a new route.
 
 ## What to watch for during play
 
-Can players read an entrance, recognize an unlock and find a familiar safehouse without visible block borders? Does investing in a street make it satisfying to revisit? The first outings should leave space for discovery, tension, relief and a quiet moment to watch the resistance at work. The [playtest prompts and open decisions](spec.md#11-gameplay-checks) cover the details, including the balance between useful feedback and an unobstructed view of Taipei.
+Can players read an entrance, recognize an unlock and find a familiar safehouse without visible block borders? Does investing in a street make it satisfying to revisit? The first outings should leave space for discovery, tension, relief and a quiet moment to watch the resistance at work. The [playtest prompts and open decisions](spec.md#11-gameplay-checks) cover the details, including what to measure in the diagnostic HUD.
 
 ## A possible 30 minutes in Gongguan
 
-*An imagined play session to revisit when thinking about the pace and feel of the game. The details in this scene are illustrative and remain open for discussion.*
+*Longer-term creative reference. The MVP uses the four fictional blocks above and excludes recruit management.*
 
 You start at a safehouse in Gongguan in the late afternoon.
 
@@ -266,3 +273,24 @@ Twenty minutes later, you've rescued someone, unlocked a new safehouse and estab
 Before leaving, you stand underneath a shop awning as it begins to rain. Your guards encounter a group of wandering zombies. You watch them handle the situation independently.
 
 You leave for your next destination.
+
+## Future proposal — helicopter swarms
+
+**Post-MVP only.** This proposal is parked until a later version. Nothing in the first playable loop depends on it.
+
+The player hears rotors approaching before the helicopter comes into view overhead. They cannot interact with it. Then zombies start coming down streets from neighboring blocks. Even an undefended block has a small chance of a flyover. Stronger fortification increases the odds so players get to watch their own layout handle a crowd.
+
+After a swarm, several in-game days pass before the next chance. The time of day varies, including on daily retries. Sleeping through a check never queues up encounters for the morning. The safehouse and its facilities remain safe throughout.
+
+**Arrival draft.** If the player is deep inside the block, the approaching crowd can be heard before it comes into view. When the player approaches a connecting street, the crowd can enter from the neighboring block. A player who stays to watch from a rooftop should also see the encounter unfold. In that case, the first group can emerge around a nearby corner on the same route. Each arrival belongs to the original swarm.
+
+*For future brainstorming only.* Other city sounds, such as a public announcement, power returning to a shopping street or a disturbance at an MRT station, might someday draw a swarm. Those alternatives also remain outside the MVP.
+
+<details>
+<summary>Archived playtest parameters for a future version</summary>
+
+After a swarm, wait at least three full in-game days. Choose the first check on day 3, 4 or 5 at a random eligible time. Count locally assigned guards and intact stationary turrets in the player's current block, one per unit regardless of stage. Exclude traveling companions, dogs and traps. The draft odds per check are 5% with no defenders, 15% for 1–3, 30% for 4–7, 50% for 8–10 and 70% for 11 or more.
+
+Retry failures the following day at a new random time. Sleep never queues missed encounters. On success the non-interactive helicopter passes overhead and a crowd approaches from neighboring streets. Each group arrives only once. Pause existing actors as usual if the player leaves. Keep the original destination fixed. Revisit scheduling, arrival boundaries and saving an event in progress only if this proposal returns.
+
+</details>
