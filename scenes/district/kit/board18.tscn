@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=4]
 
-[ext_resource type="Texture2D" path="res://assets/district/materials/signboard_albedo.png" id="1_7o0b8"]
+[ext_resource type="Texture2D" path="res://assets/street/signs/shop_signs/signboard_albedo.png" id="1_7o0b8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfjao"]
 cull_mode = 2

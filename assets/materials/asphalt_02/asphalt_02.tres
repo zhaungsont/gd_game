@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/asphalt_02/asphalt_02_diff_1k.jpg" id="1_jisrn"]
+[ext_resource type="Texture2D" path="res://assets/materials/asphalt_02/asphalt_02_nor_gl_1k.jpg" id="2_swo47"]
+[ext_resource type="Texture2D" path="res://assets/materials/asphalt_02/asphalt_02_rough_1k.jpg" id="3_53pbs"]
+
+[ext_resource type="Shader" path="res://scenes/district/effects/pavement.gdshader" id="4_pave"]
+
+[resource]
+resource_name = "asphalt_02"
+shader = ExtResource("4_pave")
+shader_parameter/base = ExtResource("1_jisrn")
+shader_parameter/rough_map = ExtResource("3_53pbs")
+shader_parameter/relief = ExtResource("2_swo47")

@@ -1,7 +1,7 @@
 extends Skeleton3D
 ## Prototype skin for samsikua's static Zombie Woman T-pose, in metres, facing +Z.
 ## Skin weights are generated once per encounter and shared between the walkers.
-const SOURCE := preload("res://assets/actors/zombie_woman.glb")
+const SOURCE := preload("res://assets/characters/zombies/walker/zombie_woman.glb")
 const JOINTS := ["Hips","Chest","Head","LUpper","LLower","RUpper","RLower","LThigh","LShin","LFoot","RThigh","RShin","RFoot"]
 const PARENTS := [-1,0,1,1,3,1,5,0,7,8,0,10,11]
 const PIVOTS := [

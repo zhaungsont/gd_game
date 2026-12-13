@@ -4,13 +4,14 @@ Open [taipei_study.tscn](../scenes/district/taipei_study.tscn) in Godot 4.5.1 an
 
 On a clean checkout let Godot finish importing the embedded model textures. If a generated image is missing on the first scan, reopen the project for a second import pass. The district test below also checks the meshes.
 
-**Walk the boulevard.** Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. Compare how the signs, tiled columns and street read in the three lighting presets.
+**Walk the boulevard.** Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. The scene starts at sunset. Walk toward the burning sedan and continue through the gap at 防疫檢查站 to reach the elevated line. Compare how the signs, tiled columns and street read in the three lighting presets.
 
 | Input | In the running study |
 | --- | --- |
 | Mouse, WASD, Shift, Ctrl, Space | Look, move, sprint, crouch, jump |
 | 1, 2, 3 | Daylight panorama, sunset, night |
 | 4 | Toggle the north-up overview. Movement pauses while overhead. |
+| 5, 6 | Jump to the checkpoint or the market-side cordon |
 | R | Return to the Start marker |
 | Esc, left click | Release or recapture the mouse |
 
@@ -18,10 +19,14 @@ On a clean checkout let Godot finish importing the embedded model textures. If a
 
 1. Open the scene in the **3D** editor. Expand **HandPlaced → A_BreakfastLane → ExamplePlanter**. Select the planter and press **F** to frame it. The ground is close to Y = 0.05 m here.
 2. Press **Ctrl+D**, then **W** to move the copy along X or Z. Use **E** for rotation. Keep one continuous walking line between columns and counters. **Ctrl+S** saves the scene. Press **F6** to walk past it.
-3. For a different object, select a block group under **HandPlaced**, use **Instantiate Child Scene** and choose a file from [kit](../scenes/district/kit/). Position the new root in the Inspector. Try the scooter at **X −59.67, Y 0.046, Z 8.1** with **Y rotation 191°**. Move the whole instance so its collision travels with it.
+3. For a different object, select a block group under **HandPlaced**, use **Instantiate Child Scene** and choose a file from [kit](../scenes/district/kit/). Position the new root in the Inspector. For a traffic cone, try [cone.tscn](../scenes/district/kit/outbreak/cone.tscn). Move the whole instance so its collision travels with it.
 4. To change the original dressing, open the corresponding block scene via its scene icon in the tree. The same coordinates work there. Edit the kit file only for a change you want everywhere. The visual study stores placements as ordinary Godot nodes. Moving Start sets the next spawn and facing direction.
 
 Use the local scene tree to make edits. Changes in the Remote tree during play are temporary. Keep project artwork under `assets/` and the downloaded originals in the ignored `gd_game_assets/` folder. For a new imported model, wrap its GLB in a small scene with a ground-level pivot and a collision proxy. See [Godot's import and inheritance guide](https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html).
+
+The **Outbreak** instance holds the [checkpoint and viaduct](../scenes/district/quarantine.tscn). Open that scene to move an existing barrier or reposition a wreck. The effects are separate nodes. When moving a burning car, move its flame, smoke and glow with it. For a clean comparison toggle the eye beside Outbreak. The wet pavement and lighting presets are shared across the map.
+
+See the [asset library, pack licenses and MVP art priorities](ASSET_LIBRARY.md).
 
 ## What is built
 
@@ -34,14 +39,16 @@ The four [block scenes](../scenes/district/) share the coordinate system from [s
 | C · Market | −160 to 0 | −220 to 0 | Opposite frontage and a second walkable arcade |
 | D · Station | 0 to 220 | −220 to 0 | Rough building volumes for the plaza edge |
 
+The four supplied concept images informed the amber sky, smoke, abandoned vehicles, road closure, traffic debris, raised structure and wet road. Wrecks, medical props and barriers are set dressing in this scene. Fires are visual effects and do no damage here. The checkpoint is concentrated along the west approach.
+
 This is a 380 m × 380 m layout study. Most of the area away from the boulevard is empty. The names indicate the intended districts. The market, MRT, interiors, alleys, scripted events, automatic time cycle and weather simulation are future work. Buildings have solid proxy collisions and repeated art. The supplied car has approximately 1.11 million source triangles. Use a lighter version before filling a parking lane.
 
 ## Art direction for the next pass
 
 - Compare one photo at walking height on a sunny day, one under a covered walkway, and one at night or in rain. Give each a short note about which detail matters. A loose overhead sketch with paths and doors will guide placement better than a polished painting alone.
 - Build one convincing storefront at a time. Vary shutter paint, AC drains, 鐵窗, worn signs, parking marks, drains, meter boxes, pots, water stains and faded notices. Check the silhouettes against the street before adding more clutter.
-- Start with 1K repeatable base color, OpenGL normal and roughness maps. Try 2K only where the close-up looks soft. Save custom illustration for local signs, menus and decals. [Material files](../assets/district/materials/) use world scale in metres.
-- Keep the three light presets for comparison before blending a time cycle. Next compare wet pavement, reflections and rain sounds under cover. Test one frame with the HUD off before deciding whether more screen effects help.
+- Start with 1K repeatable base color, OpenGL normal and roughness maps. Try 2K only where the close-up looks soft. Save custom illustration for local signs, menus and decals. [Material files](../assets/materials/) use world scale in metres.
+- Keep the three light presets for comparison before blending a time cycle. Next compare the sound of rain on the road and under cover. Test one frame with the HUD off before deciding whether more screen effects help.
 
 Run [the scene checks](../tests/district_test.gd) from the project root with the local Godot executable.
 
@@ -51,7 +58,7 @@ godot --headless --fixed-fps 60 --script tests/district_test.gd --quit-after 130
 
 ## Credits and sources
 
-Model authors and license links come from the supplied GLBs. All five use [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this credit and the changes notice with any shared build.
+For the additional street kit, keep the [checkpoint credits](ASSET_LIBRARY.md#checkpoint-and-street-kit-credits) with this list. The following table covers the base map. Model authors and license links come from the supplied GLBs. All five use [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Keep this credit and the changes notice with any shared build.
 
 | Source | Author | Use and changes |
 | --- | --- | --- |

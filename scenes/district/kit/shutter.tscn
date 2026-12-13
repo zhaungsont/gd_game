@@ -1,6 +1,6 @@
 [gd_scene load_steps=46 format=3]
 
-[ext_resource type="Material" path="res://assets/district/materials/concrete_wall_007.tres" id="1_oguyc"]
+[ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="1_oguyc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_4cruc"]
 material = ExtResource("1_oguyc")

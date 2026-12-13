@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/traffic/cones_barriers/barricade.glb" id="1_8bsip"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dpr4q"]
+size = Vector3(1.6061502, 0.8456125, 0.41977277)
+
+[node name="Barricade" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_8bsip")]
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42280626, 0)
+shape = SubResource("BoxShape3D_dpr4q")

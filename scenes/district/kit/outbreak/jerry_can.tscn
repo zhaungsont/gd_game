@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/containers/jerry_cans/jerry_can.glb" id="1_ar5jh"]
+
+[node name="JerryCan" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_ar5jh")]
+transform = Transform3D(0.133327, 0, 0, 0, 0.133327, 0, 0, 0, 0.133327, 0, 0, 0)

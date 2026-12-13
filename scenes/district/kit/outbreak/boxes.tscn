@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/fixtures/street_pack/boxes.glb" id="1_68q3k"]
+
+[node name="Boxes" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_68q3k")]
+transform = Transform3D(0.5733129, 0, 0, 0, 0.5733129, 0, 0, 0, 0.5733129, 0, 0, 0)

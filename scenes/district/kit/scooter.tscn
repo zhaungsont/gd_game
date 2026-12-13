@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/district/ola_electric_scooter_black_color.glb" id="1_xxi21"]
+[ext_resource type="PackedScene" path="res://assets/vehicles/scooters/electric/ola_electric_scooter_black_color.glb" id="1_xxi21"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3rkdt"]
 size = Vector3(0.57, 1.14, 1.8)

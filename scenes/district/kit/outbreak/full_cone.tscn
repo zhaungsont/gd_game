@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/fixtures/street_pack/full_cone.glb" id="1_kimdk"]
+
+[node name="FullCone" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_kimdk")]
+transform = Transform3D(0.44906408, 0, 0, 0, 0.44906408, 0, 0, 0, 0.44906408, 0, 0, 0)

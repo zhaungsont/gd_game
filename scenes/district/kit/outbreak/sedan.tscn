@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/vehicles/cars/abandoned_sedan/sedan.glb" id="1_6oyoi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wtpu2"]
+size = Vector3(3.9312003, 1.1769575, 1.5289923)
+
+[node name="Sedan" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_6oyoi")]
+transform = Transform3D(0.0009986227, 0, 0, 0, 0.0009986227, 0, 0, 0, 0.0009986227, 0, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58847874, 0)
+shape = SubResource("BoxShape3D_wtpu2")

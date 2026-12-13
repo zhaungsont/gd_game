@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/medical/body_bag/body_bag.glb" id="1_o1n0w"]
+
+[node name="BodyBag" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_o1n0w")]
+transform = Transform3D(1.9383711, 0, 0, 0, 1.9383711, 0, 0, 0, 1.9383711, 0, 0, 0)

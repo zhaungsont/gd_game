@@ -1,10 +1,10 @@
 [gd_scene load_steps=387 format=3]
 
-[ext_resource type="Material" path="res://assets/district/materials/concrete_wall_007.tres" id="1_njy06"]
-[ext_resource type="Material" path="res://assets/district/materials/asphalt_02.tres" id="2_oxjl3"]
+[ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="1_njy06"]
+[ext_resource type="Material" path="res://assets/materials/asphalt_02/asphalt_02.tres" id="2_oxjl3"]
 [ext_resource type="Shader" path="res://scenes/district/paint.gdshader" id="3_y82p6"]
-[ext_resource type="Texture2D" path="res://assets/district/materials/asphalt_02_diff_1k.jpg" id="4_1vjy6"]
-[ext_resource type="Material" path="res://assets/district/materials/square_tiles.tres" id="5_bnrn8"]
+[ext_resource type="Texture2D" path="res://assets/materials/asphalt_02/asphalt_02_diff_1k.jpg" id="4_1vjy6"]
+[ext_resource type="Material" path="res://assets/materials/square_tiles/square_tiles.tres" id="5_bnrn8"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/lamp.tscn" id="6_te8jp"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/road_name.tscn" id="7_aqxtn"]
 

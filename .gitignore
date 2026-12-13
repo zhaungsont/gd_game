@@ -2,9 +2,6 @@
 .godot/
 export_credentials.cfg
 
-# User-supplied downloads and locally licensed trial content.
+# Download library and locally licensed first-person content.
 /gd_game_assets/
-/assets/local_trials/
-# Texture copies generated during GLB import.
-/assets/actors/zombie_woman_*.png*
-/assets/props/gas_bottle_red_*.png*
+/assets/first_person/sidearms/liminalprops/

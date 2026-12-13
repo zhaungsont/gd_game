@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/fixtures/street_pack/drum.glb" id="1_drsoc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijkc2"]
+size = Vector3(0.67382824, 0.8463, 0.65083396)
+
+[node name="Drum" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_drsoc")]
+transform = Transform3D(0.47164878, 0, 0, 0, 0.47164878, 0, 0, 0, 0.47164878, 0, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42315, 0)
+shape = SubResource("BoxShape3D_ijkc2")

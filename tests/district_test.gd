@@ -39,6 +39,19 @@ func _run() -> void:
 		var art = item.get_node_or_null("Art")
 		_check(art!=null and not art.find_children("*","MeshInstance3D",true,false).is_empty(),kit+" import has geometry")
 		item.free()
+	var placements := {}
+	for instance in site.get_node("Outbreak").find_children("*","Node3D",true,false):
+		var path: String = instance.scene_file_path
+		if path.begins_with("res://scenes/district/kit/outbreak/") and not placements.has(path):
+			placements[path] = true
+			var art = instance.get_node_or_null("Art")
+			_check(art!=null and not art.find_children("*","MeshInstance3D",true,false).is_empty(),path+" has geometry")
+	_check(placements.size()>=27,"street kit represented in the level")
+	for code in [KEY_5,KEY_6]:
+		await _key(code)
+		await _ticks(12)
+		var marker = site.get_node("CheckpointView" if code == KEY_5 else "MarketView")
+		_check(actor.position.distance_to(marker.position)<0.15 and actor.is_on_floor(),"walkable "+str(marker.name))
 	var example = site.get_node("HandPlaced/A_BreakfastLane/ExamplePlanter")
 	var moved: Vector3 = example.position+Vector3(1.3,0,0)
 	example.position = moved
@@ -61,7 +74,11 @@ func _run() -> void:
 	await _key(KEY_R)
 	_check(actor.position.distance_to(site.get_node("Start").position)<0.15,"reset to start")
 	for mat in ["square_tiles","square_tiled_wall","asphalt_02","concrete_wall_007"]:
-		var surface = load("res://assets/district/materials/"+mat+".tres")
+		var surface = load("res://assets/materials/"+mat+"/"+mat+".tres")
+		if mat == "asphalt_02":
+			_check(surface is ShaderMaterial and surface.get_shader_parameter("base")!=null and
+					surface.get_shader_parameter("rough_map")!=null and surface.get_shader_parameter("relief")!=null,mat+" maps")
+			continue
 		_check(surface.albedo_texture!=null and surface.normal_texture!=null and surface.roughness_texture!=null,mat+" maps")
 	print("DISTRICT    ",checks," checks    ",failures," failed")
 	quit(1 if failures else 0)

@@ -1,6 +1,6 @@
 extends "kit.gd"
 const BAY = preload("frontage.gd")
-const SCOOTER = preload("res://assets/scooter.glb")
+const SCOOTER = preload("res://assets/vehicles/scooters/prototype/scooter.glb")
 const ATMOSPHERE = preload("atmosphere.gd")
 const NAMES := ["Sun","Overcast","Sunset","Night","Heavy rain"]
 const VIEWS := ["Free walk","Street","Above"]

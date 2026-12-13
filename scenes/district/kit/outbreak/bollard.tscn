@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/traffic/cones_barriers/bollard.glb" id="1_gbr6l"]
+
+[node name="Bollard" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_gbr6l")]

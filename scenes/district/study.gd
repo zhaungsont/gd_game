@@ -14,6 +14,7 @@ func _ready() -> void:
 	_mouse = DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().has("--qa")
 	_set_camera(false)
 	_home()
+	set_light(1)
 
 func _home() -> void:
 	var spawn := $Start as Marker3D
@@ -48,6 +49,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			set_light(event.keycode-KEY_1)
 		KEY_4:
 			_set_camera(not view.current)
+		KEY_5, KEY_6:
+			_set_camera(false)
+			var marker: Marker3D = $CheckpointView if event.keycode == KEY_5 else $MarketView
+			actor.reset_at(marker.position,marker.rotation.y)
 
 func _physics_process(_delta: float) -> void:
 	if actor.position.y < -3 or actor.hp <= 0:
@@ -57,22 +62,28 @@ func set_light(index: int) -> void:
 	# Comparison presets for the same view. Keep the saved editor environment intact.
 	if index == 0:
 		sky.sky = _day
+	elif index==1:
+		var sunset := ShaderMaterial.new()
+		sunset.shader = preload("effects/afterglow.gdshader")
+		var golden := Sky.new()
+		golden.sky_material = sunset
+		sky.sky = golden
 	else:
 		var material := ProceduralSkyMaterial.new()
-		material.sky_top_color = Color("566486" if index==1 else "081125")
-		material.sky_horizon_color = Color("ffae79" if index==1 else "223657")
+		material.sky_top_color = Color("081125")
+		material.sky_horizon_color = Color("223657")
 		material.ground_horizon_color = material.sky_horizon_color
-		material.ground_bottom_color = Color("45383b" if index==1 else "101b31")
+		material.ground_bottom_color = Color("101b31")
 		var evening := Sky.new()
 		evening.sky_material = material
 		sky.sky = evening
-	sky.background_energy_multiplier = [0.60,0.81,0.64][index]
-	sky.ambient_light_energy = [0.61,0.68,0.59][index]
-	sky.fog_light_color = Color(["d4e3ec","efae82","243351"][index])
-	sky.fog_density = [0.0024,0.0042,0.006][index]
-	sun.rotation_degrees = [Vector3(-48,-33,0),Vector3(-13,63,0),Vector3(-56,-50,0)][index]
+	sky.background_energy_multiplier = [0.60,0.94,0.64][index]
+	sky.ambient_light_energy = [0.61,0.52,0.59][index]
+	sky.fog_light_color = Color(["d4e3ec","ac7964","243351"][index])
+	sky.fog_density = [0.0024,0.0062,0.006][index]
+	sun.rotation_degrees = [Vector3(-48,-33,0),Vector3(-11,94.8,0),Vector3(-56,-50,0)][index]
 	sun.light_color = Color(["fff2d8","ff9f63","9fbfff"][index])
-	sun.light_energy = [1.14,1.55,0.24][index]
+	sun.light_energy = [1.14,2.5,0.24][index]
 
 func _setup_guide() -> void:
 	add_child(_guide)

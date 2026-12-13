@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## First-person presentation lives in a separate transparent viewport. The imported
 ## reference camera never changes the street's perspective or collision queries.
-const FOLDER := "res://assets/local_trials/"
+const FOLDER := "res://assets/first_person/sidearms/liminalprops/"
 const MAG := 10
 const FOLEY := {0.90:"Mag_Out",2.15:"Mag_In",2.96:"Slide_Back",3.25:"Slide_Forward"}
 signal pulse

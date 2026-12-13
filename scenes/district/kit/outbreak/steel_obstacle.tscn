@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/street/checkpoint/steel_obstacle/steel_obstacle.glb" id="1_ra7ue"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h1kuk"]
+size = Vector3(1.2298102, 1.0632854, 1.2441)
+
+[node name="SteelObstacle" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_ra7ue")]
+transform = Transform3D(0.030818047, 0, 0, 0, 0.030818047, 0, 0, 0, 0.030818047, 0, 0, 0)
+
+[node name="Solid" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5316427, 0)
+shape = SubResource("BoxShape3D_h1kuk")

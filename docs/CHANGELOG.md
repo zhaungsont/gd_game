@@ -2,6 +2,9 @@
 
 ## In development
 
+- Organized [originals and Godot assets](ASSET_LIBRARY.md) by use. Updated project paths and local preparation instructions.
+- Added 27 placeable props, a quarantine checkpoint, elevated line, wet pavement, sunset and vehicle fire effects to the [Taipei street study](STREET_STUDY.md). Press 5 or 6 to visit the new areas.
+
 - [Shopfronts](POC_05.md) now uses a single red bottle with a delayed explosion. Fire spreads onto pavement, shop floors and furniture, can return to props and walkers, and stops at the shelter boundary.
 
 - F5 starts [Shopfronts](POC_05.md). Try the delivery props, alarmed windows, sliding doors, shutter, shortcut, spreading fire and shelter. P returns here from the other trials.

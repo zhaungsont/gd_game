@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=4]
 
-[ext_resource type="Texture2D" path="res://assets/district/materials/signboard_albedo.png" id="1_4ic2y"]
+[ext_resource type="Texture2D" path="res://assets/street/signs/shop_signs/signboard_albedo.png" id="1_4ic2y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_td85r"]
 albedo_color = Color(0.2, 0.21568628, 0.21568628, 1)

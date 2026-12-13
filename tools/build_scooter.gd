@@ -32,7 +32,7 @@ func _initialize() -> void:
 	var state := GLTFState.new()
 	var err := doc.append_from_scene(model,state)
 	if err == OK:
-		err = doc.write_to_filesystem(state,"res://assets/scooter.glb")
+		err = doc.write_to_filesystem(state,"res://assets/vehicles/scooters/prototype/scooter.glb")
 	model.free()
 	quit(err)
 

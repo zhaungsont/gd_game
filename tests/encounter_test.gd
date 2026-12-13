@@ -32,7 +32,7 @@ func _run() -> void:
 	scene = current_scene
 	var view = scene.hands
 	check(scene.range_only and scene._plates.size() == 3,"range setup")
-	if ResourceLoader.exists("res://assets/local_trials/TT33.glb"):
+	if ResourceLoader.exists("res://assets/first_person/sidearms/liminalprops/TT33.glb"):
 		check(view.clip.get_animation_list().size()>=8 and view.sounds.size()==5,"local animation and audio import")
 		check(view.camera.current and scene.player.camera.current,"isolated cameras")
 	view.focus(true)

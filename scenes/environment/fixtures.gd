@@ -1,6 +1,6 @@
 extends RefCounted
 ## One-off shop fixtures. All distances are in metres in the existing street.
-const RED_BOTTLE := preload("res://assets/props/gas_bottle_red.glb")
+const RED_BOTTLE := preload("res://assets/props/containers/gas_bottles/gas_bottle_red.glb")
 const INK := "173043"
 const TEAL := "11bab0"
 const YELLOW := "ffb42f"
