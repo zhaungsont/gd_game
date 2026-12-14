@@ -101,7 +101,7 @@ Use real seconds of active play for action timings. The accelerated world clock 
 | Sprint stamina | Spend 12.5 points/s. At zero return to running. Allow sprint again at 20 points. |
 | Stamina recovery | After 1 s without sprinting, regain 20 points/s to maximum. Starting pool gives 8 s of sprinting and refills from empty in 6 s including delay. |
 | Jump | 1.0 m peak above takeoff. Allow 0.10 s input grace either side of a ledge or landing. |
-| Vault / climb | Vault low obstacles up to 1.1 m in 0.45 s. Climb reachable ledges above 1.1 m and up to 1.8 m in 0.85 s with space to stand. |
+| Vault / climb | Deferred. UE02 uses standard jumping and stairs. Revisit vaulting and climbing if a suitable stock option fits the character. |
 | Fall damage | No loss through 3 m of vertical drop. Lose 10 HP per extra metre, rounded down to whole HP. A 5 m fall costs 20 HP. |
 | Health | No passive player recovery. Food restores 15 HP, medkits 75 HP, capped at max. At zero HP apply S4. |
 | Baseline zombie | 100 HP, 0.7 m/s idle walk, 1.4 m/s pursuit. First trial for losing track is 10 s without a new sighting or cue. |

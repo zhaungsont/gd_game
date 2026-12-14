@@ -16,10 +16,13 @@ public class Taipei : ModuleRules
 			"InputCore",
 			"EnhancedInput",
 			"AIModule",
+            "NavigationSystem",
+            "PhysicsCore",
 			"StateTreeModule",
 			"GameplayStateTreeModule",
 			"UMG",
 			"Slate"
 		});
+        if (Target.bBuildEditor) PrivateDependencyModuleNames.AddRange(new string[] { "PhysicsUtilities", "AssetRegistry" });
 	}
 }

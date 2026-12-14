@@ -29,3 +29,6 @@ __pycache__/
 *.log
 .env
 .env.*
+/new_assets/
+/Config/Windows/WindowsEngine.ini
+/Config/Windows/WindowsGame.ini

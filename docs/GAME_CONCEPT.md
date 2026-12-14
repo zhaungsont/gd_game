@@ -104,7 +104,7 @@ The test HUD favors information density. A safehouse icon stays over the entranc
 
 ### Progression
 
-Each distinct unlock advances the player directly, without a separate skill tree. Maximum health and sprint stamina rise, additional robot dogs and stationary placements in locked areas become available, and construction costs fall. The exact steps are playtest values. Jumping, crouching, climbing, vaulting, stamina recovery and fall damage should make quick movement enjoyable while keeping a sense of height and weight.
+Each distinct unlock advances the player directly, without a separate skill tree. Maximum health and sprint stamina rise, additional robot dogs and stationary placements in locked areas become available, and construction costs fall. The exact steps are playtest values. Jumping, crouching, stamina recovery and fall damage should make quick movement enjoyable while keeping a sense of height and weight.
 
 ### Human NPCs and traveling companions
 
@@ -135,7 +135,7 @@ Build stationary turrets and robot dogs at an unlocked safehouse and deploy them
 
 ## First-person action and loadouts
 
-Aim for satisfying gunplay and nimble movement. The player can sprint, crouch, jump, vault and climb over moderately sized obstacles. The selected party helps with encounters.
+Aim for satisfying gunplay and nimble movement. The player can sprint, crouch and jump. Vaulting and climbing remain ideas for a later traversal pass. The selected party helps with encounters.
 
 ### What the player can carry
 

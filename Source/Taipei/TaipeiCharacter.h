@@ -8,6 +8,7 @@
 #include "Logging/LogMacros.h"
 #include "TaipeiCharacter.generated.h"
 
+class USoundWave;
 class UInputComponent;
 class USkeletalMeshComponent;
 class UCameraComponent;
@@ -91,4 +92,35 @@ public:
 	/** Returns first person camera component **/
 	UCameraComponent* GetFirstPersonCameraComponent() const { return FirstPersonCameraComponent; }
 
+
+    virtual void BeginPlay() override;
+    virtual void Tick(float DeltaSeconds) override;
+    virtual void Landed(const FHitResult& Hit) override;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Street|Movement")
+    float RunSpeed = 600.f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Street|Movement")
+    float SprintSpeed = 900.f;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Street|Movement")
+    float Stamina = 100.f;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Street|Movement")
+    float Health = 100.f;
+
+private:
+    bool bStreet = false;
+    bool bExhausted = false;
+    bool bDiagnostics = false;
+    float Recovery = 0;
+    double HighestZ = 0;
+    double LastFloor = -1;
+    double BufferedJump = -1;
+    void SetWeather(int32 Mode);
+    void UpdateCapture();
+    int32 CaptureFrame = -1;
+    int32 CaptureIndex = 0;
+    TArray<float> SampleTimes;
+    float DistanceToStep = 75.f;
+    int32 LeadFoot = 0;
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<USoundWave>> Steps;
 };

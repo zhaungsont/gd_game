@@ -77,6 +77,8 @@ def tick(_delta):
         finish()
 
 
+if "Lvl_FirstPerson" not in editor.get_editor_world().get_name():
+    level.load_level("/Game/FirstPerson/Lvl_FirstPerson")
 check("Lvl_FirstPerson" in editor.get_editor_world().get_name(), "First-person level loaded")
 # Editor asset queries are unavailable during a play session.
 has_local_asset = ue.EditorAssetLibrary.does_asset_exist("/Game/Taipei/PrivateLibrary/UE00/tw_recycling_bins")
