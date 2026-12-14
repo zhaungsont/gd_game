@@ -1,0 +1,31 @@
+# Generated Unreal Engine files
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/StagedBuilds/
+/Releases/
+/LocalBuilds/
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.VC.db
+*.suo
+*.user
+*.opensdf
+*.sdf
+*.xcodeproj/
+*.xcworkspace/
+__pycache__/
+*.pyc
+# Local downloads, source copies and restricted asset imports
+/SourceAssets/
+/Content/Taipei/PrivateLibrary/
+/.codex/
+*.log
+.env
+.env.*

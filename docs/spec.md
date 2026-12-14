@@ -96,7 +96,7 @@ Use real seconds of active play for action timings. The accelerated world clock 
 
 | Action | First playtest value |
 | --- | --- |
-| Crouch / walk / run / sprint | 1.6 / 2.8 / 4.5 / 7.0 m/s. Run is the default movement at full input. Crouching eliminates footstep noise and reduces visibility. |
+| Crouch / walk / run / sprint | 1.6 / 2.8 / 6.0 / 9.0 m/s. Run is the default movement at full input. Crouching eliminates footstep noise and reduces visibility. |
 | Acceleration / stopping | Reach running speed in 0.25 s. Stop from a run in 0.18 s on level ground. |
 | Sprint stamina | Spend 12.5 points/s. At zero return to running. Allow sprint again at 20 points. |
 | Stamina recovery | After 1 s without sprinting, regain 20 points/s to maximum. Starting pool gives 8 s of sprinting and refills from empty in 6 s including delay. |
@@ -319,8 +319,8 @@ A full day–night cycle changes the feel of familiar streets. Power outages lea
 - **Entrances.** Make accessible doors, breakable windows and half-open rolling shutters (鐵捲門) visually recognizable. Players can walk in, climb through a broken window or crouch beneath a shutter. Some store windows trigger alarms that draw zombies.
 - **Interiors.** Some locked ground-floor rooms contain zombies and loot. Destructible doors or locks provide entry. Zombies can use stairs to reach ordinary upper floors and rooftops. Safehouse facilities and rooftop farms remain protected (§3).
 - **Shortcuts.** Some destructible chain-link gates reveal new routes between blocks. Selected collapses can eliminate zombies in the affected area and sometimes open a passage.
-- **Physics.** Players can move and throw certain explosive game props, which can react to a later hit. Vehicles can explode from accumulated damage or a designated in-game weak point.
-- **Fire.** An ignition can burn and propagate for 10 seconds, then expires. Burning zombies can ignite nearby scenery, other zombies, turrets, human NPCs and explosive props. **Draft timing.** Each newly ignited object gets 10 local simulation seconds. Repeated contact during that interval does not restart it. A2 pauses remaining burn time outside the active area. Safehouse protection takes priority.
+- **Physics.** Players can pick up and throw the red propane bottle, jerry can and single red oil barrel. The barrel can roll on its side. A shot or contact with spreading fire starts a visible burn, followed by a single explosion that consumes the prop. Repeated hits do not restart the delay. An ordinary drop or toss alone does not ignite it. **Draft timing.** Allow three active simulation seconds between ignition and explosion. The blast pushes loose props and can launch zombies it kills. Vehicles can explode from accumulated damage or a designated in-game weak point.
+- **Fire.** Each explosive prop that bursts starts a spreading fire on the exposed surface at or below the blast, even when there is no other fuel nearby. Flames spread across ordinary scenery, including pavement, interior floors and furniture. A second explosive ignited by the fire follows the same countdown and starts its own fire when it bursts. A surface can burn without an interaction prompt. Burning surfaces hurt the player and can ignite zombies and nearby props. Solid barriers block spread through them. Burning zombies can ignite nearby scenery, other zombies, turrets, human NPCs and explosive props. **Draft timing.** Each newly ignited surface patch or ordinary object burns for 10 local simulation seconds. Explosive props use the shorter delay above. Further contact does not refresh a timer. A2 pauses both timers outside the active area. Safehouse protection blocks spread, ignition, damage and explosions inside the protected space.
 
 ## 9. Encounter catalog
 
@@ -365,7 +365,9 @@ The [Gongguan scene](GAME_CONCEPT.md#a-possible-30-minutes-in-gongguan) is a sep
 | A distant guard has two seconds left before recovery. | After reactivation two seconds remain. A damaged zombie or dog never regenerates. |
 | Plant six seeds, attempt a seventh and sleep past several growth intervals. | Six occupied slots, no seventh planting, one mature yield per plot. Collection starts regrowth. |
 | Leave fixed loot beside dropped loot for 600 unpaused real seconds. | The drop expires. The fixed loot remains. A bed time skip alone cannot expire the drop. |
-| Ignite an object and remain in range. | It stops burning and spreading fire after 10 seconds. Repeated contact does not extend the current burn in the draft. |
+| Trigger a single explosion on a bare road, then bring another fuel prop into the flames. | Fire spreads after the blast, damages anyone standing in it and ignites the new prop. Its explosion also starts a fire. The original patches keep their own expiry times. |
+| Ignite an ordinary object beside a floor or pavement. | Flames reach the surrounding surface without further input. Each patch expires after its own 10 seconds. A solid wall blocks direct spread. |
+| Test the propane bottle, jerry can and oil barrel separately with a hit and with contact with existing fire. | Either event starts the same visible countdown. A second hit does not extend it. The prop explodes once at three active seconds and disappears. Leaving the simulation area pauses the timer. |
 | Sprint with 100 stamina, then release after eight seconds. | The bar empties, waits one second, then refills in five seconds. A 5 m fall removes 20 HP at the proposed values. |
 
 ### Suggested playtest prompts

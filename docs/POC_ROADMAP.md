@@ -1,119 +1,86 @@
-# Proposed proof-of-concept roadmap
+# Taipei • Unreal proof-of-concept roadmap
 
-**Goal.** Find out whether moving through a believable Taipei street, surviving an encounter and unlocking a neighborhood makes the player want another outing. Test the expensive assumptions before furnishing the entire district.
+The [concept](GAME_CONCEPT.md) defines the intended experience. The [specification](spec.md) contains gameplay rules and open questions. This roadmap tracks how to prove them in Unreal Engine 5.9. The playable Godot reference lives on the `godot` branch at `b46d92c`. Previous results provide comparison points. Every Unreal milestone needs a new playtest.
 
-The [game concept](GAME_CONCEPT.md) describes the experience. The [gameplay specification](spec.md) defines the rules and provisional tuning. This roadmap proposes an order for testing them. Start with **zero spending on assets and plugins**. Record the source, license, attribution and redistribution terms of each third-party asset before adding it to the repo.
+## Working agreement
 
-## How we work
+- Use one project with independent test levels. Share the player and core gameplay code. Keep reset controls, test spawners and import fixtures separate from the authored map.
+- Keep implementation in C++ where useful. Expose tuning in Blueprints and data assets. Use the editor for art direction, animation, materials and effects.
+- The user owns street layout and object placement. Keep automatic dressing separate and preserve hand-authored actors when regenerating content. Use one editor per binary asset during a change.
+- Begin with existing assets and engine tools. Keep the original library outside the content browser. Review permissions before sharing any source or cooked package.
+- Record the engine build, commit, hardware, scalability, output size, render scale and route. Compare CPU and GPU frame time, memory and stalls in packaged builds. Use 60 FPS at 1920 × 1080 as a provisional target.
 
-- Use one Godot project. Each experiment should run independently from the editor. Add a small development launcher once there are multiple scenes to choose from.
-- Reuse the same player, characters, interactions and HUD across scenes. Keep test fixtures, stress controls and reset buttons local to each experiment.
-- Begin with simple shapes and add representative art early in POC 02. Keep the first playable street useful for later tests.
-- Make important parameters editable. Give each experiment a repeatable starting point, a quick reset and a clear question.
-- At the end of each experiment, record the build, settings, observations, what to keep and the next decision. Distinguish measured results from targets.
+## UE00 · Project baseline
 
-## 00 · Project baseline
+Build the editor and Windows Development game with the base first-person template. Validate the initial map, player possession, camera and collision. Verify the new-window play preset and the separate packaged-game defaults. Check editor Python and the local Unreal MCP endpoint. Test one Taiwanese FBX with separate PBR maps. Package and launch the result.
 
-Initialize the project in the repository root. Pin the engine version and renderer for comparisons. Verify the project imports and its main scene runs. Start with desktop at 1920 × 1080. Use 60 FPS (16.7 ms per frame) as a provisional performance goal on the development laptop. Establish a repeatable camera route and record hardware, resolution, quality settings and build type with every benchmark.
+**Pass when** a tester can open the course, walk and jump, the import can be repeated from its source files and a Windows build starts independently of the editor. Verify that the plain test course can run without private art.
 
-## 01 · Player playground
+### Baseline record · 14 December 2026
 
-**Question.** Is moving around enjoyable before there is an objective?
+UE 5.9.0 (61469031), MSVC 14.44.35230, Windows SDK 10.0.26100.0 and the RTX 5070 Ti Laptop GPU. The Development build uses DX12, SM6, TSR, Lumen and virtual shadow maps. Hardware ray tracing is off. The first run did substantial shader and pipeline compilation. These checks establish functionality only.
 
-Build a small, untextured route with flat ground, stairs, a slope, a narrow shop entrance, a low shutter, obstacles of different heights, a drop and a moving platform. Mark distances and heights. Include a short stretch resembling a covered sidewalk (騎樓).
+- The editor and game targets compiled. Unreal loaded the first-person course and the player Blueprint derived from the Taipei C++ class.
+- The 11 Play in Editor checks passed, including simulated movement and a jump. A separate copy of the project and its compiled editor module passed the eight applicable checks without local art. These used NullRHI. The 1920 × 1080 PIE setting was checked independently of rendering.
+- The packaged Windows game rendered at 1920 × 1080. An early offscreen test stalled after window teardown and was stopped. Two subsequent windowed launches of the rebuilt game exited normally.
+- Interchange initially classified the recycling bins as skeletal. The import now selects static geometry, creates one collision hull and connects base color, metallic, roughness and normal textures. The FBX lacks smoothing group metadata. The imported height is about 94 cm. Repeating the import kept the same six packages.
+- The Unreal MCP server answered initialization, tool listing and toolset discovery on the local machine while the editor was running. The existing desktop chat did not enumerate the tools directly. The local project settings are ignored by Git. The CLI fallback scopes the endpoint to one invocation.
 
-- Try sprinting, jumping, crouching, vaulting, climbing, stamina recovery and fall feedback. Compare the values in the gameplay spec with the distances actually traveled.
-- Try first-person action feedback with placeholders. Evaluate responsiveness, camera comfort, animation, sound and HUD readability.
-- Expose speed, stamina, movement state and frame time. Repeat the route at different frame rates.
+### Run the baseline
 
-**Exit check.** Complete the route repeatedly without snagging, unwanted camera motion or inconsistent traversal. Record which actions still feel awkward. Carry this controller into the street scene.
+Open `Taipei.uproject` in UE 5.9. Select **Play → New Editor Window (PIE)** for a 1920 × 1080 play window. Use WASD, mouse and Space. In the editor, Escape ends play. The optional local bins spawn only during play. The test course is Epic's first-person template. The Taipei street starts in UE01.
 
-## 02 · Taipei street and asset pipeline
+The [PowerShell 7 helper](../Scripts/UE00.ps1) accepts these commands at the project root. Set `UE_5_9_ROOT` to the installation folder if the engine is outside the default locations. Close open copies of Taipei Editor before compiling, importing, testing or packaging.
 
-**Question.** Can a short street look and feel like everyday Taipei on a zero-dollar asset budget?
+| Command | Purpose |
+|---|---|
+| `./Scripts/UE00.ps1 Build` | Compile the editor module after C++ changes. |
+| `./Scripts/UE00.ps1 Open` | Open the interactive editor. Builds first if the local module is missing. |
+| `./Scripts/UE00.ps1 Test` | Start an isolated editor process, run the level and character checks, then exit. See `Saved/Logs/UE00-Test.log`. |
+| `./Scripts/UE00.ps1 VerifyAssets` | Compare the local art mirror and concept images against all 937 original checksums. |
+| `./Scripts/UE00.ps1 Import` | Refresh only the six local recycling-bin packages from the FBX and four maps. |
+| `./Scripts/UE00.ps1 Package` | Cook a Windows Development build under `LocalBuilds/Windows`. Add `-IncludeLocalFixture` for the local bin test. |
+| `./Scripts/UE00.ps1 Codex` | With the editor running, start a Codex CLI session using the project endpoint at `http://127.0.0.1:8000/mcp`. |
 
-Dress a 60–80 m section of Block A with four to six buildings. Include a breakfast shop, convenience store, one accessible interior, continuous 騎樓, parked scooters, balconies, 鐵窗, exterior air conditioners, Traditional Chinese signs, utilities and road markings.
+Keep `SourceAssets/` and `Content/Taipei/PrivateLibrary/` local. The [inventory](../Scripts/AssetInventory.csv) paths starting with `concept_art/` resolve at the repository root. Other paths resolve under `SourceAssets/`. The local mirror excludes Godot import sidecars and preserves the original archive files. Git LFS handles Unreal packages and large authored formats. Check redistribution rights before sharing any package. The source for the Taiwan bins has no supplied license. Preserve the credits from the Godot reference at `b46d92c` when selecting later assets.
 
-- Make a small reusable façade and storefront kit. Test one complete asset import, including scale, materials, collision and reuse across buildings.
-- Compare the same views in sun, overcast light, sunset, night and heavy nighttime rain. Save matching views at street level and from above.
-- Record preparation time, missing props, texture memory and attribution requirements. Identify what looks generic and what makes the street recognizable.
+## UE01 · Movement and street study
 
-**Exit check.** A player can recognize the setting without a landmark or location caption. A second storefront can be built from the kit. Identify whether remaining visual problems come from the assets, lighting or renderer.
+Build a disposable 60–80 m route based on the existing Godot study. Include stairs, a narrow entrance, obstacles, an arcade (騎樓), a shop, a vehicle, scooters and street signage. Test run, sprint, crouch, jump, stamina, vaults, climb and fall feedback. Keep movement values visible and adjustable. Compare reach, timing and eye-level scale.
 
-## 03 · Zombie playground
+Capture the same views at sunset, night and overcast daylight. Compare Lumen settings and Nanite on suitable dense geometry. Record how long it takes to assemble a second storefront. Confirm a player recognizes everyday Taipei without a place label.
 
-**Question.** Can slow zombies create pressure while leaving the player free to improvise?
+## UE02 · Characters and encounters
 
-Use the shared player and a short street with stairs, a blind corner, a low divider, a shop and a second route. Begin with one animated character. Increase the population gradually.
+Validate the animation pipeline before building out a crowd. The reference walker GLB has no skin or animations. Godot creates its rig and motion at runtime. Test a reusable rig or a baked export and verify first-person animation alignment independently.
 
-- Check perception, target choice, pursuit, losing track, group movement and reactions to environmental sounds against §6 of the spec.
-- Compare a vaultable divider with walkable stairs. Watch for blocked doorways, stuck crowds, animation sliding and unexplained changes of target.
-- Show each actor's current state, target and route on demand. Allow a fixed starting arrangement to be replayed.
+Test perception priorities, crouched movement, sound investigation, pursuit, loss of contact, stairs and pathfinding around a divider. Compare a single zombie with a small group and the reference study population. Review camera comfort, feedback, collision, death transitions and the cost of sleeping or retiring ragdolls.
 
-**Exit check.** A player can explain why a pursuit started or ended. Zombies consistently take available walking routes and groups remain interesting without faster variants.
+## UE03 · Environmental interactions
 
-## 04 · Combined benchmark and engine decision
+Revalidate pickup, throwing, rolling, collision, loose props, chain reactions and the effect of obstructions. Verify a lone explosion starts spreading fire on bare pavement. Check contact damage, carrier trails, independent ten-second expiry, protection, pausing outside simulation range and encounter reset. Test access through storefronts, alarms and shortcuts.
 
-**Question.** Can the street art, animation, navigation and active population coexist at the intended quality?
+## UE04 · Combined benchmark
 
-Combine POCs 01–03. Run an exported build on the same route after warm-up. Include a ground-level arcade walk, an open intersection and a rooftop view. Start with a fixed daytime scene, then repeat selected loads in darkness and rain to separate crowd cost from rendering cost.
+Run the same route at rest, in motion and during an encounter. Measure median, 95th and 99th percentile frame time, VRAM, load time and visible hitches. Separate cold shader work from warm traversal. Record the actual bottleneck and retest each optimization on matching settings.
 
-| Active zombies | Conditions | Why |
-| ---: | --- | --- |
-| 0, 10 | Day | Establish rendering and small-group baselines. |
-| 30, 50, 80 | Day, then repeat 80 at night and in heavy rain | Match the three block population targets and isolate weather cost. |
-| 100, 150 | Night, then heavy rain | Examine headroom and frame spikes in a busy crossing. |
-| 210 | Stress test | The entire initial map population. Ordinary play pauses distant actors. |
+## UE05 · District gameplay
 
-Record median and 95th-percentile frame times, slow frames, CPU and GPU time where available, memory, active agents and visible clustering or stalls. Repeat with navigation, animated models or expensive visual effects isolated if a result regresses.
+Revalidate turret placement and repairs, guards, companions, progression, locked and unlocked blocks, safehouses, local simulation, farming and save slots against the spec. Test death and reload. Keep gameplay boundaries independent of streaming cells. Distant agents pause while crop growth continues. Helicopter swarms remain outside the MVP.
 
-**Decision before expansion.** Keep Godot if representative play meets the target or has a credible, measured path to it. Treat the 210-actor run as diagnostic. If performance falls short, identify the limiting work, try established optimizations and rerun the same case. If a reproducible engine limitation still blocks the intended experience, compare the same street and workload in another engine before committing to more content.
+## UE06 · First authored block
 
-## 05 · Environmental interactions
+Trace the user's plan to scale, return a top-down comparison and offer a walkable greybox for approval. Check widths, building heights, entrances, sightlines and circulation before decorating. Test one complete outing through a block unlock, safehouse visit and return to the street.
 
-**Question.** Does the player experiment because the surroundings respond consistently?
+## UE07 · Four-block MVP
 
-Use the street scene to try movable props, breakable windows, alarmed stores, doors, shutters, short-lived fire, destructible scenery and a shortcut. Check which openings are readable before interaction. Repeat after leaving and returning to the active area.
+Extend the approved layout to all four blocks. Verify seamless crossings, persistence, travel, performance and repeat visits. Evaluate whether exploration, local resistance and the next outing are enjoyable without requiring repeated maintenance.
 
-**Exit check.** Players discover an alternate route and can explain a chain reaction. Resetting the scene restores the original layout. Fire respects the ten-second rule and protected facilities stay safe.
+## Evidence for each milestone
 
-## 06 · Local resistance and companions
-
-**Question.** Is it satisfying to stay and watch a street the player has fortified?
-
-Test a single block with a safehouse, nearby wandering zombies and an observation point. Compare solo play, one human companion and a permitted dog group. Exercise guard placement, material spending, placement limits, persistent defenses, damage, recovery and companion selection. Use repeatable encounters to compare an undefended street with a defended one.
-
-**Exit check.** Defenders usually manage ordinary encounters themselves. A player can leave voluntarily or enjoy observing them. A nearby encounter continues when the player looks away and pauses outside the simulation area.
-
-## 07 · World simulation and persistence
-
-**Question.** Does the world remain consistent across boundaries, saves, sleep and travel?
-
-Use a simple 2 × 2 map before producing the remaining buildings. Start A/B/C/D at 30/50/50/80 zombies. Exercise the unlock threshold and grace period, wandering across blocks, paused occupants, manual save slots, death and reload, safehouse travel, six-plot farms, time, loot, scarcity and placement persistence.
-
-- Walk between blocks while watching the debug counts. Verify that an inactive occupant still counts.
-- Sleep with a mixture of locked and unlocked blocks. Check population refill, crop maturity and the separate dropped-loot timer.
-- Save, leave, change the world and reload. Compare against the [gameplay checks](spec.md#11-gameplay-checks).
-
-**Exit check.** All four blocks can unlock independently. Revisits and reloads do not duplicate actors, loot, upgrades or progression. Every unexpected outcome has a reproducible case.
-
-## 08 · Block A vertical slice
-
-Build out the 160 × 160 m southwest block around the street from POC 02. Start in the courtyard, explore the breakfast lane, reduce the local population from 30 to three or fewer for the grace period, find the safehouse, save, visit the farm and establish optional resistance. Keep one adjoining route available for a return trip.
-
-**Exit check.** Play from a fresh start through the first unlock, then save, reload and revisit the street without developer intervention. Ask what prompted exploration, what felt tedious and whether the player wanted another outing.
-
-## 09 · Four-block MVP
-
-Expand the established kit into B (shopping street), C (traditional market) and D (MRT plaza). Join C and D through the public concourse. Retest the full loop, especially sleep, travel, scarcity and mixed active and paused populations. Repeat the benchmark on the busiest finished route.
-
-**Exit check.** The player can begin in A, unlock all four neighborhoods in a self-chosen route, use their services and return to a persistent world. Revisit any regression in the smallest scene that reproduces it.
-
-## Playtest record
-
-| Field | What to record |
-| --- | --- |
-| Experiment and build | POC number, commit, engine version, hardware and quality settings |
-| Setup | Starting scene, route, time, weather and active population |
-| Evidence | Player observations, timings, captures and reproducible problems |
-| Decision | Keep, revise or replace, with the reason and the next test |
+| Field | What to capture |
+|---|---|
+| Build | Engine version, Git revision, map, platform, configuration, hardware |
+| Setup | Start point, input sequence, route, population, lighting and quality |
+| Evidence | Logs, timings, screenshots and player observations |
+| Decision | Keep, revise or replace, with a reason and next check |
