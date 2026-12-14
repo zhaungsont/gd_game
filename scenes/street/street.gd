@@ -6,12 +6,12 @@ const NAMES := ["Sun","Overcast","Sunset","Night","Heavy rain"]
 const VIEWS := ["Free walk","Street","Above"]
 const EYE := Vector3(-29,1.62,-1.25)
 const ROOF := Vector3(-30,19.4,3.55)
-@onready var player := $Player
-@onready var hud := $HUD
-var viewpoint := Camera3D.new()
+@onready var player := get_node_or_null("Player")
+@onready var hud := get_node_or_null("HUD")
+var viewpoint: Camera3D
 var mode := 0
 var view := 0
-var weather := ATMOSPHERE.new()
+var weather: ATMOSPHERE
 var scooters := 0
 var interactive_shops := false
 
@@ -22,6 +22,8 @@ func _ready() -> void:
 	_row(1,[4,7,6,3,1,5])
 	_distance()
 	bake()
+	viewpoint = Camera3D.new()
+	weather = ATMOSPHERE.new()
 	add_child(viewpoint)
 	add_child(weather)
 	weather.setup($Weather.environment,$Sun,road_material)

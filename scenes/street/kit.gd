@@ -3,7 +3,7 @@ extends "../geometry.gd"
 enum { PLAIN, TILE, LIT, ROAD, GLASS }
 const SURFACE = preload("surface.gdshader")
 var _parts := {}
-var _physics := StaticBody3D.new()
+var _physics: StaticBody3D
 var road_material: ShaderMaterial
 
 func _init() -> void:
@@ -19,7 +19,8 @@ func block(pos: Vector3, size: Vector3, color: String, solid := false, style := 
 		hull(pos,size,orientation)
 
 func hull(pos: Vector3, size: Vector3, orientation := Basis.IDENTITY) -> void:
-	if not _physics.is_inside_tree():
+	if not _physics:
+		_physics = StaticBody3D.new()
 		add_child(_physics)
 	var body := CollisionShape3D.new()
 	var shape := BoxShape3D.new()

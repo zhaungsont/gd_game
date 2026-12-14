@@ -25,8 +25,6 @@
 /street/checkpoint/sandbags/sandbags_[0-9]*.jpg*
 /street/checkpoint/steel_obstacle/steel_obstacle_[0-9]*.png*
 /street/checkpoint/steel_obstacle/steel_obstacle_[0-9]*.jpg*
-/street/fixtures/metal_fence/fence_[0-9]*.png*
-/street/fixtures/metal_fence/fence_[0-9]*.jpg*
 /street/fixtures/street_pack/bent_barrier_[0-9]*.png*
 /street/fixtures/street_pack/bent_barrier_[0-9]*.jpg*
 /street/fixtures/street_pack/bin_[0-9]*.png*
@@ -67,3 +65,14 @@
 /vehicles/scooters/electric/ola_electric_scooter_black_color_[0-9]*.jpg*
 /vehicles/scooters/prototype/scooter_[0-9]*.png*
 /vehicles/scooters/prototype/scooter_[0-9]*.jpg*
+
+/first_person/longarms/animated_pack/field_[0-9]*.png*
+/first_person/longarms/animated_pack/field_[0-9]*.jpg*
+/first_person/longarms/cuigames/
+/characters/zombies/visitor/
+/environment/debris/bags/garbage_bags_[0-9]*.jpg*
+/environment/debris/bags/garbage_bags_[0-9]*.png*
+/environment/debris/clay/a_pile_of_clay_[0-9]*.jpg*
+/environment/debris/clay/a_pile_of_clay_[0-9]*.png*
+/props/cargo/freight/cargo_asset_set_[0-9]*.jpg*
+/props/cargo/freight/cargo_asset_set_[0-9]*.png*

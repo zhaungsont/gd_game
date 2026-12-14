@@ -1,11 +1,9 @@
-[gd_scene load_steps=213 format=4]
+[gd_scene load_steps=184 format=4]
 
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/destroyed_bus.tscn" id="1_0a7gj"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_delivery_truck.tscn" id="2_7sgj1"]
 [ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="3_w2myy"]
-[ext_resource type="Material" path="res://assets/materials/rough_linen/rough_linen.tres" id="4_alrvf"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/oil_barrels.tscn" id="5_yvaky"]
-[ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_classic_scooter.tscn" id="6_w3ord"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/wooden_barrier.tscn" id="7_2lhxu"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/barbed_wire.tscn" id="8_647by"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/no_entry.tscn" id="9_gsy7j"]
@@ -13,7 +11,6 @@
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/speed_bump.tscn" id="11_htuwq"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/overhead_sign.tscn" id="12_tha8u"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_pole.tscn" id="13_dkwkj"]
-[ext_resource type="Material" path="res://assets/materials/chipped_concrete/chipped_concrete.tres" id="14_yxvqv"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_transformer.tscn" id="15_u50ee"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_recycling_bins.tscn" id="16_5us11"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_plastic_chair.tscn" id="17_whc5a"]
@@ -30,107 +27,6 @@
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/tires.tscn" id="28_tkv7f"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/trash.tscn" id="29_ddo2k"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/construction.tscn" id="30_2q5yp"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2nafe"]
-albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
-metallic = 0.32
-roughness = 0.56
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ylsh2"]
-albedo_color = Color(0.14509805, 0.32156864, 0.4509804, 1)
-metallic = 0.37
-roughness = 0.38
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jhco"]
-albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
-metallic = 0.32
-roughness = 0.56
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhh6s"]
-albedo_color = Color(0.19607843, 0.20784314, 0.21568628, 1)
-metallic = 0.32
-roughness = 0.56
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xc4da"]
-albedo_color = Color(0.1254902, 0.19215687, 0.20784314, 1)
-metallic = 0.64
-roughness = 0.17
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5lv0"]
-albedo_color = Color(0.3882353, 0.3764706, 0.35686275, 1)
-metallic = 0.78
-roughness = 0.62
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2ygn"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ofdrn"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjwe5"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_536mb"]
-albedo_color = Color(0.5176471, 0.16078432, 0.13333334, 1)
-metallic = 0.25
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k884e"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7e76"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l88xw"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nps43"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwgsa"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_addx4"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gom73"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rs4b"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi5ne"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb74r"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lmjmn"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_goggk"]
 size = Vector3(0.3, 7.3, 0.32)
@@ -352,31 +248,6 @@ _surfaces = [{
 "vertex_count": 180,
 "vertex_data": PackedByteArray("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zcySQgmABEFEixXBZmaXQjHcB0FEixXBzcySQs8jBEFEixXBZmaXQjHcB0FEixXBZmaXQvd/B0FEixXBzcySQs8jBEFEixXBzcySQs8jBEFEixXBZmaXQvd/B0FEixXBzcySQuxRBEFlOxXBZmaXQvd/B0FEixXBZmaXQhSuB0FlOxXBzcySQuxRBEFlOxXBZmaXQhSuB0FlOxXBAACcQgAADEFlOxXBZmaXQjHcB0FEixXBAACcQgAADEFlOxXBAACcQh0uDEFEixXBZmaXQjHcB0FEixXBZmaXQjHcB0FEixXBAACcQh0uDEFEixXBZmaXQvd/B0FEixXBAACcQh0uDEFEixXBAACcQuPRC0FEixXBZmaXQvd/B0FEixXBZmaXQvd/B0FEixXBAACcQuPRC0FEixXBZmaXQhSuB0FlOxXBAACcQuPRC0FEixXBAACcQgAADEFlOxXBZmaXQhSuB0FlOxXB/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgNmu//9UFn6h/3//f/9/AIDZrv//VBZ+odmu//9UFn6h2a7//1QWfqHZrv//VBZ+odmuAAABPdS02a7//1QWfqHZrgAAAT3UtNmuAAABPdS02a4AAAE91LTZrgAAAT3UtP9//3//fwCA2a4AAAE91LT/f/9//38AgP9//3//fwCA")
 }]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4lc"]
-albedo_color = Color(0.31764707, 0.40784314, 0.3254902, 1)
-metallic = 0.34
-roughness = 0.66
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h0q75"]
-albedo_color = Color(0.2, 0.3764706, 0.32941177, 1)
-metallic = 0.28
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4t5f"]
-albedo_color = Color(0.63529414, 0.18431373, 0.15294118, 1)
-metallic = 0.13
-roughness = 0.57
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pi41f"]
-albedo_color = Color(0.14509805, 0.27058825, 0.29803923, 1)
-metallic = 0.13
-roughness = 0.57
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_43e12"]
-albedo_color = Color(0.14509805, 0.27058825, 0.29803923, 1)
-metallic = 0.13
-roughness = 0.57
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_kvv60"]
 _surfaces = [{
@@ -944,65 +815,15 @@ transform = Transform3D(0.9612617, 0, -0.27563736, 0, 1, 0, 0.27563736, 0, 0.961
 
 [node name="TwDeliveryTruck" type="Node3D" parent="BusWreck" instance=ExtResource("2_7sgj1")]
 transform = Transform3D(0.6156615, 0, -0.7880107, 0, 1, 0, 0.7880107, 0, 0.6156615, -42.5, 0.015, -6.1)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Truck_a_HeadBase_Mesh": SubResource("StandardMaterial3D_2nafe"),
-"Truck_a_Head_Mesh": SubResource("StandardMaterial3D_ylsh2"),
-"Truck_a_PongFabric_Mesh": ExtResource("4_alrvf"),
-"Truck_a_TruckBack_Mesh": SubResource("StandardMaterial3D_2jhco"),
-"Truck_a_base_Mesh": SubResource("StandardMaterial3D_dhh6s"),
-"Truck_a_glass_01_Mesh": SubResource("StandardMaterial3D_xc4da"),
-"Truck_a_iron_Mesh": SubResource("StandardMaterial3D_b5lv0"),
-"Truck_a_lights_Mesh": SubResource("StandardMaterial3D_g2ygn"),
-"Truck_a_tire_Mesh": SubResource("StandardMaterial3D_ofdrn")
-})
-far_distance = 100.0
 
 [node name="TwDeliveryTruck2" type="Node3D" parent="BusWreck" instance=ExtResource("2_7sgj1")]
 transform = Transform3D(-0.46947157, 0, -0.88294756, 0, 1, 0, 0.88294756, 0, -0.46947157, 21, 0.018, 5.6)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Truck_a_HeadBase_Mesh": SubResource("StandardMaterial3D_2nafe"),
-"Truck_a_Head_Mesh": SubResource("StandardMaterial3D_ylsh2"),
-"Truck_a_PongFabric_Mesh": ExtResource("4_alrvf"),
-"Truck_a_TruckBack_Mesh": SubResource("StandardMaterial3D_2jhco"),
-"Truck_a_base_Mesh": SubResource("StandardMaterial3D_dhh6s"),
-"Truck_a_glass_01_Mesh": SubResource("StandardMaterial3D_xc4da"),
-"Truck_a_iron_Mesh": SubResource("StandardMaterial3D_b5lv0"),
-"Truck_a_lights_Mesh": SubResource("StandardMaterial3D_g2ygn"),
-"Truck_a_tire_Mesh": SubResource("StandardMaterial3D_ofdrn")
-})
-far_distance = 100.0
 
 [node name="OilBarrels" type="Node3D" parent="BusWreck" instance=ExtResource("5_yvaky")]
 transform = Transform3D(0.9335804, 0, 0.35836795, 0, 1, 0, -0.35836795, 0, 0.9335804, -48.1, 0.019, -3.9)
-script = ExtResource("3_w2myy")
-far_distance = 50.0
 
 [node name="OilBarrels2" type="Node3D" parent="BusWreck" instance=ExtResource("5_yvaky")]
 transform = Transform3D(0.7547096, 0, -0.656059, 0, 1, 0, 0.656059, 0, 0.7547096, -36.3, 0.019, 5.6)
-script = ExtResource("3_w2myy")
-far_distance = 50.0
-
-[node name="TwClassicScooter" type="Node3D" parent="BusWreck" instance=ExtResource("6_w3ord")]
-transform = Transform3D(0.10220821, 0.8324192, -0.54463905, -0.99254614, 0.121869326, 0, 0.06637479, 0.5405794, 0.83867055, -53.2, 0.365, 0.1)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Scooter_b_BodyGray_Mesh": SubResource("StandardMaterial3D_gjwe5"),
-"Scooter_b_BodyRed_Mesh": SubResource("StandardMaterial3D_536mb"),
-"Scooter_b_DashBoard_Mesh": SubResource("StandardMaterial3D_k884e"),
-"Scooter_b_FrontDeco_Mesh": SubResource("StandardMaterial3D_j7e76"),
-"Scooter_b_FrontLightBulb_Mesh": SubResource("StandardMaterial3D_l88xw"),
-"Scooter_b_FrontLightCap_Mesh": SubResource("StandardMaterial3D_nps43"),
-"Scooter_b_FrontLightSilver_Mesh": SubResource("StandardMaterial3D_rwgsa"),
-"Scooter_b_HeadLightBulb_Mesh": SubResource("StandardMaterial3D_addx4"),
-"Scooter_b_HeadLightGlass_Mesh": SubResource("StandardMaterial3D_gom73"),
-"Scooter_b_LightSilver_Mesh": SubResource("StandardMaterial3D_2rs4b"),
-"Scooter_b_Parts_Mesh": SubResource("StandardMaterial3D_gi5ne"),
-"Scooter_b_Step_Mesh": SubResource("StandardMaterial3D_nb74r"),
-"Scooter_b_Tire_Mesh": SubResource("StandardMaterial3D_lmjmn")
-})
-far_distance = 54.0
 
 [node name="OuterCordon" type="Node3D" parent="."]
 
@@ -1057,19 +878,9 @@ shape = SubResource("BoxShape3D_t5fbn")
 
 [node name="TwPole" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="TwPole2" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1091,11 +902,6 @@ mesh = SubResource("ArrayMesh_jm0xv")
 
 [node name="TwPole3" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line4" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1117,11 +923,6 @@ mesh = SubResource("ArrayMesh_sxpu4")
 
 [node name="TwPole4" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line7" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1143,11 +944,6 @@ mesh = SubResource("ArrayMesh_8m67h")
 
 [node name="TwPole5" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line10" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1169,19 +965,9 @@ mesh = SubResource("ArrayMesh_28u18")
 
 [node name="TwPole6" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="TwPole7" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line13" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1203,11 +989,6 @@ mesh = SubResource("ArrayMesh_g8c7l")
 
 [node name="TwPole8" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line16" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1229,11 +1010,6 @@ mesh = SubResource("ArrayMesh_2gdu8")
 
 [node name="TwPole9" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.042, -9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line19" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1255,123 +1031,45 @@ mesh = SubResource("ArrayMesh_1flta")
 
 [node name="TwTransformer" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -70.5, 0.055, -9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -69.3, 0.05, -9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer2" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -32, 0.055, -9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins2" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -30.8, 0.05, -9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer3" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.9, 0.055, -9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins3" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15.1, 0.05, -9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer4" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 57, 0.055, -9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins4" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 58.2, 0.05, -9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwPlasticChair" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -62.9, 0.051, -13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair2" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -53.5, 0.051, -13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair3" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, -30.2, 0.051, -13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair4" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 17.3, 0.051, -13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPole10" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -106, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="TwPole11" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line22" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1393,11 +1091,6 @@ mesh = SubResource("ArrayMesh_uvj1q")
 
 [node name="TwPole12" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line25" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1419,11 +1112,6 @@ mesh = SubResource("ArrayMesh_vo62c")
 
 [node name="TwPole13" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line28" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1445,11 +1133,6 @@ mesh = SubResource("ArrayMesh_uygbq")
 
 [node name="TwPole14" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line31" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1471,19 +1154,9 @@ mesh = SubResource("ArrayMesh_250ll")
 
 [node name="TwPole15" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="TwPole16" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line34" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1505,11 +1178,6 @@ mesh = SubResource("ArrayMesh_k4mog")
 
 [node name="TwPole17" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line37" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1531,11 +1199,6 @@ mesh = SubResource("ArrayMesh_hwpt6")
 
 [node name="TwPole18" type="Node3D" parent="Utilities" instance=ExtResource("13_dkwkj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.042, 9.34)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("14_yxvqv")
-})
-far_distance = 120.0
 
 [node name="Line40" type="MeshInstance3D" parent="Utilities"]
 material_override = SubResource("StandardMaterial3D_u541d")
@@ -1557,107 +1220,39 @@ mesh = SubResource("ArrayMesh_wa24x")
 
 [node name="TwTransformer5" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -70.5, 0.055, 9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins5" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.3, 0.05, 9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer6" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -32, 0.055, 9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins6" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.8, 0.05, 9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer7" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13.9, 0.055, 9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins7" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 0.05, 9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwTransformer8" type="Node3D" parent="Utilities" instance=ExtResource("15_u50ee")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 57, 0.055, 9.73)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
-})
-far_distance = 60.0
 
 [node name="TwRecyclingBins8" type="Node3D" parent="Utilities" instance=ExtResource("16_5us11")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.2, 0.05, 9.65)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"GarbageCans_a_Mesh": SubResource("StandardMaterial3D_h0q75")
-})
-far_distance = 47.0
 
 [node name="TwPlasticChair5" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -62.9, 0.051, 13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair6" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -53.5, 0.051, 13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair7" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -30.2, 0.051, 13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="TwPlasticChair8" type="Node3D" parent="Utilities" instance=ExtResource("17_whc5a")]
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, 17.3, 0.051, 13.19)
-script = ExtResource("3_w2myy")
-finishes = Dictionary[String, Material]({
-"Chair_a_Mesh": SubResource("StandardMaterial3D_m4t5f"),
-"Chair_b_Mesh": SubResource("StandardMaterial3D_pi41f"),
-"Chair_c_Mesh": SubResource("StandardMaterial3D_43e12")
-})
-far_distance = 42.0
 
 [node name="RoadWear" type="Node3D" parent="."]
 

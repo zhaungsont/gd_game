@@ -74,8 +74,6 @@ func _draw_hud() -> void:
 	_text(w-405,h-63,"R   Reload     Q   Reset     Tab   Help",21,MINT)
 	if course.quiet:
 		_center(w-233,h-189,"QUIET",22,MINT)
-	if hands.flash > 0:
-		_ink.draw_circle(c+Vector2(0,42),22*hands.flash,Color(1,0.73,0.28,0.52*hands.flash))
 	_ink.draw_circle(c,4,BG)
 	_ink.draw_circle(c,2,WHITE)
 	for dir in [Vector2.UP,Vector2.DOWN,Vector2.RIGHT,Vector2.LEFT]:

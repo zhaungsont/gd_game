@@ -1,5 +1,9 @@
 extends Node3D
-## The street is authored in the editor. Only the preview controller lives here.
+## The map stays editable. Toggle the entire encounter layer without reloading.
+const DistrictCombat := preload("res://scenes/district/district_combat.gd")
+@export var start_in_combat := true
+var encounter := DistrictCombat.new()
+var combat := true
 @onready var actor := $Player
 @onready var view := $Overview
 @onready var sky: Environment = $Daylight.environment
@@ -12,9 +16,16 @@ func _ready() -> void:
 	_day = sky.sky
 	_setup_guide()
 	_mouse = DisplayServer.get_name() != "headless" and not OS.get_cmdline_user_args().has("--qa")
+	combat = start_in_combat
+	add_child(encounter)
 	_set_camera(false)
-	_home()
 	set_light(1)
+
+func _sync_encounter() -> void:
+	encounter.set_live(combat and not view.current)
+	var enabled: bool = not view.current and actor.hp>0
+	actor.set_physics_process(enabled)
+	actor.set_process_unhandled_input(enabled)
 
 func _home() -> void:
 	var spawn := $Start as Marker3D
@@ -33,6 +44,8 @@ func _set_camera(overhead: bool) -> void:
 	if _mouse:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if overhead else Input.MOUSE_MODE_CAPTURED
 
+	_sync_encounter()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not view.current and _mouse:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -40,11 +53,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	match event.keycode:
 		KEY_ESCAPE:
+			encounter.release_buttons()
 			if _mouse:
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		KEY_R:
+		KEY_V:
+			combat = not combat
+			if actor.hp <= 0: encounter.reset_encounter()
 			_set_camera(false)
-			_home()
+		KEY_Q:
+			encounter.reset_encounter()
+			_set_camera(false)
+		KEY_TAB:
+			if encounter.live and not encounter.dynamics.held: encounter.hands.cycle()
+		KEY_E:
+			if encounter.live: encounter.dynamics.request("use")
+		KEY_R:
+			if encounter.live:
+				if not encounter.dynamics.held: encounter.hands.begin_reload()
+			else:
+				_set_camera(false)
+				_home()
 		KEY_1, KEY_2, KEY_3:
 			set_light(event.keycode-KEY_1)
 		KEY_4:
@@ -60,10 +88,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			actor.reset_at(marker.position,marker.rotation.y)
 
 func _physics_process(_delta: float) -> void:
-	if actor.position.y < -3 or actor.hp <= 0:
+	if not combat and (actor.position.y < -3 or actor.hp <= 0):
 		_home()
 
 func set_light(index: int) -> void:
+	encounter.hands.brightness = [1.0,0.76,0.32,0.78][index]
+	encounter.hands.tint = [Color("fff4dc"),Color("ffba83"),Color("9fbeff"),Color("d4e3ff")][index]
 	# Comparison presets for the same view. Keep the saved editor environment intact.
 	if index == 3:
 		var panorama := PanoramaSkyMaterial.new()

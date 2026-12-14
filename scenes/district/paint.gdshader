@@ -9,8 +9,8 @@ void vertex() {
 	pavement = VERTEX.xz;
 }
 void fragment() {
-	vec3 grain = texture(aggregate, pavement / 6.8).rgb;
-	float coverage = smoothstep(0.045, 0.15, grain.r);
+	vec3 grain = texture(aggregate, pavement / 5.25).rgb;
+	float coverage = smoothstep(0.018, 0.095, grain.r);
 	ALBEDO = mix(grain * 0.40, dye * (0.69 + grain * 1.05), coverage);
 	ROUGHNESS = 0.85;
 }

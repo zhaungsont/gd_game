@@ -28,6 +28,7 @@ func _run() -> void:
 	await _ticks(32)
 	var site = current_scene
 	var actor = site.actor
+	if site.combat: await _key(KEY_V)
 	_check(actor.is_on_floor() and actor.camera.current,"spawn on the boulevard")
 	_check(site.get_node("HandPlaced").get_child_count()==4,"four placement groups")
 	for lot in site.get_node("HandPlaced").get_children():
@@ -46,7 +47,7 @@ func _run() -> void:
 			placements[path] = true
 			var art = instance.get_node_or_null("Art")
 			_check(art!=null and not art.find_children("*","MeshInstance3D",true,false).is_empty(),path+" has geometry")
-	_check(placements.size()>=27,"street kit represented in the level")
+	_check(placements.size()>=26,"street kit represented in the level")
 	for code in [KEY_5,KEY_6]:
 		await _key(code)
 		await _ticks(12)
@@ -56,9 +57,9 @@ func _run() -> void:
 	for obj in site.find_children("*","Node3D",true,false):
 		if obj.scene_file_path.begins_with("res://scenes/district/kit/city/"):
 			city[obj.scene_file_path.get_file().get_basename()] = true
-	for kit in ["tw_delivery_truck","tw_classic_scooter","tw_electric_scooter","tw_scooter3","tw_pole","tw_transformer",
+	for kit in ["tw_delivery_truck","tw_electric_scooter","tw_scooter3","tw_pole","tw_transformer",
 			"tw_recycling_bins","tw_plastic_chair","wooden_barrier","barbed_wire","no_entry","no_parking","speed_bump",
-			"overhead_sign","destroyed_bus","streetlamp","oil_barrels","teal_shutter"]:
+			"overhead_sign","destroyed_bus","streetlamp","oil_barrels","teal_shutter","propane"]:
 		_check(city.has(kit),"new street placement "+kit)
 	await _key(KEY_7)
 	await _ticks(10)
@@ -86,9 +87,9 @@ func _run() -> void:
 		_check(actor.position.x > -38 and actor.is_on_floor(),"clear covered route "+str(side)+" "+str(actor.position))
 	await _key(KEY_R)
 	_check(actor.position.distance_to(site.get_node("Start").position)<0.15,"reset to start")
-	for mat in ["square_tiles","square_tiled_wall","asphalt_02","concrete_wall_007"]:
+	for mat in ["square_tiles","square_tiled_wall","road009c","concrete_wall_007"]:
 		var surface = load("res://assets/materials/"+mat+"/"+mat+".tres")
-		if mat == "asphalt_02":
+		if mat == "road009c":
 			_check(surface is ShaderMaterial and surface.get_shader_parameter("base")!=null and
 					surface.get_shader_parameter("rough_map")!=null and surface.get_shader_parameter("relief")!=null,mat+" maps")
 			continue

@@ -1,35 +1,13 @@
 [gd_scene load_steps=10 format=3]
 
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_body/finish.tres" id="pbr_0"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_dashboard/finish.tres" id="pbr_1"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_light/finish.tres" id="pbr_2"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_tire/finish.tres" id="pbr_3"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_engine/finish.tres" id="pbr_4"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_a_part/finish.tres" id="pbr_5"]
 [ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_wrxmu"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/scooters/tw_electric_scooter.fbx" id="2_6xu4q"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6x8x"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3brm"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c6yx"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ni4i"]
-albedo_color = Color(0.2627451, 0.4, 0.45490196, 1)
-metallic = 0.27
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naqux"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gccyy"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mmikt"]
 size = Vector3(0.55, 1.03, 1.5)
@@ -37,12 +15,12 @@ size = Vector3(0.55, 1.03, 1.5)
 [node name="TwElectricScooter" type="Node3D"]
 script = ExtResource("1_wrxmu")
 finishes = Dictionary[String, Material]({
-"Scooter_a_Body_Mesh": SubResource("StandardMaterial3D_1ni4i"),
-"Scooter_a_Dashboard_Mesh": SubResource("StandardMaterial3D_k3brm"),
-"Scooter_a_Ligjt_Mesh": SubResource("StandardMaterial3D_4c6yx"),
-"Scooter_a_Tire_Mesh": SubResource("StandardMaterial3D_gccyy"),
-"Scooter_a_engine_Mesh": SubResource("StandardMaterial3D_naqux"),
-"Scooter_a_part_Mesh": SubResource("StandardMaterial3D_r6x8x")
+"Scooter_a_Body_Mesh": ExtResource("pbr_0"),
+"Scooter_a_Dashboard_Mesh": ExtResource("pbr_1"),
+"Scooter_a_Ligjt_Mesh": ExtResource("pbr_2"),
+"Scooter_a_Tire_Mesh": ExtResource("pbr_3"),
+"Scooter_a_engine_Mesh": ExtResource("pbr_4"),
+"Scooter_a_part_Mesh": ExtResource("pbr_5")
 })
 far_distance = 54.0
 

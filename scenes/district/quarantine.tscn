@@ -1,4 +1,4 @@
-[gd_scene load_steps=557 format=3]
+[gd_scene load_steps=556 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/sandbags.tscn" id="1_iukg6"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/concrete_barrier.tscn" id="2_28q1b"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/full_cone.tscn" id="4_mnwng"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/drum.tscn" id="5_jucy1"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/steel_obstacle.tscn" id="6_1bebu"]
-[ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/fence.tscn" id="7_8ll1p"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/ped_barrier.tscn" id="8_efi2r"]
 [ext_resource type="Material" path="res://assets/materials/concrete_wall_007/concrete_wall_007.tres" id="9_u8ty5"]
 [ext_resource type="Material" path="res://assets/materials/concrete026/concrete026.tres" id="10_3i54x"]
@@ -2401,9 +2400,6 @@ transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98
 [node name="SteelObstacle" type="Node3D" parent="Checkpoint" instance=ExtResource("6_1bebu")]
 transform = Transform3D(0.9612617, 0, -0.27563736, 0, 1, 0, 0.27563736, 0, 0.9612617, -29.8, 0.019, 2.02)
 
-[node name="Fence" type="Node3D" parent="Checkpoint" instance=ExtResource("7_8ll1p")]
-transform = Transform3D(0.9998477, 0, 0.017452406, 0, 1, 0, -0.017452406, 0, 0.9998477, -28.5, 0.019, 6.9)
-
 [node name="PedBarrier" type="Node3D" parent="Checkpoint" instance=ExtResource("8_efi2r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.7, 0.058, 9.71)
 
@@ -3437,9 +3433,6 @@ transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70
 
 [node name="JerryCan" type="Node3D" parent="MarketSide" instance=ExtResource("27_dh0e3")]
 transform = Transform3D(0.9702957, 0, -0.2419219, 0, 1, 0, 0.2419219, 0, 0.9702957, -35.98, 0.019, -5.18)
-
-[node name="Fence" type="Node3D" parent="MarketSide" instance=ExtResource("7_8ll1p")]
-transform = Transform3D(0.92050487, 0, 0.39073113, 0, 1, 0, -0.39073113, 0, 0.92050487, -36.4, 0.019, -6.15)
 
 [node name="Barricade" type="Node3D" parent="MarketSide" instance=ExtResource("3_3i54x")]
 transform = Transform3D(0.20791166, 0, 0.9781476, 0, 1, 0, -0.9781476, 0, 0.20791166, -31.4, 0.019, -8.08)

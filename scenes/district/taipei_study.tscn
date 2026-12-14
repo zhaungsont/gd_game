@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scenes/district/study.gd" id="1_cdhl0"]
 [ext_resource type="PackedScene" path="res://scenes/district/streets.tscn" id="2_axy0a"]
@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" path="res://scenes/district/quarantine.tscn" id="11_quarantine"]
 
 [ext_resource type="PackedScene" path="res://scenes/district/aftermath.tscn" id="12_pass"]
+
+[ext_resource type="PackedScene" path="res://scenes/district/loose_props.tscn" id="13_props"]
+[ext_resource type="PackedScene" path="res://scenes/district/cargo.tscn" id="14_cargo"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qigls"]
 panorama = ExtResource("7_hvne6")
@@ -53,6 +56,10 @@ script = ExtResource("1_cdhl0")
 [node name="D_Station" type="Node3D" parent="." instance=ExtResource("6_y8pgo")]
 
 [node name="Outbreak" parent="." instance=ExtResource("11_quarantine")]
+
+[node name="LooseProps" parent="." instance=ExtResource("13_props")]
+
+[node name="Cargo" parent="." instance=ExtResource("14_cargo")]
 
 [node name="Aftermath" parent="." instance=ExtResource("12_pass")]
 

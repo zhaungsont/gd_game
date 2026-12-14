@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/road009c/road009c_color.png" id="1_jisrn"]
+[ext_resource type="Texture2D" path="res://assets/materials/road009c/road009c_normalgl.png" id="2_swo47"]
+[ext_resource type="Texture2D" path="res://assets/materials/road009c/road009c_roughness.png" id="3_53pbs"]
+
+[ext_resource type="Shader" path="res://scenes/district/effects/pavement.gdshader" id="4_pave"]
+
+[ext_resource type="Texture2D" path="res://assets/materials/road009c/road009c_ambientocclusion.png" id="5_ao"]
+
+[resource]
+resource_name = "road009c"
+shader = ExtResource("4_pave")
+shader_parameter/base = ExtResource("1_jisrn")
+shader_parameter/rough_map = ExtResource("3_53pbs")
+shader_parameter/relief = ExtResource("2_swo47")
+
+shader_parameter/occlusion = ExtResource("5_ao")

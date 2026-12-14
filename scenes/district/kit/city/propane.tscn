@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/containers/gas_bottles/gas_bottle_red.glb" id="1_red"]
+
+[node name="Propane" type="Node3D"]
+
+[node name="Art" type="Node3D" parent="." instance=ExtResource("1_red")]
+transform = Transform3D(8.69, 0, 0, 0, 8.69, 0, 0, 0, 8.69, 0.48, 0.895, 0.139)

@@ -1,10 +1,10 @@
 # Taipei street study
 
-Open [taipei_study.tscn](../scenes/district/taipei_study.tscn) in Godot 4.5.1 and press **F6**. F5 still opens Shopfronts. This is a separate visual study with free walking, no encounters and no changes to the gameplay rules.
+Open [taipei_study.tscn](../scenes/district/taipei_study.tscn) in Godot 4.5.1 and press **F6**. F5 still opens Shopfronts. The district starts in first person with 18 walkers. Move or fire to start the encounter. Press **V** to pause it and explore the scenery. For art sessions, turn off **Start In Combat** on the scene root in the Inspector before running.
 
 On a clean checkout let Godot finish importing the embedded model textures. If a generated image is missing on the first scan, reopen the project for a second import pass. The district test below also checks the meshes.
 
-**Walk the boulevard.** Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. The scene starts at sunset. Walk toward the burning sedan and continue through the gap at 防疫檢查站 to reach the elevated line. Compare how the signs, tiled columns and street read in the four lighting presets.
+**Walk the boulevard.** Press **V** for a clean view. Start beside the 慢 marking in A, walk toward the scooter bays and turn right under the 騎樓. Look for 福氣早餐. The scene starts at sunset. Walk toward the burning sedan and continue through the gap at 防疫檢查站 to reach the elevated line. Compare how the signs, tiled columns and street read in the four lighting presets.
 
 | Input | In the running study |
 | --- | --- |
@@ -13,10 +13,34 @@ On a clean checkout let Godot finish importing the embedded model textures. If a
 | 4 | Toggle the north-up overview. Movement pauses while overhead. |
 | 5, 6 | Jump to the checkpoint or the market-side cordon |
 | 7, 8 | Bus viewpoint, overcast sky |
-| R | Return to the Start marker |
+| Left click, right hold | Fire, focus. Holding left repeats on longarms. |
+| E | Pick up a nearby fuel container or put it down |
+| Left click or right click while carrying | Throw or drop the container |
+| Tab | Cycle available views. M4 → K74A → A5 → sidearm on this PC. |
+| R | Reload in the encounter or return to Start on the art walk |
+| Q | Reset the encounter and return to Start |
+| V | Switch between encounter and art walk |
 | Esc, left click | Release or recapture the mouse |
 
 For a 1920 × 1080 preview, use **Project → Project Settings → Display → Window**. The viewport is 1920 × 1080 with both window overrides at 0. In the editor's **Game** panel, turn off embedding before launching with F6 if the game is being scaled to fit the panel. The project still renders the viewport internally at 1080p in its default 16:9 window.
+
+## Encounter scope
+
+The initial test covers the main boulevard. Navigation uses static collision proxies in a strip from X = −116 to 86 and Z = −15.9 to 15.9. The rest of the four blocks are available to walk. The encounter uses the existing trial perception, pursuit, damage and hit rules. The fixed group resets with Q. Persistence, new waves and block progression are outside this test.
+
+The M4 uses its own animated first-person hands. K74A and A5 are comparison models on the same arm animation with approximate finger placement. Each view keeps its ammo when switching. The sidearm has its own hands. See [trial credits and local imports](TRIAL_ASSETS.md). During play compare the lighter run with the heavier, faster sprint. A walker hit produces a flash of red mist, a spray of droplets and a mark on a nearby surface. The street light flash is strongest at night. Static scenery collects small chipped marks. The oldest marks retire after 64 decals.
+
+## Street physics playtest
+
+Start with **8** for an overcast view. Look down at the green can on the left or the red cylinder on the right of 慢. Use **E** to pick one up from within 3.25 metres. Click to throw or press **E** again to drop. The oil drum next to the stools is a single rolling body. **Q** restores the props, walkers and ammunition. **V** suspends the encounter for an art walk.
+
+The [loose props](../scenes/district/loose_props.tscn) and the existing kit supply the editable starting positions. [Street dynamics](../scenes/district/street_dynamics.gd) builds simple collision bodies from the art, including separate stools, sacks of rubbish, parcels, traffic fixtures and small masonry chips. Sleeping bodies wake on contact. Fixed scenery and flat paper litter stay in place. The traffic pack and stools use a dirt and wear shader that follows the moving object.
+
+All three fuel props catch fire on a hit or exposure to flames. After three seconds of active simulation they burst. The shockwave pushes loose objects up to 6.5 m away, with distance, mass and intervening solid geometry affecting the response. Nearby fuel can catch fire in sequence. A blast can harm the player. Even on bare pavement, the blast leaves fire that spreads across nearby surfaces. Walk into the flames after the initial blast to test contact damage. Burning walkers and some loose props can carry fire to new spots. Paper parcels, packaging, bags, litter piles, tyres and plastic chairs can catch fire. Each patch burns for ten active seconds. Nearby walls block direct spread.
+
+The street study and Shopfronts share [the surface fire simulation](../scenes/environment/surface_fire.gd). The street prototype pauses burn timers beyond 64 m from the player and in art mode. This distance is a tuning value specific to fire. **Q** restarts the encounter and clears all active fires caused by gameplay. The permanent wreck fires are part of the scenery.
+
+A nearby death uses [an eleven-body ragdoll](../scenes/district/fall.gd) fitted to the current pose. The simulation releases its bodies after 0.36 seconds of low movement or five seconds total. Both skins keep their final poses. At most five falls simulate at once. Ordinary deaths beyond 32 m or over budget use the earlier animation. An explosion can retire the oldest fall early. These are tuning values for this prototype.
 
 ## Hand-place a prop in the whole street
 
@@ -27,7 +51,7 @@ For a 1920 × 1080 preview, use **Project → Project Settings → Display → W
 
 Use the local scene tree to make edits. Changes in the Remote tree during play are temporary. Keep project artwork under `assets/` and the downloaded originals in the ignored `gd_game_assets/` folder. For a new imported model, wrap its GLB in a small scene with a ground-level pivot and a collision proxy. See [Godot's import and inheritance guide](https://docs.godotengine.org/en/4.5/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html).
 
-The **Outbreak** instance holds the [checkpoint and viaduct](../scenes/district/quarantine.tscn). Open that scene to move an existing barrier or reposition a wreck. The effects are separate nodes. When moving a burning car, move its flame, smoke and glow with it. For a clean comparison toggle the eye beside Outbreak. The wet pavement and lighting presets are shared across the map.
+The **Outbreak** instance holds the [checkpoint and viaduct](../scenes/district/quarantine.tscn). Open that scene to move an existing barrier or reposition a wreck. The effects are separate nodes. When moving a burning car, move its flame, smoke and glow with it. For a clean comparison toggle the eye beside Outbreak. The dry pavement and lighting presets are shared across the map.
 
 See the [asset library, pack licenses and MVP art priorities](ASSET_LIBRARY.md).
 
@@ -44,7 +68,7 @@ The four [block scenes](../scenes/district/) share the coordinate system from [s
 | C · Market | −160 to 0 | −220 to 0 | Opposite frontage and a second walkable arcade |
 | D · Station | 0 to 220 | −220 to 0 | Rough building volumes for the plaza edge |
 
-The four supplied concept images informed the amber sky, smoke, abandoned vehicles, road closure, traffic debris, raised structure and wet road. Wrecks, medical props and barriers are set dressing in this scene. Fires are visual effects and do no damage here. The checkpoint is concentrated along the west approach.
+The four supplied concept images informed the amber sky, smoke, abandoned vehicles, road closure, traffic debris and elevated structure. Static wrecks define the main traffic lanes. Burning cars can ignite a nearby fuel prop. The checkpoint is concentrated along the west approach.
 
 This is a 380 m × 380 m layout study. Most of the area away from the boulevard is empty. The names indicate the intended districts. The market, MRT, interiors, alleys, scripted events, automatic time cycle and weather simulation are future work. Buildings have solid proxy collisions and repeated art. The supplied car has approximately 1.11 million source triangles. Use a lighter version before filling a parking lane.
 
@@ -59,6 +83,9 @@ Run [the scene checks](../tests/district_test.gd) from the project root with the
 
 ```powershell
 godot --headless --fixed-fps 60 --script tests/district_test.gd --quit-after 1300 -- --qa
+godot --headless --fixed-fps 60 --script tests/district_combat_test.gd --quit-after 1300 -- --qa
+godot --headless --fixed-fps 60 --script tests/street_fx_test.gd --quit-after 3000 -- --qa
+godot --headless --fixed-fps 60 --script tests/district_fire_test.gd --quit-after 3000 -- --qa
 ```
 
 ## Credits and sources
@@ -73,4 +100,4 @@ For the additional street kit, keep the [checkpoint credits](ASSET_LIBRARY.md#ch
 | [2022 Suzuki Ertiga](https://sketchfab.com/3d-models/2022-suzuki-ertiga-4f14afac3ac44ec4a2fb153e18452f8b) | [BHP3D](https://sketchfab.com/BHP3D) | Offset pivot, added simple vehicle collision, placed once. |
 | [OLA Electric Scooter (Black Color)](https://sketchfab.com/3d-models/ola-electric-scooter-black-color-7b0cac285c654c248cecec50f97d459a) | [neshallads](https://sketchfab.com/neshallads) | Shared scene with simple collision. Temporary street dressing. |
 
-Scanned materials and daylight panorama from [Poly Haven, CC0](https://polyhaven.com/license). The study uses [Asphalt 02](https://polyhaven.com/a/asphalt_02), [Concrete Wall 007](https://polyhaven.com/a/concrete_wall_007), [Square Tiles](https://polyhaven.com/a/square_tiles), [Square Tiled Wall](https://polyhaven.com/a/square_tiled_wall) and [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky). Material scale, color and lighting are adjusted in Godot. Made with [Godot Engine](https://godotengine.org/license/).
+Scanned materials and daylight panorama from [Poly Haven, CC0](https://polyhaven.com/license). The study uses [Concrete Wall 007](https://polyhaven.com/a/concrete_wall_007), [Square Tiles](https://polyhaven.com/a/square_tiles), [Square Tiled Wall](https://polyhaven.com/a/square_tiled_wall) and [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky). Material scale, color and lighting are adjusted in Godot. Made with [Godot Engine](https://godotengine.org/license/).

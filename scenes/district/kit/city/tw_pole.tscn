@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3]
 
+[ext_resource type="Material" path="res://assets/materials/taiwan/linepole_ae/finish.tres" id="pbr_0"]
 [ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_sueop"]
-[ext_resource type="Material" path="res://assets/materials/chipped_concrete/chipped_concrete.tres" id="2_4ivvk"]
 [ext_resource type="PackedScene" path="res://assets/street/utilities/tw_pole.fbx" id="3_kmm0f"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oertx"]
@@ -10,7 +10,7 @@ size = Vector3(0.23, 8, 0.23)
 [node name="TwPole" type="Node3D"]
 script = ExtResource("1_sueop")
 finishes = Dictionary[String, Material]({
-"TS_LinePole_base006": ExtResource("2_4ivvk")
+"TS_LinePole_base006": ExtResource("pbr_0")
 })
 far_distance = 120.0
 

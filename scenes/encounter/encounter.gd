@@ -1,6 +1,7 @@
 extends "../street/street.gd"
 ## The target course and live encounter share the actual street, controller and HUD.
 signal world_hit(body: Node3D)
+const Impacts := preload("res://scenes/encounter/impact.gd")
 const Hands := preload("res://player/trial_view.gd")
 const Walker := preload("walker.gd")
 const Pose := preload("walker_pose.gd")
@@ -65,6 +66,7 @@ func reset_street() -> void:
 	player.camera.make_current()
 
 func reset_encounter() -> void:
+	Impacts.clear(self)
 	for walker in walkers:
 		walker.free()
 	walkers.clear()
@@ -145,7 +147,7 @@ func _plate(pos: Vector3) -> void:
 	box(Vector3(pos.x+0.12,pos.y/2,pos.z),Vector3(0.1,pos.y,0.1),"2d3940")
 	_plates[plate] = 0.0
 
-func _build_navigation() -> void:
+func _build_navigation(source: Node3D = self, bounds := AABB(Vector3(-36,-0.6,-16.2),Vector3(72,3.6,32.4))) -> void:
 	# Bake from the street's static collision proxies. Decorative details
 	# and dynamic bodies never participate in the bake.
 	var mesh := NavigationMesh.new()
@@ -156,11 +158,11 @@ func _build_navigation() -> void:
 	mesh.agent_max_climb = 0.3
 	mesh.agent_max_slope = 38
 	mesh.filter_walkable_low_height_spans = true
-	mesh.filter_baking_aabb = AABB(Vector3(-36,-0.6,-16.2),Vector3(72,3.6,32.4))
+	mesh.filter_baking_aabb = bounds
 	var data := NavigationMeshSourceGeometryData3D.new()
 	mesh.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	mesh.geometry_collision_mask = 1 | 8
-	NavigationServer3D.parse_source_geometry_data(mesh,data,self)
+	NavigationServer3D.parse_source_geometry_data(mesh,data,source)
 	NavigationServer3D.bake_from_source_geometry_data(mesh,data)
 	if not region:
 		region = NavigationRegion3D.new()
@@ -286,7 +288,7 @@ func _physics_process(delta: float) -> void:
 func _resolve() -> void:
 	shots += 1
 	var origin: Vector3 = player.camera.global_position
-	var ray := PhysicsRayQueryParameters3D.create(origin,origin-player.camera.global_basis.z*85,7,[player.get_rid()])
+	var ray := PhysicsRayQueryParameters3D.create(origin,origin-player.camera.global_basis.z*85,7 | 16,[player.get_rid()])
 	var result := get_world_3d().direct_space_state.intersect_ray(ray)
 	if not quiet:
 		noise(player.position,"report",30)
@@ -301,13 +303,14 @@ func _resolve() -> void:
 		score += 1
 		hands.hit = 1
 	elif entity is Walker:
-		entity.take_hit(40)
+		entity.take_hit(40,-player.camera.global_basis.z*1.32)
 		hands.hit = 1
 		score += 1
-	var marker := box(result.position+result.normal*0.015,Vector3.ONE*0.057,"ffb458")
-	var anim := marker.create_tween()
-	anim.tween_property(marker,"scale",Vector3.ONE*0.08,0.17)
-	anim.tween_callback(marker.queue_free)
+		hands.impact()
+	_impact_at(entity,result.position,result.normal,-player.camera.global_basis.z)
+
+func _impact_at(entity: Node3D, point: Vector3, normal: Vector3, dir: Vector3) -> void:
+	Impacts.play(self,point,normal,entity is Walker,dir,entity is StaticBody3D and not _plates.has(entity))
 
 func _make_voices() -> Dictionary:
 	# Original temporary cues. Each actor plays them from its own 3D location.

@@ -52,7 +52,7 @@ func _clip(kind: String) -> AudioStreamWAV:
 		clip.loop_end = n
 	return clip
 
-func flame(body: Node3D) -> Node3D:
+func flame(body: Node3D, full_effect := true) -> Node3D:
 	var effect := Node3D.new()
 	body.add_child(effect)
 	effect.position.y = 0.76 if body is StaticBody3D else 1.02
@@ -69,12 +69,13 @@ func flame(body: Node3D) -> Node3D:
 		plume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		plume.rotation.y = PI*i/3
 		effect.add_child(plume)
+	effect.set_meta("material",mat)
+	if not full_effect: return effect
 	var lamp := OmniLight3D.new()
 	effect.add_child(lamp)
 	lamp.light_color = Color("ff8326")
 	lamp.omni_range = 3.6
 	var crackle := sound(effect,Vector3.ZERO,"fire")
-	effect.set_meta("material",mat)
 	effect.set_meta("lamp",lamp)
 	if crackle:
 		effect.set_meta("sound",crackle)
@@ -86,6 +87,7 @@ func animate(effect: Node3D, age: float) -> void:
 	if effect.get_parent() is RigidBody3D:
 		effect.global_transform = Transform3D(Basis.IDENTITY,effect.get_parent().global_position+Vector3.UP*0.4)
 	effect.scale = Vector3.ONE*intensity
+	if not effect.has_meta("lamp"): return
 	effect.get_meta("lamp").light_energy = (2.5+0.35*sin(age*19)+0.22*sin(age*33))*intensity
 
 func fragments(site, body: StaticBody3D) -> void:

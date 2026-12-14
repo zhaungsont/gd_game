@@ -3,7 +3,7 @@ extends Node
 const RATE := 22050
 const CUES := {
 	# Frequency, length, noise fraction, gain
-	"step": [98, 0.106, 0.35, 0.18],
+
 	"jump": [158, 0.145, 0.70, 0.14],
 	"hurt": [67, 0.30, 0.24, 0.38],
 	"ping": [1060, 0.13, 0.03, 0.12],
@@ -13,6 +13,14 @@ const CUES := {
 var sounds := {}
 var voices: Array[AudioStreamPlayer] = []
 var next := 0
+var left_step := false
+const STEPS := {
+	"run_a": preload("res://assets/audio/city/run_a.wav"),
+	"run_b": preload("res://assets/audio/city/run_b.wav"),
+	"sprint_a": preload("res://assets/audio/city/sprint_a.wav"),
+	"sprint_b": preload("res://assets/audio/city/sprint_b.wav"),
+	"stride": preload("res://assets/audio/city/stride.wav")
+}
 
 func _ready() -> void:
 	if DisplayServer.get_name() == "headless":
@@ -27,11 +35,26 @@ func _ready() -> void:
 		voices.append(voice)
 	get_parent().cue.connect(_on_cue)
 
+func step_key(sprint: bool, pace: float) -> String:
+	if sprint:
+		return "sprint_a" if left_step else "sprint_b"
+	if pace < 3.6:
+		return "stride"
+	return "run_a" if left_step else "run_b"
+
 func _on_cue(key: String) -> void:
 	var voice := voices[next]
 	next = (next + 1) % voices.size()
-	voice.stream = sounds[key]
-	voice.pitch_scale = randf_range(0.92, 1.06) if key == "step" else 1.0
+	if key == "step":
+		var actor = get_parent()
+		left_step = not left_step
+		voice.stream = STEPS[step_key(actor.sprinting, actor.speed)]
+		voice.volume_db = -14.0 if actor.sprinting else -18.0
+		voice.pitch_scale = randf_range(0.92, 1.06)
+	else:
+		voice.stream = sounds[key]
+		voice.volume_db = 0
+		voice.pitch_scale = 1.0
 	voice.play()
 
 func _create_sound(spec: Array, rng: RandomNumberGenerator) -> AudioStreamWAV:

@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/district/kit/city/oil_barrels.tscn" id="1_oil"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/city/propane.tscn" id="2_red"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/jerry_can.tscn" id="3_can"]
+[ext_resource type="PackedScene" path="res://assets/environment/debris/bags/garbage_bags.glb" id="4_bags"]
+[ext_resource type="PackedScene" path="res://assets/environment/debris/clay/a_pile_of_clay.glb" id="5_clay"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/cone.tscn" id="6_cone"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_plastic_chair.tscn" id="7_stool"]
+[ext_resource type="PackedScene" path="res://scenes/district/kit/outbreak/full_cone.tscn" id="8_cone"]
+
+[sub_resource type="BoxShape3D" id="mound"]
+size = Vector3(2.08, 0.48, 1.98)
+
+[node name="LooseProps" type="Node3D"]
+
+[node name="OilBarrel" parent="." instance=ExtResource("1_oil")]
+position = Vector3(-62.05, 0.02, 3.17)
+
+[node name="Cylinder" parent="." instance=ExtResource("2_red")]
+position = Vector3(-66.28, 0.02, 6.03)
+
+[node name="Can" parent="." instance=ExtResource("3_can")]
+position = Vector3(-66.53, 0.02, 4.47)
+rotation = Vector3(0, 0.73, 0)
+
+[node name="Cylinder2" parent="." instance=ExtResource("2_red")]
+position = Vector3(-48.52, 0.02, -5.42)
+
+[node name="Cone" parent="." instance=ExtResource("6_cone")]
+position = Vector3(-62.47, 0.02, 2.74)
+
+[node name="Stools" parent="." instance=ExtResource("7_stool")]
+position = Vector3(-61.21, 0.02, 3.95)
+rotation = Vector3(0, -0.33, 0)
+
+[node name="Bags" parent="." instance=ExtResource("4_bags")]
+position = Vector3(-67.79, 0.04, 8.63)
+scale = Vector3(0.54, 0.54, 0.54)
+
+[node name="Bags2" parent="." instance=ExtResource("4_bags")]
+position = Vector3(-54.73, 0.04, -9.56)
+scale = Vector3(0.48, 0.48, 0.48)
+
+[node name="Bags3" parent="." instance=ExtResource("4_bags")]
+position = Vector3(-59.91, 0.04, 8.81)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[node name="Roadworks" type="StaticBody3D" parent="."]
+position = Vector3(-72, 0.01, -6.2)
+
+[node name="Clay" parent="Roadworks" instance=ExtResource("5_clay")]
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="Collision" type="CollisionShape3D" parent="Roadworks"]
+position = Vector3(0, 0.24, 0)
+shape = SubResource("mound")
+
+[node name="RoadCone" parent="." instance=ExtResource("8_cone")]
+position = Vector3(-70.34, 0.02, -5.2)
+
+[node name="RoadCone2" parent="." instance=ExtResource("8_cone")]
+position = Vector3(-72.85, 0.02, -4.35)

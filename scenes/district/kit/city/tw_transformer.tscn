@@ -1,12 +1,8 @@
 [gd_scene load_steps=5 format=3]
 
+[ext_resource type="Material" path="res://assets/materials/taiwan/ts_transformerbox_ab1/finish.tres" id="pbr_0"]
 [ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_ej5ev"]
 [ext_resource type="PackedScene" path="res://assets/street/utilities/tw_transformer.fbx" id="2_i0xcq"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a4lc"]
-albedo_color = Color(0.31764707, 0.40784314, 0.3254902, 1)
-metallic = 0.34
-roughness = 0.66
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uquve"]
 size = Vector3(0.71, 0.8, 0.94)
@@ -14,7 +10,7 @@ size = Vector3(0.71, 0.8, 0.94)
 [node name="TwTransformer" type="Node3D"]
 script = ExtResource("1_ej5ev")
 finishes = Dictionary[String, Material]({
-"TS_TransformerBox_ab3": SubResource("StandardMaterial3D_0a4lc")
+"TS_TransformerBox_ab3": ExtResource("pbr_0")
 })
 far_distance = 60.0
 

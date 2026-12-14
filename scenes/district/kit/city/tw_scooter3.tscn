@@ -1,41 +1,14 @@
 [gd_scene load_steps=11 format=3]
 
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_boardsp/finish.tres" id="pbr_0"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_bodyshell/finish.tres" id="pbr_1"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_light/finish.tres" id="pbr_2"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_machinestuff/finish.tres" id="pbr_3"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_mirror/finish.tres" id="pbr_4"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_tire/finish.tres" id="pbr_5"]
+[ext_resource type="Material" path="res://assets/materials/taiwan/scooter_d_board_bodygray/finish.tres" id="pbr_6"]
 [ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="1_7clca"]
 [ext_resource type="PackedScene" path="res://assets/vehicles/scooters/tw_scooter3.fbx" id="2_vquca"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p2rn"]
-albedo_color = Color(0.7647059, 0.7254902, 0.64705884, 1)
-metallic = 0.27
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ec5cc"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6hnp0"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lty1k"]
-albedo_color = Color(0.1254902, 0.19215687, 0.20784314, 1)
-metallic = 0.64
-roughness = 0.17
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ixgp"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_koru3"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmkih"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gon6p"]
 size = Vector3(0.57, 1.13, 1.75)
@@ -43,13 +16,13 @@ size = Vector3(0.57, 1.13, 1.75)
 [node name="TwScooter3" type="Node3D"]
 script = ExtResource("1_7clca")
 finishes = Dictionary[String, Material]({
-"Scooter_d_BoardSP_Mesh": SubResource("StandardMaterial3D_ec5cc"),
-"Scooter_d_Board_BodyShell_Mesh": SubResource("StandardMaterial3D_8p2rn"),
-"Scooter_d_Board_Light_Mesh": SubResource("StandardMaterial3D_koru3"),
-"Scooter_d_Board_MachineStuff_Mesh": SubResource("StandardMaterial3D_nmkih"),
-"Scooter_d_Board_Mirror_Mesh": SubResource("StandardMaterial3D_lty1k"),
-"Scooter_d_Board_Tire_Mesh": SubResource("StandardMaterial3D_3ixgp"),
-"Scooter_d_Board_bodyGray_Mesh": SubResource("StandardMaterial3D_6hnp0")
+"Scooter_d_BoardSP_Mesh": ExtResource("pbr_0"),
+"Scooter_d_Board_BodyShell_Mesh": ExtResource("pbr_1"),
+"Scooter_d_Board_Light_Mesh": ExtResource("pbr_2"),
+"Scooter_d_Board_MachineStuff_Mesh": ExtResource("pbr_3"),
+"Scooter_d_Board_Mirror_Mesh": ExtResource("pbr_4"),
+"Scooter_d_Board_Tire_Mesh": ExtResource("pbr_5"),
+"Scooter_d_Board_bodyGray_Mesh": ExtResource("pbr_6")
 })
 far_distance = 54.0
 

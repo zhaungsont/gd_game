@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/cargo/freight/cargo_asset_set.glb" id="1_cargo"]
+[ext_resource type="Script" path="res://scenes/district/kit/city/freight.gd" id="2_group"]
+
+[node name="Cargo" type="Node3D"]
+
+[node name="Tarp" type="Node3D" parent="."]
+position = Vector3(-45.8, 0.019, -6.85)
+rotation = Vector3(0, 0.32, 0)
+script = ExtResource("2_group")
+
+[node name="Art" parent="Tarp" instance=ExtResource("1_cargo")]
+
+[node name="Sacks" type="Node3D" parent="."]
+position = Vector3(-47.8, 0.019, -6.8)
+rotation = Vector3(0, 0.31, 0)
+script = ExtResource("2_group")
+prefix = "prop_sack_"
+size_factor = 0.72
+
+[node name="Art" parent="Sacks" instance=ExtResource("1_cargo")]
+
+[node name="OpenCrate" type="Node3D" parent="."]
+position = Vector3(-51.8, 0.019, 7.32)
+rotation = Vector3(0, -0.19, 0)
+script = ExtResource("2_group")
+prefix = "ind_crate_03_open_"
+size_factor = 0.64
+
+[node name="Art" parent="OpenCrate" instance=ExtResource("1_cargo")]
+
+[node name="Parcels" type="Node3D" parent="."]
+position = Vector3(-65.35, 0.025, 7.53)
+rotation = Vector3(0, 0.08, 0)
+script = ExtResource("2_group")
+prefix = "prop_cardboard_box_"
+size_factor = 0.87
+solid = false
+
+[node name="Art" parent="Parcels" instance=ExtResource("1_cargo")]

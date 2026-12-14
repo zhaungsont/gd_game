@@ -57,7 +57,10 @@ func reset_street() -> void:
 func _obstacles() -> void:
 	preload("fixtures.gd").new().build(self)
 	add_child(surfaces)
-	surfaces.setup(self)
+	surfaces.setup(crates+bottles+[player],_allows_fire,BURN)
+
+func _allows_fire(point: Vector3) -> bool:
+	return not sheltered(point) and point.distance_to(SHOP)<=RADIUS
 
 func reset_encounter() -> void:
 	super()
@@ -309,7 +312,7 @@ func _explode(body: RigidBody3D) -> void:
 	body.freeze = true
 	body.get_child(0).disabled = true
 	fx.burst(self,at)
-	surfaces.seed_at(at)
+	surfaces.seed_blast(at)
 	noise(at,"explosion",36)
 	# Resolve all visibility against the same intact layout before breaking glass.
 	if _burst_reaches(at,player):

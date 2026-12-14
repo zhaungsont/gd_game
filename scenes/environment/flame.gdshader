@@ -33,8 +33,14 @@ void fragment() {
 	float edge=abs(p.x+0.3*(warp-0.5)*p.y);
 	float heat=(1.0-edge)*0.61-p.y+0.52*curl-0.35;
 	ALBEDO=mix(vec3(2.1,0.079,0.007),vec3(3.6,1.45,0.09),smoothstep(0.03,0.45,heat));
-	if (patch) {
-		ALBEDO *= vec3(0.88,0.61,0.64);
-	}
 	ALPHA=(1.0-smoothstep(0.62,1.0,abs(p.x)))*smoothstep(0.0,0.14,heat)*smoothstep(0.0,0.13,p.y)*(1.0-smoothstep(0.86,1.0,p.y));
+	if (patch) {
+		// Feather the foot of each flame and break up the shared contact edge.
+		float base = p.y - 0.16*edge*edge - 0.08*noise(flow*1.81);
+		float tongues = noise(vec2(7.0*p.x+warp, 3.0*p.y-age*5.9));
+		float body = heat + 0.28*(tongues-0.57) - 0.10*edge;
+		ALBEDO = mix(vec3(1.20,0.042,0.004),vec3(2.65,0.49,0.036),smoothstep(0.0,0.53,body));
+		ALPHA = smoothstep(-0.05,0.16,base)*smoothstep(-0.025,0.18,body)
+			*(1.0-smoothstep(0.48,1.0,edge))*(1.0-smoothstep(0.8,1.0,p.y));
+	}
 }

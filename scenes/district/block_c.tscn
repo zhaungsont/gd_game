@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/district/kit/walkup.tscn" id="1_8s52n"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/arcade.tscn" id="2_nakrq"]
@@ -18,134 +18,8 @@
 [ext_resource type="PackedScene" path="res://scenes/district/kit/board01.tscn" id="15_l83es"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/board14.tscn" id="16_7js5g"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/planter.tscn" id="17_harda"]
-[ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_classic_scooter.tscn" id="19_aowwt"]
-[ext_resource type="Script" path="res://scenes/district/kit/city/finishes.gd" id="20_6kmcj"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_scooter3.tscn" id="21_75qkb"]
 [ext_resource type="PackedScene" path="res://scenes/district/kit/city/tw_electric_scooter.tscn" id="22_a8vgq"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjwe5"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_536mb"]
-albedo_color = Color(0.5176471, 0.16078432, 0.13333334, 1)
-metallic = 0.25
-roughness = 0.3
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k884e"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j7e76"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l88xw"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nps43"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwgsa"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_addx4"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gom73"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2rs4b"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gi5ne"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb74r"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lmjmn"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ec5cc"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8p2rn"]
-albedo_color = Color(0.7647059, 0.7254902, 0.64705884, 1)
-metallic = 0.27
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_koru3"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmkih"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lty1k"]
-albedo_color = Color(0.1254902, 0.19215687, 0.20784314, 1)
-metallic = 0.64
-roughness = 0.17
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ixgp"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6hnp0"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1ni4i"]
-albedo_color = Color(0.2627451, 0.4, 0.45490196, 1)
-metallic = 0.27
-roughness = 0.32
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k3brm"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c6yx"]
-albedo_color = Color(0.8, 0.81960785, 0.76862746, 1)
-metallic = 0.68
-roughness = 0.21
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gccyy"]
-albedo_color = Color(0.09803922, 0.09803922, 0.105882354, 1)
-roughness = 0.75
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_naqux"]
-albedo_color = Color(0.14901961, 0.16078432, 0.19607843, 1)
-metallic = 0.3
-roughness = 0.54
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6x8x"]
-albedo_color = Color(0.12156863, 0.1254902, 0.13333334, 1)
-metallic = 0.18
-roughness = 0.48
 
 [node name="C_Market" type="Node3D"]
 
@@ -309,119 +183,17 @@ transform = Transform3D(0.77802336, 0, 0.62823534, 0, 1, 0, -0.62823534, 0, 0.77
 
 [node name="Vehicles" type="Node3D" parent="."]
 
-[node name="Scooter" type="Node3D" parent="Vehicles" instance=ExtResource("19_aowwt")]
-transform = Transform3D(0.92874485, 0, -0.37071955, 0, 1, 0, 0.37071955, 0, 0.92874485, -68, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_b_BodyGray_Mesh": SubResource("StandardMaterial3D_gjwe5"),
-"Scooter_b_BodyRed_Mesh": SubResource("StandardMaterial3D_536mb"),
-"Scooter_b_DashBoard_Mesh": SubResource("StandardMaterial3D_k884e"),
-"Scooter_b_FrontDeco_Mesh": SubResource("StandardMaterial3D_j7e76"),
-"Scooter_b_FrontLightBulb_Mesh": SubResource("StandardMaterial3D_l88xw"),
-"Scooter_b_FrontLightCap_Mesh": SubResource("StandardMaterial3D_nps43"),
-"Scooter_b_FrontLightSilver_Mesh": SubResource("StandardMaterial3D_rwgsa"),
-"Scooter_b_HeadLightBulb_Mesh": SubResource("StandardMaterial3D_addx4"),
-"Scooter_b_HeadLightGlass_Mesh": SubResource("StandardMaterial3D_gom73"),
-"Scooter_b_LightSilver_Mesh": SubResource("StandardMaterial3D_2rs4b"),
-"Scooter_b_Parts_Mesh": SubResource("StandardMaterial3D_gi5ne"),
-"Scooter_b_Step_Mesh": SubResource("StandardMaterial3D_nb74r"),
-"Scooter_b_Tire_Mesh": SubResource("StandardMaterial3D_lmjmn")
-})
-far_distance = 54.0
-
 [node name="Scooter2" type="Node3D" parent="Vehicles" instance=ExtResource("21_75qkb")]
 transform = Transform3D(0.94975376, 0, -0.31299806, 0, 1, 0, 0.31299806, 0, 0.94975376, -57, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_d_BoardSP_Mesh": SubResource("StandardMaterial3D_ec5cc"),
-"Scooter_d_Board_BodyShell_Mesh": SubResource("StandardMaterial3D_8p2rn"),
-"Scooter_d_Board_Light_Mesh": SubResource("StandardMaterial3D_koru3"),
-"Scooter_d_Board_MachineStuff_Mesh": SubResource("StandardMaterial3D_nmkih"),
-"Scooter_d_Board_Mirror_Mesh": SubResource("StandardMaterial3D_lty1k"),
-"Scooter_d_Board_Tire_Mesh": SubResource("StandardMaterial3D_3ixgp"),
-"Scooter_d_Board_bodyGray_Mesh": SubResource("StandardMaterial3D_6hnp0")
-})
-far_distance = 54.0
 
 [node name="Scooter3" type="Node3D" parent="Vehicles" instance=ExtResource("22_a8vgq")]
 transform = Transform3D(0.9671791, 0, -0.25409558, 0, 1, 0, 0.25409558, 0, 0.9671791, -46, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_a_Body_Mesh": SubResource("StandardMaterial3D_1ni4i"),
-"Scooter_a_Dashboard_Mesh": SubResource("StandardMaterial3D_k3brm"),
-"Scooter_a_Ligjt_Mesh": SubResource("StandardMaterial3D_4c6yx"),
-"Scooter_a_Tire_Mesh": SubResource("StandardMaterial3D_gccyy"),
-"Scooter_a_engine_Mesh": SubResource("StandardMaterial3D_naqux"),
-"Scooter_a_part_Mesh": SubResource("StandardMaterial3D_r6x8x")
-})
-far_distance = 54.0
-
-[node name="Scooter4" type="Node3D" parent="Vehicles" instance=ExtResource("19_aowwt")]
-transform = Transform3D(0.9726139, 0, -0.23242697, 0, 1, 0, 0.23242697, 0, 0.9726139, -42, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_b_BodyGray_Mesh": SubResource("StandardMaterial3D_gjwe5"),
-"Scooter_b_BodyRed_Mesh": SubResource("StandardMaterial3D_536mb"),
-"Scooter_b_DashBoard_Mesh": SubResource("StandardMaterial3D_k884e"),
-"Scooter_b_FrontDeco_Mesh": SubResource("StandardMaterial3D_j7e76"),
-"Scooter_b_FrontLightBulb_Mesh": SubResource("StandardMaterial3D_l88xw"),
-"Scooter_b_FrontLightCap_Mesh": SubResource("StandardMaterial3D_nps43"),
-"Scooter_b_FrontLightSilver_Mesh": SubResource("StandardMaterial3D_rwgsa"),
-"Scooter_b_HeadLightBulb_Mesh": SubResource("StandardMaterial3D_addx4"),
-"Scooter_b_HeadLightGlass_Mesh": SubResource("StandardMaterial3D_gom73"),
-"Scooter_b_LightSilver_Mesh": SubResource("StandardMaterial3D_2rs4b"),
-"Scooter_b_Parts_Mesh": SubResource("StandardMaterial3D_gi5ne"),
-"Scooter_b_Step_Mesh": SubResource("StandardMaterial3D_nb74r"),
-"Scooter_b_Tire_Mesh": SubResource("StandardMaterial3D_lmjmn")
-})
-far_distance = 54.0
 
 [node name="Scooter5" type="Node3D" parent="Vehicles" instance=ExtResource("21_75qkb")]
 transform = Transform3D(0.9738968, 0, -0.22699127, 0, 1, 0, 0.22699127, 0, 0.9738968, -41, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_d_BoardSP_Mesh": SubResource("StandardMaterial3D_ec5cc"),
-"Scooter_d_Board_BodyShell_Mesh": SubResource("StandardMaterial3D_8p2rn"),
-"Scooter_d_Board_Light_Mesh": SubResource("StandardMaterial3D_koru3"),
-"Scooter_d_Board_MachineStuff_Mesh": SubResource("StandardMaterial3D_nmkih"),
-"Scooter_d_Board_Mirror_Mesh": SubResource("StandardMaterial3D_lty1k"),
-"Scooter_d_Board_Tire_Mesh": SubResource("StandardMaterial3D_3ixgp"),
-"Scooter_d_Board_bodyGray_Mesh": SubResource("StandardMaterial3D_6hnp0")
-})
-far_distance = 54.0
 
 [node name="Scooter6" type="Node3D" parent="Vehicles" instance=ExtResource("22_a8vgq")]
 transform = Transform3D(0.97514933, 0, -0.2215485, 0, 1, 0, 0.2215485, 0, 0.97514933, -40, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_a_Body_Mesh": SubResource("StandardMaterial3D_1ni4i"),
-"Scooter_a_Dashboard_Mesh": SubResource("StandardMaterial3D_k3brm"),
-"Scooter_a_Ligjt_Mesh": SubResource("StandardMaterial3D_4c6yx"),
-"Scooter_a_Tire_Mesh": SubResource("StandardMaterial3D_gccyy"),
-"Scooter_a_engine_Mesh": SubResource("StandardMaterial3D_naqux"),
-"Scooter_a_part_Mesh": SubResource("StandardMaterial3D_r6x8x")
-})
-far_distance = 54.0
-
-[node name="Scooter7" type="Node3D" parent="Vehicles" instance=ExtResource("19_aowwt")]
-transform = Transform3D(0.99026805, 0, -0.1391731, 0, 1, 0, 0.1391731, 0, 0.99026805, -25, 0.035, -8.03)
-script = ExtResource("20_6kmcj")
-finishes = Dictionary[String, Material]({
-"Scooter_b_BodyGray_Mesh": SubResource("StandardMaterial3D_gjwe5"),
-"Scooter_b_BodyRed_Mesh": SubResource("StandardMaterial3D_536mb"),
-"Scooter_b_DashBoard_Mesh": SubResource("StandardMaterial3D_k884e"),
-"Scooter_b_FrontDeco_Mesh": SubResource("StandardMaterial3D_j7e76"),
-"Scooter_b_FrontLightBulb_Mesh": SubResource("StandardMaterial3D_l88xw"),
-"Scooter_b_FrontLightCap_Mesh": SubResource("StandardMaterial3D_nps43"),
-"Scooter_b_FrontLightSilver_Mesh": SubResource("StandardMaterial3D_rwgsa"),
-"Scooter_b_HeadLightBulb_Mesh": SubResource("StandardMaterial3D_addx4"),
-"Scooter_b_HeadLightGlass_Mesh": SubResource("StandardMaterial3D_gom73"),
-"Scooter_b_LightSilver_Mesh": SubResource("StandardMaterial3D_2rs4b"),
-"Scooter_b_Parts_Mesh": SubResource("StandardMaterial3D_gi5ne"),
-"Scooter_b_Step_Mesh": SubResource("StandardMaterial3D_nb74r"),
-"Scooter_b_Tire_Mesh": SubResource("StandardMaterial3D_lmjmn")
-})
-far_distance = 54.0
 
 [node name="LayoutGuides" type="Node3D" parent="."]
 

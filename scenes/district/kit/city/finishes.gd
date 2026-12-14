@@ -1,7 +1,6 @@
 @tool
 extends Node3D
-## The imported FBX files have named parts but no image maps. Apply the
-## shared finishes by mesh name so edits do not depend on import order.
+## Match the artist’s named parts to their PBR resources across reimports.
 @export var finishes: Dictionary[String, Material] = {}
 @export var far_distance := 0.0
 

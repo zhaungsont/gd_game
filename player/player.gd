@@ -212,13 +212,14 @@ func _physics_process(delta: float) -> void:
 	_endurance(delta)
 	if is_on_floor() and velocity.length() > 0.2 and _traversal.is_empty():
 		_step += shift.length()
-		if _step >= 1.65:
-			_step -= 1.65
+		var stride := 2.1 if sprinting else 1.65
+		if _step >= stride:
+			_step -= stride
 			if not crouched:
 				cue.emit("step")
 	var head := (CROUCHED if crouched else STANDING) - 0.18
 	_eye_y = move_toward(_eye_y, head, delta * 4.8)
-	var sway := sin(_step * TAU / 1.65) * bob if is_on_floor() else 0.0
+	var sway := sin(_step * TAU / (2.1 if sprinting else 1.65)) * bob if is_on_floor() else 0.0
 	eye.position.y = _eye_y - _dip + sway
 	camera.fov = field_of_view + action_flash * 0.8
 

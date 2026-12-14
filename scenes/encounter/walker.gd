@@ -26,6 +26,8 @@ var _avoid := Vector3.ZERO
 var _animation_dt := 0.0
 var _animation_travel := 0.0
 var _body: CollisionShape3D
+var _guest: Node3D
+var _guest_clip: AnimationPlayer
 
 func setup(owner_scene, id: int, point: Vector3, mesh: ArrayMesh) -> void:
 	arena = owner_scene
@@ -46,6 +48,7 @@ func setup(owner_scene, id: int, point: Vector3, mesh: ArrayMesh) -> void:
 	add_child(pose)
 	pose.setup(mesh,id)
 	pose.rotation.y = -PI/2
+	for mesh_part in pose.find_children("*","MeshInstance3D",true,false): mesh_part.layers = 2
 	add_child(nav)
 	nav.path_desired_distance = 0.35
 	nav.target_desired_distance = 0.44
@@ -56,6 +59,22 @@ func setup(owner_scene, id: int, point: Vector3, mesh: ArrayMesh) -> void:
 	nav.simplify_epsilon = 0.15
 	idle = 1.4+0.37*(id%7)
 	think = (id%6)*0.02
+
+func dress(model: PackedScene) -> void:
+	# The alternative pack has a single in-place animation. Keep the same
+	# collision, facing, damage and navigation as the original walker.
+	_guest = model.instantiate()
+	for visual in pose.get_children():
+		if visual is MeshInstance3D:
+			visual.hide()
+	pose.add_child(_guest)
+	for mesh_part in _guest.find_children("*","MeshInstance3D",true,false): mesh_part.layers = 2
+	_guest.scale = Vector3.ONE*0.465
+	_guest_clip = _guest.find_children("*","AnimationPlayer",true,false)[0]
+	var name_ := _guest_clip.get_animation_list()[0]
+	_guest_clip.get_animation(name_).loop_mode = Animation.LOOP_LINEAR
+	_guest_clip.play(name_)
+	_guest_clip.seek(fmod(index*1.61,_guest_clip.current_animation_length),true)
 
 func _clear(start: Vector3, end: Vector3) -> bool:
 	var ray := PhysicsRayQueryParameters3D.create(start,end,1,[get_rid()])
@@ -123,7 +142,7 @@ func _sense() -> void:
 		_destination = last
 		nav.target_position = last
 
-func take_hit(amount: int) -> void:
+func take_hit(amount: int, impulse := Vector3.ZERO) -> void:
 	if hp == 0:
 		return
 	hp = maxi(0,hp-amount)
@@ -136,6 +155,8 @@ func take_hit(amount: int) -> void:
 		velocity = Vector3.ZERO
 		target = null
 		attack = 0
+		if arena.has_method("start_fall") and arena.start_fall(self,impulse):
+			set_physics_process(false)
 	else:
 		hear(arena.player.position,"impact",100)
 		think = 0
@@ -143,7 +164,12 @@ func take_hit(amount: int) -> void:
 func _physics_process(delta: float) -> void:
 	if hp <= 0:
 		death = minf(death+delta/0.79,1.0)
-		pose.animate(delta,0,0,0,death)
+		if _guest:
+			_guest_clip.pause()
+			_guest.rotation.x = -smoothstep(0.0,1.0,death)*1.45
+			_guest.position.y = death*0.19
+		else:
+			pose.animate(delta,0,0,0,death)
 		if death >= 1:
 			set_physics_process(false)
 		return
@@ -192,6 +218,10 @@ func _physics_process(delta: float) -> void:
 	var before := position
 	move_and_slide()
 	var distance := Vector2(position.x-before.x,position.z-before.z).length()
+	if _guest:
+		_guest.rotation.x = -0.32*hurt + 0.16*maxf(0,1-absf(attack-1.13)*3)
+		_guest_clip.speed_scale = 1.2 if distance > 0.001 else 0.72
+		return
 	_animation_dt += delta
 	_animation_travel += distance
 	var camera := get_viewport().get_camera_3d()
